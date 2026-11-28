@@ -514,7 +514,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
   <div class="ribbon" id="ribbon" hidden>Preview mode: sign-ups and requests are not being saved yet.</div>
 
   <!-- ===== ACCESS GATE (same form, same consent wording and the same saved sign-in as the calculator) ===== -->
-  <main id="gate" class="gate">
+  <main id="gate" class="gate" data-section="sign_in">
     <div class="gate-card">
       <section class="gate-side">
         <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#brand"/></svg>
@@ -568,14 +568,14 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
     <header class="top">
       <div class="brand">
         <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#brand"/></svg>
-        <div><b>Financial Needs Analysis</b><small id="brandSub">Tax picture</small></div>
+        <div><b>Financial Needs Analysis</b><small id="brandSub" data-clarity-mask="True">Tax picture</small></div>
       </div>
       <div class="sp"></div>
-      <div class="who"><span id="whoName"></span><button class="linkbtn" id="notYou" type="button">Not you?</button></div>
+      <div class="who"><span id="whoName" data-clarity-mask="True"></span><button class="linkbtn" id="notYou" type="button">Not you?</button></div>
       <button class="btn btn-primary btn-sm" type="button" data-open="lm">Learn More</button>
     </header>
 
-    <section class="intro">
+    <section class="intro" data-section="intro">
       <a class="back" href="index.html">← Financial Needs Analysis calculator</a>
       <p class="eyebrow">Tax picture</p>
       <h1>How money you take out could be taxed</h1>
@@ -583,7 +583,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
       <p class="prefill" id="prefillNote" hidden></p>
     </section>
 
-    <section class="kinds" aria-labelledby="kindsH">
+    <section class="kinds" aria-labelledby="kindsH" data-section="sources">
       <h2 class="sr" id="kindsH">Three places money can come out of</h2>
       <div class="kind" style="--k:var(--a-def)"><i class="bar" aria-hidden="true"></i>
         <h3>Tax-deferred</h3><span class="eg">Like a traditional 401(k) or IRA</span>
@@ -603,7 +603,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
     </div>
 
     <div class="shell">
-      <section class="card scenario" aria-labelledby="scnH">
+      <section class="card scenario" aria-labelledby="scnH" data-section="assumptions">
         <div>
           <h2 id="scnH">Assumptions</h2>
           <p class="sub">Change anything. Nothing here is saved or sent until you tap Learn More.</p>
@@ -637,18 +637,18 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
       </section>
 
       <div class="out">
-        <section class="verdict" aria-labelledby="verdictEy">
+        <section class="verdict" aria-labelledby="verdictEy" data-section="results">
           <p class="eyebrow" id="verdictEy">In this illustration</p>
           <p class="v-line" id="verdict"></p>
           <p class="v-sub" id="verdictSub"></p>
         </section>
 
-        <section class="osec" aria-labelledby="picksH">
+        <section class="osec" aria-labelledby="picksH" data-section="what_stays">
           <h3 class="sec-title" id="picksH" style="margin-bottom:18px">What goes to tax, and what stays</h3>
           <div class="picks" id="picks"></div>
         </section>
 
-        <section class="osec" aria-labelledby="tblH">
+        <section class="osec" aria-labelledby="tblH" data-section="table">
           <h3 class="sec-title" id="tblH" style="margin-bottom:16px">The numbers, side by side</h3>
           <div class="tbl-wrap" tabindex="0" role="region" aria-labelledby="tblH">
             <table class="cmp">
@@ -668,7 +668,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
           </details>
         </section>
 
-        <section class="osec reveal-sec locked" id="chartSec" aria-labelledby="chartH">
+        <section class="osec reveal-sec locked" id="chartSec" aria-labelledby="chartH" data-section="chart">
           <div class="reveal-cta" id="revealCta">
             <button class="btn btn-gold" type="button" id="revealBtn" aria-controls="revealBody">Reveal chart</button>
             <span>See how the tax could change as the amount taken out goes up, in this illustration.</span>
@@ -688,7 +688,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
           </div>
         </section>
 
-        <section class="osec" aria-labelledby="rmdH">
+        <section class="osec" aria-labelledby="rmdH" data-section="rmds">
           <h3 class="sec-title" id="rmdH">Required minimum distributions (RMDs)</h3>
           <p class="rmd-lead" id="rmdLead"></p>
           <div class="stats" id="rmdStats"></div>
@@ -697,7 +697,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
       </div>
     </div>
 
-    <section class="explain-sec" aria-labelledby="exH">
+    <section class="explain-sec" aria-labelledby="exH" data-section="how_taxed">
       <p class="eyebrow">In plain English</p>
       <h2 id="exH">How you get taxed</h2>
       <div class="explain">
@@ -786,8 +786,8 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
         <button class="btn btn-primary" id="lmBtn" type="submit">Send my request</button>
       </form>
       <div id="lmDone" hidden style="display:grid;gap:14px">
-        <h2>Thank you, <span id="lmName"></span>.</h2>
-        <p class="lead" id="lmDoneMsg"></p>
+        <h2>Thank you, <span id="lmName" data-clarity-mask="True"></span>.</h2>
+        <p class="lead" id="lmDoneMsg" data-clarity-mask="True"></p>
         <div class="contact" id="lmContact"></div>
         <button class="btn btn-ghost" type="button" data-close="lm">Back to my numbers</button>
       </div>
@@ -800,7 +800,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
       <button class="x" type="button" data-close="oo" aria-label="Close">×</button>
       <div id="ooAsk" style="display:grid;gap:14px">
         <h2 id="ooTitle">Stop emails?</h2>
-        <p class="lead">We'll stop emailing <b id="ooEmail"></b>. You can keep using the calculator.</p>
+        <p class="lead">We'll stop emailing <b id="ooEmail" data-clarity-mask="True"></b>. You can keep using the calculator.</p>
         <p class="err" id="ooErr" role="alert"></p>
         <div class="row pair">
           <button class="btn btn-primary" id="ooYes" type="button">Yes, opt me out</button>
@@ -809,7 +809,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
       </div>
       <div id="ooDone" hidden style="display:grid;gap:14px">
         <h2>You're opted out.</h2>
-        <p class="lead" id="ooDoneMsg">You won't get more emails. The calculator is still yours to use.</p>
+        <p class="lead" id="ooDoneMsg" data-clarity-mask="True">You won't get more emails. The calculator is still yours to use.</p>
         <button class="btn btn-ghost" type="button" data-close="oo">Back to my numbers</button>
       </div>
     </div>
@@ -825,6 +825,7 @@ var CONFIG={
   contact:{name:"Chad Miller",phone:"(385) 520-3988",email:"the1moneymanager@gmail.com",bookingUrl:"https://tidycal.com/chad-miller/60-minute-meeting-1jxz4je"},   /* shown after someone taps Learn More, and in the page footer */
   leadEndpoint:"https://script.google.com/macros/s/AKfycbwQCv3kMhZSdTBq3SF8Bge2Q9Np03jN3n7Qu3M2srtiFE48VpR8FkIbbStouUiCybrsTg/exec",          /* where sign-ups, requests and opt-outs are POSTed. Empty = preview mode (nothing saved) */
   consentVersion:"2026-11-28",
+  analytics:{clarityId:"",ga4Id:""},   /* SITE ANALYTICS (Chad 11-28): paste the Microsoft Clarity project id and the Google Analytics 4 measurement id (G-...) between the quotes, the same two on every page. Empty = off: nothing loads and no cookie is set */
   termsVersion:"2026-11-28",   /* the Terms and Conditions and Privacy Policy in terms.html: bump this when they change, and everyone agrees again */
   inflation:0.03,           /* not used by this tool; kept so both pages share one settings block */
   withdrawal:0.04           /* not used by this tool; kept so both pages share one settings block */
@@ -856,7 +857,101 @@ function getSource(){
   try{var q=new URLSearchParams(location.search);var v=(q.get('ref')||q.get('src')||q.get('k')||'').replace(/[^\w\-]/g,'').slice(0,34);return v&&tag?v+'-'+tag:(v||tag)}catch(e){return tag}
 }
 
-/* ================= sending: the one place data leaves the page ================= */
+/* ================= site analytics (Chad 11-28): Microsoft Clarity and Google Analytics 4, OFF until an id is in CONFIG.analytics ================= */
+/* The same code is on every page. With both ids empty nothing loads, no request is made and no cookie is set.
+   Clarity (clarityId): taps, scrolling and session replays, tagged with the page version. Every box people type in is masked, and so is
+   every element marked data-clarity-mask (the name and email lines, the slider readouts).
+   GA4 (ga4Id): one page_view with page_version, section_time (whole seconds a section was looked at), and a few moments
+   (reveal, sign_in_started, sign_up, learn_more_sent, booking_click, tool_click). No Google signals, no ad personalization.
+   No event ever carries a name, an email, anything typed or a calculator number: only fixed names (sections, topics, tools) and seconds. */
+function siteAnalytics(cfg,version,bookingUrl){
+  cfg=cfg||{};
+  var cid=String(cfg.clarityId||'').trim(),gid=String(cfg.ga4Id||'').trim();
+  var CL=/^[a-z0-9]{4,32}$/i.test(cid),GA=/^G-[A-Z0-9]{4,20}$/i.test(gid),ON=CL||GA,done={};
+  var MASK='#whoName,#brandSub,#introH,#lpHi,#helloH,#lmName,#lmDoneMsg,#ooEmail,#ooDoneMsg,#c2-mailNote,output,input,textarea,select';
+  if(CL){   /* Clarity's standard snippet */
+    (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",cid);
+    window.clarity('set','version',version);
+  }
+  if(GA){   /* gtag.js, with ads features and Google signals off; GA4 itself does not log or store IP addresses */
+    window.dataLayer=window.dataLayer||[];
+    window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
+    window.gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+    window.gtag('js',new Date());
+    window.gtag('config',gid,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false});
+    var gs=document.createElement('script');gs.async=true;gs.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(gid);
+    (document.head||document.documentElement).appendChild(gs);
+    window.gtag('event','page_view',{page_version:version});
+  }
+  function word(s){return String(s==null?'':s).replace(/[^a-z0-9_]/gi,'').slice(0,40)}   /* fixed names only: never free text */
+  function track(name,params,opt){
+    if(!ON) return;
+    var p={page_version:version},k;params=params||{};
+    for(k in params) if(Object.prototype.hasOwnProperty.call(params,k)) p[k]=params[k];
+    if(opt&&opt.beacon) p.transport_type='beacon';
+    try{if(GA) window.gtag('event',name,p)}catch(e){}
+    try{if(CL) window.clarity('event',(opt&&opt.clarity)||name)}catch(e){}
+  }
+  function once(name,params){if(done[name]) return;done[name]=1;track(name,params)}
+  function place(el){
+    var s=el.closest('[data-section]');if(s) return word(s.getAttribute('data-section'));
+    var d=el.closest('[role=dialog][id]');return d?word(d.id):'page';
+  }
+  /* booking and tool links, read on the click itself: nothing about the link changes */
+  if(ON) document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a) return;
+    var h=a.href||'';
+    if(/^https?:\/\/([a-z0-9-]+\.)*tidycal\.com\//i.test(h)||(bookingUrl&&h===bookingUrl)){track('booking_click',{place:place(a)});return}
+    var m=a.host===location.host?/(?:^|\/)(accounts|taxes)\.html$/i.exec(a.pathname||''):null;
+    if(m) track('tool_click',{tool:m[1].toLowerCase(),place:place(a)});
+  },true);
+  /* section timers: a [data-section] counts while at least half of it is on screen (or it fills at least half the screen) and the tab is
+     visible. Elements sharing a name count as one section. Inside an inert teaser nothing counts. One section_time is sent when it stops. */
+  function watch(){
+    if(!ON) return;
+    var mk=document.querySelectorAll(MASK),i;for(i=0;i<mk.length;i++) mk[i].setAttribute('data-clarity-mask','True');
+    if(!GA||!('IntersectionObserver' in window)) return;
+    var G={},L=[],els=document.querySelectorAll('[data-section]');
+    for(i=0;i<els.length;i++){
+      var n=word(els[i].getAttribute('data-section'));if(!n) continue;
+      if(!G[n]){G[n]={name:n,els:[],t0:0};L.push(G[n])}
+      G[n].els.push(els[i]);
+    }
+    if(!L.length) return;
+    function now(){return window.performance&&performance.now?performance.now():Date.now()}
+    function seen(el){
+      if(el.closest('[inert]')) return false;
+      var r=el.getBoundingClientRect(),vh=window.innerHeight||document.documentElement.clientHeight,vw=window.innerWidth||document.documentElement.clientWidth;
+      if(r.width<=0||r.height<=0||r.bottom<=0||r.top>=vh||r.right<=0||r.left>=vw) return false;
+      var h=Math.min(vh,r.bottom)-Math.max(0,r.top);
+      return h>=r.height*0.5-0.5||h>=vh*0.5;
+    }
+    function stop(g,at){
+      var ms=at-g.t0;g.t0=0;
+      if(ms>=1000) track('section_time',{section:g.name,seconds:Math.round(ms/1000)},{beacon:true,clarity:'section_'+g.name});
+    }
+    function check(){
+      var at=now(),hid=document.visibilityState==='hidden';
+      L.forEach(function(g){var on=!hid&&g.els.some(seen);if(on&&!g.t0) g.t0=at;else if(!on&&g.t0) stop(g,at)});
+    }
+    function stopAll(){var at=now();L.forEach(function(g){if(g.t0) stop(g,at)})}
+    var raf=0;
+    function soon(){if(raf) return;var f=function(){raf=0;check()};raf=window.requestAnimationFrame?window.requestAnimationFrame(f):setTimeout(f,100)}
+    var io=new IntersectionObserver(soon,{threshold:[0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1]});
+    L.forEach(function(g){g.els.forEach(function(el){io.observe(el)})});
+    window.addEventListener('scroll',soon,{passive:true});
+    window.addEventListener('resize',soon,{passive:true});
+    setInterval(function(){if(document.visibilityState!=='hidden') check()},2000);   /* a section that grows or shrinks without a scroll */
+    document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden') stopAll();else check()});
+    window.addEventListener('pagehide',stopAll);
+    window.addEventListener('pageshow',function(){check()});
+    check();
+  }
+  return {on:ON,track:track,once:once,watch:watch,word:word};
+}
+var ANALYTICS=siteAnalytics(CONFIG.analytics,"taxes",CONFIG.contact&&CONFIG.contact.bookingUrl);
+
+/* ================= sending: the one place sign-ups and requests leave the page ================= */
 function sendLead(payload){
   if(!CONFIG.leadEndpoint) return Promise.resolve({ok:true,preview:true});
   /* One call. When no answer comes back at all, r.net says why (for example "TypeError: Failed to fetch"), so a failure on someone's phone can be read off the screen. */
@@ -1399,6 +1494,7 @@ function enterTool(a){
 }
 function showGate(){
   ACCESS=null;$('#tool').hidden=true;$('#gate').hidden=false;
+  ANALYTICS.once('sign_in_started');
 }
 function updateOpt(){
   var line=$('#optLine');
@@ -1433,6 +1529,7 @@ function wireGate(){
     sendLead({type:'signup',name:name,email:email,consent:ok,consentText:consentText(),consentVersion:CONFIG.consentVersion,terms:true,termsText:termsText(),termsVersion:CONFIG.termsVersion,source:getSource(),at:new Date().toISOString()})
       .then(function(r){
         if(!r.ok){btn.disabled=false;btn.textContent='Open the tool →';setErr('e-form',gateProblem(r));return}
+        ANALYTICS.track('sign_up');
         done();
       });
   });
@@ -1519,6 +1616,7 @@ function wireLearnMore(){
       .then(function(r){
         btn.disabled=false;btn.textContent='Send my request';
         if(!r.ok){$('#lm-err').textContent=requestProblem(r);return}
+        ANALYTICS.track('learn_more_sent',{topic:ANALYTICS.word(topic)});
         $('#lmName').textContent=ACCESS.name;
         $('#lmDoneMsg').textContent=r.preview
           ?'Preview mode: nothing was sent. In the live version your request and your assumptions go straight to the person who shared this tool.'
@@ -1612,6 +1710,7 @@ if(PREFILLED){
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){placeSegs();drawChart()});
 if(document.fonts&&document.fonts.addEventListener) document.fonts.addEventListener('loadingdone',function(){placeSegs();drawChart()});   /* labels are measured as drawn, so draw again once the web font is in */
 var sr=document.createElement('p');sr.id='srSum';sr.className='sr';sr.setAttribute('aria-live','polite');document.body.appendChild(sr);
+ANALYTICS.watch();   /* section timers and Clarity masks; does nothing while CONFIG.analytics is empty */
 var saved=null;
 try{saved=JSON.parse(store.get(KEY))}catch(e){}
 if(saved&&typeof saved.name==='string'&&typeof saved.email==='string'&&saved.name&&saved.email&&saved.terms===CONFIG.termsVersion) enterTool({name:saved.name,email:saved.email,optedOut:!!saved.optedOut});
