@@ -449,6 +449,18 @@ table.ref{margin-top:2px}
 
 <noscript><p style="padding:24px;font:16px system-ui">This tool needs JavaScript turned on.</p></noscript>
 
+<style id="bgfx-css">
+/* Scroll-reactive ground (Chad 11-27: "not boring black", "background change as you scroll"): one fixed layer behind the page.
+   --sp runs 0 to 1 as the page scrolls and --mid peaks half way down: burgundy at the top, gold through the middle, deep burgundy at the bottom. */
+.bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--bg);--sp:0;--mid:0}
+.bgfx i{position:absolute;inset:-12%;display:block;will-change:transform,opacity}
+.bgfx .a{background:radial-gradient(46% 42% at 16% 14%,rgba(132,34,62,.66),transparent 72%);transform:translate3d(calc(var(--sp)*34vw),calc(var(--sp)*26vh),0);opacity:calc(1 - var(--sp)*.5)}
+.bgfx .b{background:radial-gradient(40% 38% at 86% 56%,rgba(196,152,52,.36),transparent 70%);transform:translate3d(0,calc((.5 - var(--sp))*44vh),0);opacity:calc(.12 + var(--mid)*.88)}
+.bgfx .c{background:radial-gradient(64% 46% at 50% 106%,rgba(110,24,48,.78),transparent 72%);opacity:var(--sp)}
+.card,.tile,.step{background:color-mix(in srgb,var(--surface) 86%,transparent)}
+
+</style>
+<div class="bgfx" id="bgfx" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i></div>
 <div class="wrap" id="app">
   <div class="ribbon" id="ribbon" hidden>Preview mode: sign-ups and requests are not being saved yet.</div>
 
@@ -1552,6 +1564,23 @@ var saved=null;
 try{saved=JSON.parse(store.get(KEY))}catch(e){}
 if(saved&&typeof saved.name==='string'&&typeof saved.email==='string'&&saved.name&&saved.email&&saved.terms===CONFIG.termsVersion) enterTool({name:saved.name,email:saved.email,optedOut:!!saved.optedOut});
 else{showGate();if(saved&&typeof saved.name==='string'&&typeof saved.email==='string'){$('#g-name').value=saved.name;$('#g-email').value=saved.email}}   /* new or changed terms: back to the gate, name and email filled in, both boxes to tick again */
+})();
+</script>
+<script>
+/* scroll-reactive ground: write --sp (0 to 1) and --mid onto the fixed layer only, so nothing else restyles */
+(function(){
+  var el=document.getElementById('bgfx');if(!el) return;
+  var tick=false;
+  function set(){
+    tick=false;
+    var max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
+    var p=Math.min(1,Math.max(0,window.scrollY/max));
+    el.style.setProperty('--sp',p.toFixed(4));el.style.setProperty('--mid',(1-Math.abs(2*p-1)).toFixed(4));
+  }
+  function ask(){if(!tick){tick=true;requestAnimationFrame(set)}}
+  window.addEventListener('scroll',ask,{passive:true});window.addEventListener('resize',ask);
+  if(window.ResizeObserver) new ResizeObserver(ask).observe(document.body);
+  set();
 })();
 </script>
 </body></html>

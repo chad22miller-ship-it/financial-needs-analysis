@@ -82,7 +82,7 @@ textarea.inp{resize:vertical;min-height:92px}
 .gate-side .wm{position:absolute;right:-44px;bottom:-56px;width:300px;height:300px;opacity:.09;pointer-events:none}
 .eyebrow{font:700 12px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;margin:0}
 .gate-side .eyebrow{color:var(--gold-bright)}
-.gate-side h1{font:700 clamp(30px,3.8vw,40px)/1.15 var(--serif);margin:0;text-wrap:balance}
+.gate-side h2{font:700 clamp(30px,3.8vw,40px)/1.15 var(--serif);margin:0;text-wrap:balance}
 .points{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .points li{display:flex;gap:12px;align-items:flex-start;color:var(--on-burgundy-2);font-size:15.5px}
 .points svg{flex:none;width:22px;height:22px;color:var(--gold-bright);margin-top:1px}
@@ -493,7 +493,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
   .gate-card{border-radius:22px}
   .gate-side{padding:18px 20px 16px;gap:8px}
   .gate-side .mark{width:34px;height:34px}
-  .gate-side h1{font-size:22px;line-height:1.2}
+  .gate-side h2{font-size:22px;line-height:1.2}
   .gate-side .points,.gate-side .fine,.gate-side .wm{display:none}
   .gate-form{padding:18px 20px 22px;gap:11px}
   .gate-form h2{font-size:22px}
@@ -553,7 +553,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
 /* small phones (360px and under): the bar's numbers and button shrink a little so three figures and Learn More still fit on one row */
 @media (max-width:380px){
   .gate-side{padding:14px 18px 12px}
-  .gate-side h1{font-size:20px}
+  .gate-side h2{font-size:20px}
   .gate-form{padding:14px 18px 20px}
   .lb-items{gap:8px}
   .lb-i{padding-left:6px}
@@ -592,61 +592,48 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
 
 <noscript><p style="padding:24px;font:16px system-ui">This calculator needs JavaScript turned on.</p></noscript>
 
+<style id="bgfx-css">
+/* Scroll-reactive ground (Chad 11-27: "not boring black", "background change as you scroll"): one fixed layer behind the page.
+   --sp runs 0 to 1 as the page scrolls and --mid peaks half way down: burgundy at the top, gold through the middle, deep burgundy at the bottom. */
+.bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--bg);--sp:0;--mid:0}
+.bgfx i{position:absolute;inset:-12%;display:block;will-change:transform,opacity}
+.bgfx .a{background:radial-gradient(46% 42% at 16% 14%,rgba(132,34,62,.66),transparent 72%);transform:translate3d(calc(var(--sp)*34vw),calc(var(--sp)*26vh),0);opacity:calc(1 - var(--sp)*.5)}
+.bgfx .b{background:radial-gradient(40% 38% at 86% 56%,rgba(196,152,52,.36),transparent 70%);transform:translate3d(0,calc((.5 - var(--sp))*44vh),0);opacity:calc(.12 + var(--mid)*.88)}
+.bgfx .c{background:radial-gradient(64% 46% at 50% 106%,rgba(110,24,48,.78),transparent 72%);opacity:var(--sp)}
+.card,.tile,.step{background:color-mix(in srgb,var(--surface) 86%,transparent)}
+/* intro: the question first, then the three stops in the order the page shows them */
+.intro .intro-lead{font-size:clamp(17px,1.5vw,19px);line-height:1.55;color:var(--ink);max-width:60ch}
+.path{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
+.path li{position:relative;padding:18px 0 0;border-top:1px solid var(--line-2);min-width:0;display:grid;gap:4px;align-content:start}
+.path li::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--gold-bright)}
+.path .k{font:700 11.5px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--accent-text)}
+.path b{font:700 clamp(18px,1.7vw,21px)/1.25 var(--serif);color:var(--white)}
+.path span:not(.k){font-size:14.5px;line-height:1.5;color:var(--ink-2);max-width:38ch}
+@media (max-width:760px){
+  .path{grid-template-columns:minmax(0,1fr);margin-top:20px;border-left:1px solid var(--line-2)}
+  .path li{border-top:0;padding:0 0 18px 18px}
+  .path li:last-child{padding-bottom:0}
+  .path li::before{top:3px;left:-5px}
+}
+/* the FI box: on wide screens the text runs in two columns, so it fills the box and the lines stay readable */
+@media (min-width:900px){
+  .learn-copy{display:block;columns:2;column-gap:52px;padding:30px 34px}
+  .learn-copy p{max-width:none;break-inside:avoid;margin:0 0 14px}
+  .learn-copy p:last-child{margin-bottom:0}
+}
+/* Step 1 is open to everyone; the sign-in sits after it and unlocks the rest. Until then nothing that needs a signed-in visitor is shown. */
+#tool.is-locked .who,#tool.is-locked .top [data-open="lm"],#tool.is-locked .fab,#tool.is-locked .livebar,#tool.is-locked #optLine{display:none!important}
+#tool .gate{padding-block:8px 48px}
+.need-fut{margin:12px auto 0;max-width:52ch;color:var(--ink-2);font-size:15.5px;line-height:1.55}
+.need-fut b{color:var(--white);font-weight:600;font-variant-numeric:tabular-nums}
+</style>
+<div class="bgfx" id="bgfx" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i></div>
 <div class="wrap" id="app">
   <div class="ribbon" id="ribbon" hidden>Preview mode: sign-ups and requests are not being saved yet.</div>
 
-  <!-- ===== ACCESS GATE ===== -->
-  <main id="gate" class="gate">
-    <div class="gate-card">
-      <section class="gate-side">
-        <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#brand"/></svg>
-        <p class="eyebrow">Financial Needs Analysis</p>
-        <h1>See what you could have, and what you could need.</h1>
-        <ul class="points">
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Hypothetical savings on the day you retire</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Compared with the income you might want</li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg>What it could take to close any gap</li>
-        </ul>
-        <p class="fine" style="color:var(--on-burgundy-2)">Takes about two minutes.</p>
-        <svg class="wm" viewBox="0 0 48 48" aria-hidden="true"><use href="#brand"/></svg>
-      </section>
-      <form id="gateForm" class="gate-form" novalidate>
-        <h2>Open your calculator</h2>
-        <p class="lead">Enter your first name and email to get access.</p>
-        <div class="fld">
-          <label for="g-name">First name</label>
-          <input class="inp" id="g-name" name="name" type="text" autocomplete="given-name" maxlength="60" autofocus aria-describedby="e-name">
-          <p class="err" id="e-name" role="alert"></p>
-        </div>
-        <div class="fld">
-          <label for="g-email">Email</label>
-          <input class="inp" id="g-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" aria-describedby="e-email">
-          <p class="err" id="e-email" role="alert"></p>
-        </div>
-        <div class="hp" aria-hidden="true"><label for="g-hp">Leave this empty</label><input id="g-hp" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-        <div>
-          <div class="consent">
-            <input type="checkbox" id="g-terms" checked aria-describedby="e-terms">
-            <label for="g-terms" id="termsLabel">I have read and agree to the <a href="terms.html" target="_blank" rel="noopener">Terms and Conditions and Privacy Policy</a> (<a href="terms.pdf" download>download a copy</a>).</label>
-          </div>
-          <p class="err" id="e-terms" role="alert"></p>
-        </div>
-        <div>
-          <div class="consent">
-            <input type="checkbox" id="g-consent" aria-describedby="e-consent">
-            <label for="g-consent" id="consentLabel"></label>
-          </div>
-          <p class="err" id="e-consent" role="alert"></p>
-        </div>
-        <p class="err" id="e-form" role="alert"></p>
-        <button class="btn btn-primary" id="gateBtn" type="submit">Open my calculator →</button>
-        <p class="fine">We save your name, your email, the time you agreed and which boxes you ticked. You get the report you ask for whether or not you tick the optional email box, and you can opt out at any time. This tool is an educational illustration with hypothetical results, not financial, tax, legal or investment advice.</p>
-      </form>
-    </div>
-  </main>
 
   <!-- ===== CALCULATOR ===== -->
-  <div id="tool" hidden>
+  <div id="tool" class="is-locked">
     <header class="top">
       <div class="brand">
         <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#brand"/></svg>
@@ -659,8 +646,13 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
 
     <section class="intro">
       <p class="eyebrow">Financial Needs Analysis</p>
-      <h1>See what you could have, and what you could need.</h1>
-      <p>First, what an FI number is and how a Financial Needs Analysis could estimate one. Then try some hypothetical numbers of your own.</p>
+      <h1>Are you saving enough to retire?</h1>
+      <p class="intro-lead">A Financial Needs Analysis gives you a hypothetical answer in about two minutes. Start with your FI number below. The first step needs no sign-in.</p>
+      <ol class="path">
+        <li><span class="k">First</span><b>The basics</b><span>What an FI number is, in plain words.</span></li>
+        <li><span class="k">Step 1</span><b>What you could need</b><span>Set your age, when you might retire and your monthly spending to see an illustrated FI number.</span></li>
+        <li><span class="k">Step 2</span><b>How you could get there</b><span>Sign in free to see what your savings could grow to, and what it could take to close a gap.</span></li>
+      </ol>
     </section>
 
     <section class="learn" aria-labelledby="learnH">
@@ -685,20 +677,72 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
       </div>
       <div class="s1-out" aria-live="polite">
         <span class="gno gdone" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span>
-        <p class="eyebrow">An illustrated FI number</p>
+        <p class="eyebrow">An illustrated FI number, in today's dollars</p>
         <p class="need-num" id="needNum">$0</p>
         <p class="need-sub" id="needSub"></p>
+        <p class="need-fut" id="needFut"></p>
         <p class="need-what" id="needWhat"></p>
         <div class="need-calc" id="needCalc" hidden></div>
         <p class="need-note" id="needInfl"></p>
       </div>
     </section>
 
+    <!-- ===== SIGN-IN (after Step 1; it unlocks everything below) ===== -->
+  <section id="gate" class="gate" aria-label="Sign in to open the rest of the calculator">
+    <div class="gate-card">
+      <section class="gate-side">
+        <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#brand"/></svg>
+        <p class="eyebrow">Step 2</p>
+        <h2>Want to see how much to save to get to your FI number?</h2>
+        <ul class="points">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>What your savings could grow to by the time you retire</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>How much a month it could take to close any gap</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>A copy of the illustration by email, if you ask for it</li>
+        </ul>
+        <p class="fine" style="color:var(--on-burgundy-2)">Takes about a minute.</p>
+        <svg class="wm" viewBox="0 0 48 48" aria-hidden="true"><use href="#brand"/></svg>
+      </section>
+      <form id="gateForm" class="gate-form" novalidate>
+        <h2>See how you could get there</h2>
+        <p class="lead">Enter your first name and email to open the rest of the calculator.</p>
+        <div class="fld">
+          <label for="g-name">First name</label>
+          <input class="inp" id="g-name" name="name" type="text" autocomplete="given-name" maxlength="60" aria-describedby="e-name">
+          <p class="err" id="e-name" role="alert"></p>
+        </div>
+        <div class="fld">
+          <label for="g-email">Email</label>
+          <input class="inp" id="g-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" aria-describedby="e-email">
+          <p class="err" id="e-email" role="alert"></p>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="g-hp">Leave this empty</label><input id="g-hp" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <div>
+          <div class="consent">
+            <input type="checkbox" id="g-terms" checked aria-describedby="e-terms">
+            <label for="g-terms" id="termsLabel">I have read and agree to the <a href="terms.html" target="_blank" rel="noopener">Terms and Conditions and Privacy Policy</a> (<a href="terms.pdf" download>download a copy</a>).</label>
+          </div>
+          <p class="err" id="e-terms" role="alert"></p>
+        </div>
+        <div>
+          <div class="consent">
+            <input type="checkbox" id="g-consent" aria-describedby="e-consent">
+            <label for="g-consent" id="consentLabel"></label>
+          </div>
+          <p class="err" id="e-consent" role="alert"></p>
+        </div>
+        <p class="err" id="e-form" role="alert"></p>
+        <button class="btn btn-primary" id="gateBtn" type="submit">Show me how to get there →</button>
+        <p class="fine">We save your name, your email, the time you agreed and which boxes you ticked. You get the report you ask for whether or not you tick the optional email box, and you can opt out at any time. This tool is an educational illustration with hypothetical results, not financial, tax, legal or investment advice.</p>
+      </form>
+    </div>
+  </section>
+
+    <div id="locked" hidden>
     <div class="steps2">
       <div class="step2-head">
         <p class="step-k">Step 2</p>
         <h3 class="step-h" id="howH">How you could get there</h3>
-        <p class="step-p">What it could take to reach that illustrated amount.</p>
+        <p class="step-p">What it could take to reach that illustrated amount. From here on the FI number is shown in future dollars, raised for inflation to your retirement age, so it can be compared with what your savings could grow to.</p>
       </div>
 
       <div class="viz">
@@ -886,6 +930,8 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
         <a class="btn btn-gold toollink" href="taxes.html" aria-describedby="toolH2">Open the tool →</a>
       </div>
     </section>
+
+    </div><!-- /#locked -->
 
     <footer class="foot">
       <p>For education and illustration only. This is not financial, tax, legal or investment advice, and it does not recommend any product. Results use the assumptions listed under "How this is calculated" and are hypothetical illustrations, not predictions. Actual returns vary and are not guaranteed.</p>
@@ -1400,25 +1446,27 @@ function fillTableTo(o){
 }
 function render(){   /* calculator 1: Step 1 gives the FI number, Step 2 the tiles and the chart */
   var P=project(S);LAST=P;
-  $('#needNum').textContent=money(P.goal);
+  var inflF=Math.pow(1+S.inflation/100,P.yrs),goalNow=P.goal/inflF;   /* the same FI number before inflation is added: it does not change with the retirement age */
+  $('#needNum').textContent=money(goalNow);
+  $('#needFut').innerHTML=P.goal>0&&P.yrs>0&&S.inflation>0?'Prices tend to rise. At about '+S.inflation+'% a year, that same FI number could be about <b>'+money(P.goal)+'</b> in future dollars by age '+S.retire+'.':'';
   $('#needSub').innerHTML=P.goal>0
-    ?'In this illustration, that amount could support <b>'+money(S.income)+' a month</b> in today\'s dollars from age '+S.retire+'.'
+    ?'In this illustration, that amount could support <b>'+money(S.income)+' a month</b> at today\'s prices.'
     :'In this illustration, other income would already cover the spending, so no savings goal would be needed.';
   /* inflation, explained instead of just built in (Chad 11-15): what it does to the spending, in today's dollars and at the retirement age */
   var fut=S.income*Math.pow(1+S.inflation/100,P.yrs);
-  $('#needInfl').textContent=P.goal>0?'Inflation is the rise in prices over time. At about '+S.inflation+'% a year, '+money(S.income)+' a month today could cost about '+money(fut)+' a month by age '+S.retire+', so the FI number is built on the higher future cost, not on today\'s.':'';
+  $('#needInfl').textContent=P.goal>0?'Inflation is the rise in prices over time. At about '+S.inflation+'% a year, '+money(S.income)+' a month today could cost about '+money(fut)+' a month by age '+S.retire+'. That is why the future-dollar figure is higher the later the retirement age is.':'';
   /* more explanation under the FI number (Chad 11-15: "add in more explanation here"): what it is, and how it was figured, step by step */
   $('#needWhat').textContent=P.goal>0?'An FI number is the amount that, if it were invested, might be able to pay for this spending without needing a paycheck. It is an illustration, not a promise.':'';
   var nc=$('#needCalc');
   if(P.goal>0){
-    var yearly=P.goal*CONFIG.withdrawal,left=yearly/12;
+    var yearlyNow=goalNow*CONFIG.withdrawal,leftNow=yearlyNow/12;
     var rowsHtml=[
       ['Spending you picked, in today\'s dollars',money(S.income)+'/mo'],
-      ['Raised for '+S.inflation+'% yearly inflation by age '+S.retire,'about '+money(fut)+'/mo'],
-      ['After other income you might have, such as Social Security or a pension','about '+money(left)+'/mo left to cover'],
-      ['Times 12 months','about '+money(yearly)+'/yr'],
-      ['Divided by 4%, a common rule of thumb',money(P.goal)]
-    ].map(function(r,i,a){return '<div class="nc-row'+(i===a.length-1?' nc-last':'')+'"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join('');
+      ['After other income you might have, such as Social Security or a pension','about '+money(leftNow)+'/mo left to cover'],
+      ['Times 12 months','about '+money(yearlyNow)+'/yr'],
+      ['Divided by 4%, a common rule of thumb',money(goalNow)],
+      ['Raised for '+S.inflation+'% yearly inflation to age '+S.retire+' (future dollars)','about '+money(P.goal)]
+    ].map(function(r,i){return '<div class="nc-row'+(i===3?' nc-last':'')+'"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join('');
     nc.innerHTML='<p class="nc-h">How this illustrated number is figured</p>'+rowsHtml;
     nc.hidden=false;
   }else{nc.hidden=true;nc.innerHTML=''}
@@ -1747,6 +1795,7 @@ var lastFocus=null,openId=null;
 var SCN=function(){return inputs()};   /* whose numbers Learn More sends: the calculator whose button opened it */
 function focusables(root){return $$('a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]),select,textarea,[tabindex]:not([tabindex="-1"])',root).filter(function(el){return !el.closest('[hidden]')&&el.offsetParent!==null})}
 function openSheet(id,topic){
+  if(!ACCESS){var gt=$('#gate');if(gt&&gt.scrollIntoView) gt.scrollIntoView({block:'center'});return}   /* Learn More and opt-out need a signed-in visitor */
   lastFocus=document.activeElement;openId=id;
   var el=$('#'+id);el.hidden=false;document.body.style.overflow='hidden';
   if(id==='lm'){
@@ -1801,18 +1850,21 @@ function requestProblem(r){
 function consentText(){return $('#consentLabel').textContent.replace(/\s+/g,' ').trim()}
 function termsText(){return $('#termsLabel').textContent.replace(/\s+/g,' ').trim()}
 function setErr(id,msg){$('#'+id).textContent=msg||'';return !!msg}
-function enterTool(a){
+function enterTool(a,fromGate){
   a.terms=CONFIG.termsVersion;   /* only reached after the terms were agreed to (a saved session older than these terms goes back to the gate) */
   ACCESS=a;
-  $('#gate').hidden=true;$('#tool').hidden=false;CH1.place();CH2.place();
+  $('#gate').hidden=true;$('#locked').hidden=false;$('#tool').classList.remove('is-locked');CH1.place();CH2.place();
   $('#whoName').textContent=a.email;
   $('#brandSub').textContent='Hello, '+a.name;
   updateOpt();
   render();render2();
-  window.scrollTo(0,0);
+  if(fromGate){var st=$('.steps2');window.scrollTo(0,Math.max(0,st.getBoundingClientRect().top+window.scrollY-90))}   /* just signed in: carry on at Step 2 */
+  else window.scrollTo(0,0);
 }
 function showGate(){
-  ACCESS=null;$('#tool').hidden=true;$('#gate').hidden=false;
+  ACCESS=null;$('#locked').hidden=true;$('#tool').classList.add('is-locked');$('#gate').hidden=false;
+  $('#brandSub').textContent='A hypothetical retirement picture';
+  render();   /* Step 1 (the FI number) works before sign-in */
 }
 function updateOpt(){
   var line=$('#optLine');
@@ -1840,13 +1892,13 @@ function wireGate(){
     function done(){
       var a={name:name,email:email,optedOut:false,terms:CONFIG.termsVersion};
       store.set(KEY,JSON.stringify(a));
-      btn.disabled=false;btn.textContent='Open my calculator →';
-      enterTool(a);
+      btn.disabled=false;btn.textContent='Show me how to get there →';
+      enterTool(a,true);
     }
     if(hp){done();return}   /* a bot filled the hidden field: let it in, send nothing */
     sendLead({type:'signup',name:name,email:email,consent:ok,consentText:consentText(),consentVersion:CONFIG.consentVersion,terms:true,termsText:termsText(),termsVersion:CONFIG.termsVersion,source:getSource(),at:new Date().toISOString()})
       .then(function(r){
-        if(!r.ok){btn.disabled=false;btn.textContent='Open my calculator →';setErr('e-form',gateProblem(r));return}
+        if(!r.ok){btn.disabled=false;btn.textContent='Show me how to get there →';setErr('e-form',gateProblem(r));return}
         done();
       });
   });
@@ -2044,6 +2096,23 @@ var saved=null;
 try{saved=JSON.parse(store.get(KEY))}catch(e){}
 if(saved&&typeof saved.name==='string'&&typeof saved.email==='string'&&saved.name&&saved.email&&saved.terms===CONFIG.termsVersion) enterTool({name:saved.name,email:saved.email,optedOut:!!saved.optedOut});
 else{showGate();if(saved&&typeof saved.name==='string'&&typeof saved.email==='string'){$('#g-name').value=saved.name;$('#g-email').value=saved.email}}   /* new or changed terms: back to the gate, name and email filled in, both boxes to tick again */
+})();
+</script>
+<script>
+/* scroll-reactive ground: write --sp (0 to 1) and --mid onto the fixed layer only, so nothing else restyles */
+(function(){
+  var el=document.getElementById('bgfx');if(!el) return;
+  var tick=false;
+  function set(){
+    tick=false;
+    var max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
+    var p=Math.min(1,Math.max(0,window.scrollY/max));
+    el.style.setProperty('--sp',p.toFixed(4));el.style.setProperty('--mid',(1-Math.abs(2*p-1)).toFixed(4));
+  }
+  function ask(){if(!tick){tick=true;requestAnimationFrame(set)}}
+  window.addEventListener('scroll',ask,{passive:true});window.addEventListener('resize',ask);
+  if(window.ResizeObserver) new ResizeObserver(ask).observe(document.body);
+  set();
 })();
 </script>
 </body></html>
