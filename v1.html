@@ -793,6 +793,69 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
   .btn.btn-ghost.tl-btn{width:100%;justify-self:stretch;white-space:normal;text-align:center;padding:12px 14px;line-height:1.25}
 }
 </style>
+<style id="layout-css">
+/* Layout A for the full calculator (Chad 11-28): the answer leads, then what they have saved, then the tiles, the chart full width,
+   and the sliders under it in two groups. Every id the scripts read is where it was; only the order and the look changed. */
+#calc2{gap:26px}
+#calc2 .calc2-head{display:grid;gap:0}
+#calc2 .calc2-head .step-k{margin:0 0 12px}
+.ans-lead{display:grid;gap:10px}
+.ans-lead .ans-h{margin:0;font-size:clamp(28px,3.8vw,42px);line-height:1.1;text-wrap:balance}
+.ans-lead .ans-a{margin:0;max-width:70ch;font-size:clamp(16px,1.6vw,18px);line-height:1.5;color:var(--ink-2)}
+/* the question sits straight on the section: no box around it */
+.saved-q{display:grid;gap:10px;background:none;border:0;padding:0}
+.saved-l{font:700 17px/1.3 var(--sans);color:var(--ink)}
+.saved-row{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(5,minmax(0,1fr));gap:8px;align-items:stretch}
+.saved-money{display:flex;align-items:center;gap:6px;height:52px;min-width:0;padding:0 14px;background:var(--well);border:1.5px solid var(--line);border-radius:var(--q-r)}
+.saved-money span{color:var(--ink-3);font-weight:700}
+.saved-money input{flex:1;min-width:0;width:100%;border:0;background:transparent;color:var(--ink);font:700 18px/1 var(--sans);text-align:right;font-variant-numeric:tabular-nums;outline:none}
+.saved-money:focus-within{border-color:var(--gold-bright)}
+.saved-tap{appearance:none;-webkit-appearance:none;height:52px;min-width:0;width:100%;padding:0 6px;border:1.5px solid var(--line);border-radius:var(--q-r);background:var(--surface);
+  color:var(--ink);font:700 15px/1 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.saved-tap:hover{border-color:var(--gold)}
+.saved-tap[aria-pressed="true"]{background:var(--metal);background-size:240% 100%;color:var(--on-gold);border-color:transparent}
+.saved-tap:focus-visible{outline:2px solid var(--focus,#C9A44C);outline-offset:2px}
+.saved-hint{margin:0;font-size:13.5px;line-height:1.45;color:var(--ink-3)}
+/* the chart, full width; the key on one line with the Chart and Table switch at its right end */
+#calc2 .c2-chart{min-width:0}
+#calc2 .chart-head{flex-wrap:nowrap;align-items:center;gap:10px 18px}
+#calc2 .chart-head .legend{order:1;flex:1 1 auto;min-width:0;flex-wrap:nowrap;white-space:nowrap;margin:0}
+#calc2 .chart-head .tabs{order:2;flex:none;margin-left:auto}
+#calc2 .chart-head .tab{padding:6px 14px;font-size:13.5px}
+/* the key's gold dash shares the class "need" with the questionnaire section, which gave it 30px of padding and pushed its words down a line */
+.legend i.need{padding:0}
+/* the sliders, two groups side by side, two controls a row */
+.c2-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.c2-group{display:grid;gap:16px;min-width:0;padding:20px 22px}
+.c2-gk{margin:0;font:700 11px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+.c2-group h2{margin:6px 0 0;font:700 22px/1.2 var(--serif);color:var(--white)}
+#calc2 .c2-group .cfields{display:grid;gap:0}
+#calc2 .c2-group .cfields .grp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px;align-items:start}
+#calc2 .c2-group .field{min-width:0}
+#calc2 .c2-group .field-head{min-width:0}
+#calc2 .c2-group .field-head label{min-width:0}
+#calc2 .c2-group .field-head output{flex:none;white-space:nowrap}
+/* every amount has room for its largest value (Chad 11-28: "$20,00" was cut off): the number box grows to fit "1,000,000" */
+#calc2 .c2-group .cfields .num{width:136px}
+#calc2 .c2-group .cfields .num input{font-size:14.5px}
+.c2-hyp{margin:0;font-size:13.5px;line-height:1.5;color:var(--ink-3);max-width:86ch}
+#calc2 details.how{margin-top:-8px}
+@media (max-width:1100px){#calc2 .c2-group .cfields .grp{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.c2-controls{grid-template-columns:minmax(0,1fr)}#calc2 .c2-group .cfields .grp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  .saved-row{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .saved-money{grid-column:1/-1}
+  .saved-tap{grid-column:span 2}
+  .saved-tap:nth-of-type(n+4){grid-column:span 3}
+  #calc2 .chart-head{flex-wrap:wrap}
+  #calc2 .chart-head .legend{flex-wrap:wrap;white-space:normal;gap:6px 14px;font-size:12.5px}
+}
+/* a stacked primary can wrap, so a long amount ("See how to get to $15,000,000") never pushes a phone sideways */
+.pair.stacked>.btn{white-space:normal;text-align:center}
+@media (max-width:620px){.c2-group{padding:16px}#calc2 .c2-group .cfields .grp{grid-template-columns:minmax(0,1fr)}}
+:root{--q-r:14px}
+.ans-lead .ans-h em{font-style:normal;color:var(--gold-bright)}
+</style>
 
 <div class="wrap" id="app">
   <div class="ribbon" id="ribbon" hidden>Preview mode: sign-ups and requests are not being saved yet.</div>
@@ -974,77 +1037,79 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
       <div class="calc2" id="calc2">
         <div class="calc2-head">
           <p class="step-k">The full calculator · When can I retire?</p>
-          <h3 class="step-h">Current illustration</h3>
-          <p class="step-p">Where the numbers could land at your retirement age if you keep saving what you save now, and how the balance could build year by year.</p>
-          <p class="step-p" data-phone>You can change the FI assumptions (age, retirement age and monthly spending) above the chart, and what you save, the interest rate and the other assumptions on the left. Everything starts filled in to match the FI number above, and the boxes and the chart update as you change it.</p>
+          <div class="ans-lead" id="whenAns" aria-live="polite"></div>
         </div>
-        <div class="ans" id="whenAns" aria-live="polite"></div>
+        <div class="saved-q" id="c2-savedQ">
+          <label class="saved-l" for="c2-savedIn">How much have you saved so far?</label>
+          <div class="saved-row" role="group" aria-label="Saved so far">
+            <div class="saved-money"><span aria-hidden="true">$</span><input id="c2-savedIn" type="text" inputmode="numeric" autocomplete="off" aria-describedby="c2-savedHint"></div>
+            <button class="saved-tap" type="button" data-saved="0" aria-pressed="false">$0</button>
+            <button class="saved-tap" type="button" data-saved="10000" aria-pressed="false">$10,000</button>
+            <button class="saved-tap" type="button" data-saved="50000" aria-pressed="false">$50,000</button>
+            <button class="saved-tap" type="button" data-saved="100000" aria-pressed="false">$100,000</button>
+            <button class="saved-tap" type="button" data-saved="250000" aria-pressed="false">$250,000</button>
+          </div>
+          <p class="saved-hint" id="c2-savedHint">It is the one number that moves this answer the most. A rough guess is fine.</p>
+        </div>
         <div class="tiles">
           <div class="tile"><div class="k">Time horizon</div><div class="v" id="c2-t1v"></div><div class="s" id="c2-t1s"></div></div>
           <div class="tile"><div class="k">Illustrated contributions</div><div class="v" id="c2-t2v"></div><div class="s" id="c2-t2s"></div></div>
           <div class="tile"><div class="k">Illustrated growth</div><div class="v" id="c2-t3v"></div><div class="s" id="c2-t3s"></div></div>
           <div class="tile"><div class="k">Illustrated income</div><div class="v" id="c2-t4v"></div><div class="s" id="c2-t4s"></div></div>
         </div>
-        <div class="shell2">
-          <section class="card scenario" aria-labelledby="c2-scnH">
-            <div>
-              <h2 id="c2-scnH">What you save and assume</h2>
-              <p class="sub">Nothing here is saved or sent until you ask.</p>
+        <div class="c2-chart viz">
+          <section class="card chart-card locked" id="c2-chartCard" aria-label="Hypothetical growth over time, full calculator">
+            <div class="reveal-cta" id="c2-revealCta">
+              <button class="btn btn-gold" type="button" id="c2-chartToggle" aria-controls="c2-chartBody">Reveal chart</button>
+              <span>A year-by-year look at how this illustration could unfold.</span>
             </div>
-            <div id="c2-fields" class="cfields" style="display:grid;gap:18px"></div>
-            <details class="how">
-              <summary>How this is calculated</summary>
-              <ul>
-                <li>Money is assumed to grow at the yearly rate you pick, compounded monthly, with contributions added at the end of each month.</li>
-                <li>The monthly spending is in today's dollars. In this illustration it is raised <b id="c2-inflNote">3%</b> a year (the Assumed inflation slider) to the retirement year, so it can be compared with the illustrated savings.</li>
-                <li>An FI number is illustrated as that future spending for a year divided by 4%, a common withdrawal rule of thumb.</li>
-                <li>Assumed Social Security and pension income would reduce the amount savings might need to cover.</li>
-                <li>Taxes, fees and market swings are not included. Actual returns vary and are never guaranteed.</li>
-              </ul>
-            </details>
+            <div class="reveal-body" id="c2-chartBody" inert aria-hidden="true">
+            <div class="chart-head">
+              <div class="legend" id="c2-legend">
+                <span><i style="background:var(--c-contrib)"></i>What you have and are saving</span>
+                <span id="c2-lgLack"><i style="background:var(--c-growth)"></i>Still lacking</span>
+                <span id="c2-lgNeed"><i class="dash need"></i>Path to the FI number</span>
+              </div>
+              <div class="tabs" role="tablist" aria-label="Chart or table"><span class="thumb" aria-hidden="true"></span>
+                <button class="tab" role="tab" id="c2-tab-chart" data-tab="chart" aria-selected="true" aria-controls="c2-pane-chart" type="button">Chart</button>
+                <button class="tab" role="tab" id="c2-tab-table" data-tab="table" aria-selected="false" aria-controls="c2-pane-table" tabindex="-1" type="button">Table</button>
+              </div>
+            </div>
+            <div id="c2-pane-chart" role="tabpanel" aria-labelledby="c2-tab-chart">
+              <div class="chart-wrap" id="c2-chartWrap"><div class="tip" id="c2-tip" hidden></div></div>
+            </div>
+            <div id="c2-pane-table" role="tabpanel" aria-labelledby="c2-tab-table" hidden>
+              <div class="table-wrap" tabindex="0">
+                <table>
+                  <thead><tr><th scope="col">Age</th><th scope="col">Year</th><th scope="col">Contributions</th><th scope="col">Growth</th><th scope="col">Balance</th></tr></thead>
+                  <tbody id="c2-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+            </div>
           </section>
-
-          <div class="viz">
-            <section class="card chart-card locked" id="c2-chartCard" aria-label="Hypothetical growth over time, full calculator">
-              <div class="reveal-cta" id="c2-revealCta">
-                <button class="btn btn-gold" type="button" id="c2-chartToggle" aria-controls="c2-chartBody">Reveal chart</button>
-                <span>A year-by-year look at how this illustration could unfold.</span>
-              </div>
-              <div class="reveal-body" id="c2-chartBody" inert aria-hidden="true">
-              <div class="chart-head">
-                <div class="tabs" role="tablist" aria-label="Chart or table"><span class="thumb" aria-hidden="true"></span>
-                  <button class="tab" role="tab" id="c2-tab-chart" data-tab="chart" aria-selected="true" aria-controls="c2-pane-chart" type="button">Chart</button>
-                  <button class="tab" role="tab" id="c2-tab-table" data-tab="table" aria-selected="false" aria-controls="c2-pane-table" tabindex="-1" type="button">Table</button>
-                </div>
-                <div class="legend" id="c2-legend">
-                  <span><i style="background:var(--c-contrib)"></i>What you have and are saving</span>
-                  <span id="c2-lgLack"><i style="background:var(--c-growth)"></i>Still lacking</span>
-                  <span id="c2-lgNeed"><i class="dash need"></i>Path to the FI number</span>
-                </div>
-              </div>
-              <div id="c2-pane-chart" role="tabpanel" aria-labelledby="c2-tab-chart">
-                <div class="chart-wrap" id="c2-chartWrap"><div class="tip" id="c2-tip" hidden></div></div>
-              </div>
-              <div id="c2-pane-table" role="tabpanel" aria-labelledby="c2-tab-table" hidden>
-                <div class="table-wrap" tabindex="0">
-                  <table>
-                    <thead><tr><th scope="col">Age</th><th scope="col">Year</th><th scope="col">Contributions</th><th scope="col">Growth</th><th scope="col">Balance</th></tr></thead>
-                    <tbody id="c2-tbody"></tbody>
-                  </table>
-                </div>
-              </div>
-              </div>
-            </section>
-          </div>
-
-          <section class="card fi-card" aria-labelledby="c2-fiH">
-            <div>
-              <h2 id="c2-fiH">FI assumptions</h2>
-              <p class="sub">Starts at the numbers above.</p>
-            </div>
+        </div>
+        <div class="c2-controls">
+          <section class="card c2-group" aria-labelledby="c2-scnH">
+            <div><p class="c2-gk">What you could be saving</p><h2 id="c2-scnH">Your savings</h2></div>
+            <div id="c2-fields" class="cfields"></div>
+          </section>
+          <section class="card c2-group" aria-labelledby="c2-fiH">
+            <div><p class="c2-gk">What it is built from</p><h2 id="c2-fiH">Your FI number</h2></div>
             <div id="c2-fieldsFi" class="cfields"></div>
           </section>
         </div>
+        <p class="c2-hyp" id="c2-hyp"></p>
+        <details class="how">
+          <summary>How this is calculated</summary>
+          <ul>
+            <li>Money is assumed to grow at the yearly rate you pick, compounded monthly, with contributions added at the end of each month.</li>
+            <li>The monthly spending is in today's dollars. In this illustration it is raised <b id="c2-inflNote">3%</b> a year (the Assumed inflation slider) to the retirement year, so it can be compared with the illustrated savings.</li>
+            <li>An FI number is illustrated as that future spending for a year divided by 4%, a common withdrawal rule of thumb.</li>
+            <li>Assumed Social Security and pension income would reduce the amount savings might need to cover.</li>
+            <li>Taxes, fees and market swings are not included. Actual returns vary and are never guaranteed.</li>
+          </ul>
+        </details>
 
         <!-- taxes on that income (Chad 11-15: "build that into the calculator as well. That way people can get an actual picture and then explain that too") -->
       </div>
@@ -1345,10 +1410,7 @@ function fieldsHtml(groups,p){
 function relabel(k,label){return Object.assign({},FM[k],{label:label})}
 /* Chad 11-15: the full calculator shows the FI projection controls (age, retirement age, spending) at the TOP RIGHT, above the chart, and what is saved / assumed
    on the LEFT of the chart; all start filled in to match the first calculator (see the prefill below) */
-var LEFT_GROUPS=[
-  {g:"What you could be saving",items:[relabel('contribution','Monthly contribution'),FM.rate,FM.savings]},
-  {g:"Other things that could change it",items:[FM.other]}
-];
+var LEFT_GROUPS=[{g:"",items:[relabel('contribution','Monthly contribution'),FM.rate,FM.savings,FM.other]}];   /* one group of four under the chart (Chad 11-28, layout A) */
 var FI_GROUPS=[{g:"",items:[FM.age,FM.retire,relabel('income','Monthly spending you want'),FM.inflation]}];   /* inflation moved to the FI projection (Chad 11-15) */
 var NEED_KEYS={age:1,retire:1,income:1};
 /* Step 1 as a centered step-by-step guide (Chad 11-15): each choice is a numbered step with a BIG title, a small explanation under it, then its value and slider */
@@ -1490,7 +1552,7 @@ function project(s){
 function inputsOf(s){return {contribution:s.contribution,rate:s.rate,savings:s.savings,age:s.age,retire:s.retire,income:s.income,other:s.other,inflation:s.inflation}}
 function inputs(){return inputsOf(S)}
 function inputs2(){return inputsOf(S2)}
-window.__fna={project:project,S:S,gateProblem:gateProblem,requestProblem:requestProblem};   /* test hook: lets a check run the math on sample inputs */
+window.__fna={project:project,whenAge:whenAge,S2:S2,S:S,gateProblem:gateProblem,requestProblem:requestProblem};   /* test hook: lets a check run the math on sample inputs */
 
 /* ================= the tax engine: a word-for-word copy of taxmath.js (tax_tests/sync_taxmath.py keeps it so) ================= */
 /* TAXMATH:BEGIN */
@@ -1660,16 +1722,33 @@ function paintGetAns(P){   /* Step 2's answer: one monthly amount, from the firs
   var el=$('#getAns');if(!el) return;
   el.innerHTML=P.goal>0&&P.needed>0&&P.yrs>0?'<p class="ans-q">How much do I need to save each month?</p><p class="ans-a">In this illustration, putting away about <b>'+money(P.needed)+' a month</b> from now to age '+S.retire+' could reach your FI number.</p><p class="ans-n">Hypothetical, not a prediction. It starts from zero and assumes '+S.rate+'% a year, and it ignores taxes and fees. The full calculator below lets you add what you already have. Actual results will differ and are not guaranteed.</p>':'';
 }
-function paintWhenAns(){   /* the full calculator's answer: about what age the savings could reach the number */
+function paintWhenAns(){   /* the full calculator's answer is the section's headline (Chad 11-28: "Lead with the answer") */
   var el=$('#whenAns');if(!el) return;
-  var w=whenAge(S2),a,d,note='<p class="ans-n">Hypothetical, not a prediction. It assumes '+S2.rate+'% a year and '+S2.inflation+'% inflation, and it ignores taxes and fees. Actual results will differ and are not guaranteed.</p>';
-  if(w.k==='covered'){el.innerHTML='<p class="ans-q">When can I retire?</p><p class="ans-a">In this illustration, other income would already cover the spending, so no savings goal would be needed.</p>';return}
-  if(w.k==='empty'){el.innerHTML='<p class="ans-q">When can I retire?</p><p class="ans-a">Add what you save each month and what you have invested so far, and you\'ll see about what age your savings could reach your FI number.</p>';return}
-  if(w.k==='never'){el.innerHTML='<p class="ans-q">When can I retire?</p><p class="ans-a">At this pace, your savings might not reach your FI number by age 100. A bigger monthly amount, more time or a lower spending target could change that, so try moving the sliders.</p>'+note;return}
-  d=w.age-S2.retire;
-  a=w.age<=S2.age?'In this illustration, what you have invested so far could already reach your FI number.'
-    :'At this pace, your savings could reach your FI number around <b>age '+w.age+'</b>.'+(d===0?' That is the age you picked.':(d<0?' That is '+(-d)+(d===-1?' year':' years')+' before the age you picked.':' That is '+d+(d===1?' year':' years')+' after the age you picked, and a bigger monthly amount could move it closer.'));
-  el.innerHTML='<p class="ans-q">When can I retire?</p><p class="ans-a">'+a+'</p>'+note;
+  var w=whenAge(S2),P=LAST2||project(S2),d,h,sub;
+  var hy=$('#c2-hyp');if(hy) hy.textContent='Hypothetical, not a prediction. It assumes '+S2.rate+'% a year and '+S2.inflation+'% inflation, and it ignores taxes and fees. Actual results will differ and are not guaranteed.';
+  if(w.k==='covered'){h='Other income could already cover it.';sub='In this illustration, other income would already cover the spending, so no savings goal would be needed.'}
+  else if(w.k==='empty'){h='When can I retire?';sub='Add what you have saved so far and what you save each month, and you\'ll see about what age your savings could reach your FI number.'}
+  else if(w.k==='never'){h='At this pace, the illustration does not reach your FI number by age 100.';sub='A bigger monthly amount, or more time, could change that picture.'}
+  else if(w.age<=S2.age){h='You could already be there.';sub='In this illustration, what you have saved so far could already reach your FI number.'}
+  else{
+    d=w.age-S2.retire;h='You could get there around <em>age '+w.age+'</em>.';
+    sub=d===0?'That is the age you picked.':(d<0?'That is '+(-d)+(d===-1?' year':' years')+' before the age you picked.'
+      :'That is '+d+(d===1?' year':' years')+' after the age you picked'+(P.needed>0?', and about '+money(P.needed)+' a month could bring it back to '+S2.retire+'.':'.'));
+  }
+  el.innerHTML='<h3 class="step-h ans-h">'+h+'</h3><p class="ans-a">'+sub+'</p>';
+}
+/* "How much have you saved so far?" (Chad 11-28): the field and the five taps write the same number the "Invested so far" slider does, both ways */
+function paintSavedQ(){
+  var i=$('#c2-savedIn');if(!i) return;
+  if(document.activeElement!==i) i.value=S2.savings.toLocaleString('en-US');
+  $$('#c2-savedQ .saved-tap').forEach(function(b){b.setAttribute('aria-pressed',String(+b.getAttribute('data-saved')===S2.savings))});
+}
+function wireSavedQ(){
+  var i=$('#c2-savedIn');if(!i) return;
+  i.addEventListener('input',function(){var v=parseNum(i.value);setVal('savings',v===null?0:v,'q',CTX2)});
+  i.addEventListener('blur',paintSavedQ);
+  $$('#c2-savedQ .saved-tap').forEach(function(b){b.addEventListener('click',function(){setVal('savings',+b.getAttribute('data-saved'),'tap',CTX2);paintSavedQ()})});
+  paintSavedQ();
 }
 function render(){   /* calculator 1: Step 1 gives the FI number, Step 2 the tiles and the chart */
   var P=project(S);LAST=P;
@@ -1722,6 +1801,7 @@ function render2(){   /* calculator 2: the full, all-in-one calculator, with its
   if(!$('#tool').hidden) drawChartTo(CH2);
   first2=false;
   paintWhenAns();
+  paintSavedQ();
   paintTaxLink(P);
   updateBar();
   paintToolEye();
@@ -2390,7 +2470,7 @@ function wireFn(){
   function showMath(){var m=$('#needCalc');if(!m||m.hidden||!m.getBoundingClientRect().height) return;window.scrollTo(0,Math.max(0,m.getBoundingClientRect().top+window.scrollY-pinOff()-10));m.classList.remove('flash');void m.offsetWidth;m.classList.add('flash')}
   ['seeMath','lpMath'].forEach(function(id){var b=$('#'+id);if(b) b.addEventListener('click',showMath)});
 }
-wireFn();buildFields();wireFields(CTX1);wireFields(CTX2);buildTopics();wireTabs(CH1);wireTabs(CH2);wireReveal(CH1);wireReveal(CH2);wireGate();wireLearnMore();wireNeed();wireReport();wireFx();renderFootContact();wireBooking();wirePin();
+wireFn();buildFields();wireFields(CTX1);wireFields(CTX2);wireSavedQ();buildTopics();wireTabs(CH1);wireTabs(CH2);wireReveal(CH1);wireReveal(CH2);wireGate();wireLearnMore();wireNeed();wireReport();wireFx();renderFootContact();wireBooking();wirePin();
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){CH1.place();CH2.place()});
 var sr=document.createElement('p');sr.id='srSum';sr.className='sr';sr.setAttribute('aria-live','polite');document.body.appendChild(sr);
 var saved=null;
