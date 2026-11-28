@@ -603,8 +603,6 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
 .card,.tile,.step{background:color-mix(in srgb,var(--surface) 86%,transparent)}
 /* ===== Version 2 front: one question at a time (age, then spending), the number, then on to the calculator ===== */
 .lp{display:grid;justify-items:center;text-align:center;gap:20px;padding:clamp(26px,5vw,60px) 0 clamp(30px,5vw,56px)}
-.lp-pill{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:999px;background:rgba(11,11,12,.55);border:1px solid rgba(232,186,84,.38);font:600 13.5px/1.2 var(--sans);color:var(--white)}
-.lp-pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold-bright);box-shadow:0 0 0 4px rgba(242,200,75,.2)}
 .lp h1{font:800 clamp(32px,5.6vw,64px)/1.06 var(--sans);letter-spacing:-.03em;color:var(--white);margin:0;text-wrap:balance}
 .lp h1 em{font:italic 700 1.04em/1 var(--serif);letter-spacing:-.01em;color:var(--gold-bright)}
 .lp-q{width:min(780px,100%);padding:26px;display:grid;gap:14px;background:rgba(21,21,22,.82);border:1px solid var(--line-2);border-radius:22px;box-shadow:0 30px 70px -40px #000}
@@ -683,7 +681,6 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
     </header>
 
     <section class="lp" aria-labelledby="lpH">
-      <span class="lp-pill">Two taps to start. No sign-in.</span>
       <h1 id="lpH">What do you want retirement to <em>look like?</em></h1>
       <div class="lp-q">
         <h2 id="lpAgeH">How old are you now?</h2>
