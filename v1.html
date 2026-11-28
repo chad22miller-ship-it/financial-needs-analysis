@@ -606,6 +606,21 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
 @media (max-width:700px){.intro{padding:28px 0 26px;margin-bottom:18px}.intro h1{font-size:34px}}
 </style>
 <style id="fn-css">
+.intro p + p{margin-top:12px}
+.intro p b{color:var(--white);font-weight:600}
+/* "What comes next" right after the FI number, and the tax card after the four cards (Chad 11-27) */
+.next{width:100%;max-width:1040px;margin:34px auto 0;padding-top:30px;border-top:1px solid var(--line-2);text-align:left;display:grid;gap:16px}
+.next .eyebrow{color:var(--accent-text)}
+.next h3{font:700 clamp(22px,2.8vw,30px)/1.2 var(--serif);color:var(--white);margin:0}
+.next>p{margin:0;color:var(--ink-2);max-width:62ch}
+.next ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:nx}
+.next li{counter-increment:nx;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:6px;align-content:start;min-width:0}
+.next li::before{content:counter(nx);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--burgundy);color:var(--gold-bright);font:800 13.5px/1 var(--sans);margin-bottom:6px}
+.next li b{font:700 18px/1.25 var(--serif);color:var(--white)}
+.next li span{font-size:14.5px;line-height:1.5;color:var(--ink-2)}
+.next .btn{justify-self:start}
+@media (max-width:760px){.next ol{grid-template-columns:minmax(0,1fr)}}
+.recap + .taxcard{margin-top:34px;padding-bottom:10px}
 /* each of the four cards has a button that opens the questionnaire on that topic (Chad 11-27) */
 .step{display:flex;flex-direction:column;align-items:flex-start}
 .step .step-cta{margin-top:auto}
@@ -621,16 +636,6 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
 .s1-out #seeMath{margin:4px auto 8px}
 .need-calc.flash{animation:moflash 1.5s ease}
 @keyframes moflash{0%{box-shadow:0 0 0 0 rgba(242,200,75,0)}25%{box-shadow:0 0 0 3px rgba(242,200,75,.75)}100%{box-shadow:0 0 0 0 rgba(242,200,75,0)}}
-.arcrow{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(18px,4vw,44px);align-items:center;border:1px solid var(--line);border-radius:20px;background:var(--surface);padding:20px 24px;min-width:0}
-.arcrow svg{width:100%;height:auto;display:block}
-.arcrow .trk{fill:none;stroke:#2B2B2F;stroke-width:14}
-.arcrow .fil{fill:none;stroke:url(#arcg);stroke-width:14}
-.arcrow text.big{font:800 44px var(--sans);fill:var(--white)}
-.arcrow text.cap{font:600 11.5px var(--sans);fill:var(--ink-3);letter-spacing:.12em}
-.arcrow h4{font:700 clamp(20px,2.4vw,26px)/1.2 var(--serif);color:var(--white);margin:0 0 8px;text-wrap:balance}
-.arcrow p{margin:0;color:var(--ink-2);font-size:15px;max-width:52ch}
-.arcrow p b{color:var(--white);font-weight:600}
-@media (max-width:640px){.arcrow{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.arcrow svg{max-width:240px}}
 
 </style>
 <div class="wrap" id="app">
@@ -701,8 +706,9 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
     <section class="intro">
       <svg class="intro-curves" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g id="introCurves"></g></svg>
       <p class="eyebrow">Financial Needs Analysis</p>
-      <h1>Let's see what you could have, and what you could need.</h1>
-      <p>Here's how this works. First I'll show you what an FI number is in plain words, and then you can plug in your own numbers and see what they could look like. It's all hypothetical, so think of it as a starting point and not a promise.</p>
+      <h1 id="introH">Let's find your FI number.</h1>
+      <p>Most people are saving for retirement without ever knowing what they're saving toward, and that makes it hard to tell if you're on track or way behind.</p>
+      <p>So this calculator gives you a target. It's called your <b>FI number</b>, and it's the amount that, if it were invested, could pay for the life you want without a paycheck. Plug in your own numbers below and you'll see yours, and a monthly amount that might help you get there. It's all hypothetical, so think of it as a starting point and not a promise.</p>
     </section>
 
     <section class="learn" aria-labelledby="learnH">
@@ -734,6 +740,17 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
         <p class="need-what" id="needWhat"></p>
         <div class="need-calc" id="needCalc" hidden></div>
         <p class="need-note" id="needInfl"></p>
+      </div>
+      <div class="next" aria-labelledby="nextH">
+        <p class="eyebrow">What comes next</p>
+        <h3 id="nextH">Now that you know your FI number</h3>
+        <p>Knowing the number is the start, and here's how the rest could go.</p>
+        <ol>
+          <li><b>See how you could get there</b><span>Step 2 is right below, and it shows what your savings could grow to and a monthly amount that might close the gap.</span></li>
+          <li><b>Look at what taxes could do</b><span>The kind of account you use could change how much you keep, and the tax estimator shows a hypothetical side by side.</span></li>
+          <li><b>Talk it through</b><span>Send me your illustration and we can go over it together, by email or a call, whichever you like.</span></li>
+        </ol>
+        <button class="btn btn-gold" type="button" data-open="lm" data-topic="plan">Talk about my next steps →</button>
       </div>
     </section>
 
@@ -793,14 +810,6 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
           <div class="tile"><div class="k">Illustrated contributions</div><div class="v" id="c2-t2v"></div><div class="s" id="c2-t2s"></div></div>
           <div class="tile"><div class="k">Illustrated growth</div><div class="v" id="c2-t3v"></div><div class="s" id="c2-t3s"></div></div>
           <div class="tile"><div class="k">Illustrated income</div><div class="v" id="c2-t4v"></div><div class="s" id="c2-t4s"></div></div>
-        </div>
-        <div class="arcrow" id="arcRow">
-          <svg viewBox="0 0 300 180" role="img" aria-labelledby="arcT"><title id="arcT">Progress toward the illustrated FI number</title>
-            <defs><linearGradient id="arcg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#9A7621"/><stop offset=".5" stop-color="#FFF0B0"/><stop offset="1" stop-color="#D6B052"/></linearGradient></defs>
-            <path class="trk" d="M 30 160 A 120 120 0 0 1 270 160"/><path class="fil" id="arcFill" d="M 30 160 A 120 120 0 0 1 270 160" stroke-dasharray="0 400"/>
-            <text class="big" id="arcPct" x="150" y="140" text-anchor="middle">0%</text><text class="cap" x="150" y="166" text-anchor="middle">OF THE WAY THERE</text>
-          </svg>
-          <div aria-live="polite"><p class="step-k">How far along</p><h4 id="arcH"></h4><p id="arcP"></p></div>
         </div>
         <div class="shell2">
           <section class="card scenario" aria-labelledby="c2-scnH">
@@ -865,23 +874,6 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
         </div>
 
         <!-- taxes on that income (Chad 11-15: "build that into the calculator as well. That way people can get an actual picture and then explain that too") -->
-        <section class="taxcard" id="taxCard" aria-labelledby="tx-h">
-          <div class="calc2-head">
-            <p class="step-k">Taxes</p>
-            <h3 class="step-h" id="tx-h">How that income could be taxed</h3>
-            <p class="step-p" id="tx-lead"></p>
-          </div>
-          <div class="tx-explain">
-            <p>Here's the part most people miss. The income in this illustration is before taxes, and how much of it you keep could depend on the kind of account the money comes out of.</p>
-            <ul>
-              <li><b>A 401(k) or traditional IRA.</b> The money usually goes in before taxes, so it's taxed as regular income when you take it out.</li>
-              <li><b>A regular brokerage account.</b> You already paid tax on what you put in, so you're mostly taxed on the profit, and profit held over a year is often taxed at lower rates.</li>
-              <li><b>A Roth 401(k) or Roth IRA.</b> You pay the tax up front, so qualified withdrawals may come out tax-free.</li>
-            </ul>
-            <p class="fine">This is general education and not tax advice. Tax rules differ from person to person and change over time, so talk with a tax professional about your own situation.</p>
-          </div>
-          <div class="taxrow"><a class="btn btn-gold" id="tx-link" href="taxes.html">See the full tax estimator →</a></div>
-        </section>
       </div>
     </div>
 
@@ -896,10 +888,27 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
       <p class="steps-p">Yearly spending is often the hard part to pin down. A Financial Needs Analysis looks at the whole picture together. From there it could illustrate an FI number and a monthly amount that might help reach it.</p>
       <ol class="steps">
         <li class="step"><span class="no">1</span><b>Your budget</b><span>What you spend each month now, and what you might want to spend later.</span><button class="btn btn-ghost btn-sm step-cta" type="button" data-open="lm" data-topic="budget">Help me build a budget →</button></li>
-        <li class="step"><span class="no">2</span><b>Your retirement</b><span>When you might stop working, and which income, like Social Security or a pension, could help cover it.</span><button class="btn btn-ghost btn-sm step-cta" type="button" data-open="lm" data-topic="plan">Talk through my retirement →</button></li>
+        <li class="step"><span class="no">2</span><b>Your retirement</b><span>When you might stop working, and which income, like Social Security or a pension, could help cover it.</span><button class="btn btn-ghost btn-sm step-cta" type="button" data-open="lm" data-topic="retire">Talk through my retirement →</button></li>
         <li class="step"><span class="no">3</span><b>Your time and savings</b><span>How many years there could be, what you have invested so far, and what you might add each month.</span><button class="btn btn-ghost btn-sm step-cta" type="button" data-open="lm" data-topic="invest">Talk about my savings →</button></li>
-        <li class="step"><span class="no">4</span><b>An FI number</b><span>A number you could aim for, and a monthly amount that might help reach it.</span><button class="btn btn-ghost btn-sm step-cta" type="button" data-open="lm" data-topic="plan">Talk about my FI number →</button></li>
+        <li class="step"><span class="no">4</span><b>An FI number</b><span>A number you could aim for, and a monthly amount that might help reach it.</span><button class="btn btn-ghost btn-sm step-cta" type="button" data-open="lm" data-topic="fi">Talk about my FI number →</button></li>
       </ol>
+    </section>
+    <section class="taxcard" id="taxCard" aria-labelledby="tx-h">
+      <div class="calc2-head">
+        <p class="step-k">Taxes</p>
+        <h3 class="step-h" id="tx-h">How that income could be taxed</h3>
+        <p class="step-p" id="tx-lead"></p>
+      </div>
+      <div class="tx-explain">
+        <p>Here's the part most people miss. The income in this illustration is before taxes, and how much of it you keep could depend on the kind of account the money comes out of.</p>
+        <ul>
+          <li><b>A 401(k) or traditional IRA.</b> The money usually goes in before taxes, so it's taxed as regular income when you take it out.</li>
+          <li><b>A regular brokerage account.</b> You already paid tax on what you put in, so you're mostly taxed on the profit, and profit held over a year is often taxed at lower rates.</li>
+          <li><b>A Roth 401(k) or Roth IRA.</b> You pay the tax up front, so qualified withdrawals may come out tax-free.</li>
+        </ul>
+        <p class="fine">This is general education and not tax advice. Tax rules differ from person to person and change over time, so talk with a tax professional about your own situation.</p>
+      </div>
+      <div class="taxrow"><a class="btn btn-gold" id="tx-link" href="taxes.html">See the full tax estimator →</a></div>
     </section>
 
     <section class="more" aria-labelledby="moreH">
@@ -1492,7 +1501,6 @@ function render(){   /* calculator 1: Step 1 gives the FI number, Step 2 the til
   updateBar();
 }
 function render2(){   /* calculator 2: the full, all-in-one calculator, with its own numbers */
-  paintArcText();
   var S=S2,P=project(S2);LAST2=P;
   $('#c2-inflNote').textContent=S.inflation+'%';
   $('#c2-t1v').textContent=P.yrs+(P.yrs===1?' year':' years');
@@ -1758,6 +1766,8 @@ function wireReveal(o){
 /* ================= topics ================= */
 var TOPICS=[
   {id:"plan",  label:"My overall plan"},
+  {id:"retire",label:"My retirement income"},   /* no tile of their own: the four cards open these two (Chad 11-28, "2 and 4 dont differ") */
+  {id:"fi",    label:"My FI number"},
   {id:"debt",  label:"Paying off debt",            icon:"i-card",    t:"Debt payoff",              d:"See how clearing a mortgage, student loans or cards could free up monthly cash to put to work."},
   {id:"protect",label:"Protecting my income",      icon:"i-shield",  t:"Protecting your income",   d:"Look at what your household might need if a paycheck stopped tomorrow."},
   {id:"budget",label:"Create a budget",           icon:"i-wallet",  t:"Create a budget",          d:"Build a simple monthly plan that could point more of what you earn toward your goals."},
@@ -1853,12 +1863,14 @@ function requestProblem(r){
 function consentText(){return $('#consentLabel').textContent.replace(/\s+/g,' ').trim()}
 function termsText(){return $('#termsLabel').textContent.replace(/\s+/g,' ').trim()}
 function setErr(id,msg){$('#'+id).textContent=msg||'';return !!msg}
+function firstName(n){n=String(n||'').trim().split(/\s+/)[0]||'';n=n.slice(0,24);return n.charAt(0).toUpperCase()+n.slice(1)}   /* the first word of the name they signed in with, for the greeting */
+function paintHi(n){var f=firstName(n);$('#introH').textContent=f?f+", let's find your FI number.":"Let's find your FI number."}
 function enterTool(a){
   a.terms=CONFIG.termsVersion;   /* only reached after the terms were agreed to (a saved session older than these terms goes back to the gate) */
   ACCESS=a;
   $('#gate').hidden=true;$('#tool').hidden=false;CH1.place();CH2.place();
   $('#whoName').textContent=a.email;
-  $('#brandSub').textContent='Hello, '+a.name;
+  $('#brandSub').textContent='Hello, '+a.name;paintHi(a.name);
   updateOpt();
   render();render2();
   window.scrollTo(0,0);
@@ -2089,33 +2101,13 @@ function wireReport(){
 }
 
 /* ================= start ================= */
-/* ===== "See the math" and the progress arc ===== */
-var ARC={pct:0,vis:REDUCED?1:0};
-function paintArc(){var f=$('#arcFill');if(f) f.setAttribute('stroke-dasharray',(Math.PI*120*ARC.pct/100*ARC.vis).toFixed(1)+' 400')}
+/* ===== "See the math" ===== */
 function paintFn(shown,P,today){   /* "See the math" shows only while there is a number to explain. It jumps to the step-by-step table (Chad 11-27 removed the separate equation box). */
   var sb=$('#seeMath');if(sb) sb.hidden=!(P.goal>0);
-}
-function paintArcText(){   /* the arc sits in the full calculator: what is invested so far, against that calculator's FI number in today's dollars */
-  var h=$('#arcH');if(!h) return;
-  var now=Math.max(0,S2.income-S2.other)*12/CONFIG.withdrawal,pct=now>0?Math.min(100,S2.savings/now*100):0;
-  ARC.pct=pct;paintArc();
-  var t=pct>=10?Math.round(pct)+'%':(pct>=1?(Math.round(pct*10)/10)+'%':(pct>0?'under 1%':'0%'));
-  $('#arcPct').textContent=pct>0&&pct<1?'<1%':Math.round(pct)+'%';
-  h.textContent='You could be '+t+' of the way there.';
-  $('#arcP').innerHTML=!(now>0)?'In this illustration, other income would already cover the spending.'
-    :(S2.savings>0?'With <b>'+money(S2.savings)+'</b> invested so far, against an illustrated FI number of <b>'+money(now)+'</b> in today\'s dollars. Hypothetical, not a forecast.'
-    :'Move the "Invested so far" slider below, and this arc fills in to show how far along you could be.');
 }
 function wireFn(){
   function showMath(){var m=$('#needCalc');if(!m||m.hidden||!m.getBoundingClientRect().height) return;window.scrollTo(0,Math.max(0,m.getBoundingClientRect().top+window.scrollY-110));m.classList.remove('flash');void m.offsetWidth;m.classList.add('flash')}
   ['seeMath','lpMath'].forEach(function(id){var b=$('#'+id);if(b) b.addEventListener('click',showMath)});
-  var tk=false;
-  function onS(){tk=false;var el=$('#arcRow');if(!el) return;var r=el.getBoundingClientRect();if(!r.height) return;   /* still locked or hidden: nothing to fill yet */
-    if(REDUCED){ARC.vis=1}else{var h=window.innerHeight;ARC.vis=Math.max(ARC.vis,Math.min(1,Math.max(0,(h-r.top-50)/(h*0.5))))}paintArc()}
-  window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(onS)}},{passive:true});
-  window.addEventListener('resize',onS);
-  if(window.ResizeObserver) new ResizeObserver(onS).observe(document.body);
-  onS();
 }
 wireFn();buildFields();wireFields(CTX1);wireFields(CTX2);buildTopics();wireTabs(CH1);wireTabs(CH2);wireReveal(CH1);wireReveal(CH2);wireGate();wireLearnMore();wireNeed();wireReport();wireFx();renderFootContact();
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){CH1.place();CH2.place()});
