@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Financial Needs Analysis</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>FI Number Calculator</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -795,6 +795,13 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
 :root .card,:root .tile,:root .step,:root .gate-card,:root .need-calc,:root .lp-q,:root .lp-opts,:root .lp-steps,:root .lp-faq details,
 :root .hero,:root .sheet,:root .next li{border:1px solid color-mix(in srgb,var(--flow,#3A3A3F) 62%,#2B2B2F)}
 :root .lp-opts,:root .lp-steps{background:color-mix(in srgb,var(--flow,#3A3A3F) 45%,#2B2B2F)}
+.lic{font-size:12.5px;line-height:1.5;color:var(--ink-3);margin:0;max-width:72ch}
+.pii-note{margin:0 0 6px}
+.rate-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:2px 0 0}
+.rate-pick .rate-l{font-size:13.5px;color:var(--ink-2);margin-right:4px}
+.rate-pick .saved-tap{width:auto;min-width:64px;height:44px;padding:0 14px;flex:0 0 auto}
+.rate-note{margin:6px 0 10px}
+@media (max-width:600px){.rate-pick .rate-l{flex-basis:100%;margin:0}.rate-pick .saved-tap{flex:1 1 0;min-width:0}}
 </style>
 <style id="slider-css">
 /* Sliders (Chad 11-28): a gold fill and a squared gold foil handle on every slider. This sheet comes after the page's own slider rules. */
@@ -1087,7 +1094,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
     <header class="top">
       <div class="brand">
         <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#brand"/></svg>
-        <div><b>Financial Needs Analysis</b><small id="brandSub">A hypothetical retirement picture</small></div>
+        <div><b>FI Number Calculator</b><small id="brandSub">A hypothetical retirement picture</small></div>
       </div>
       <div class="sp"></div>
       <div class="who"><span id="whoName"></span><button class="linkbtn" id="notYou" type="button">Not you?</button></div>
@@ -1103,7 +1110,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
     <section class="lp" aria-labelledby="lpH">
       <h1 id="lpH"><span id="lpHi">When</span> can you <em>retire?</em></h1>
       <p class="lp-lead">If you've ever wondered whether you'll have enough, you're not alone. This calculator finds your <b>FI number</b>, which means the amount that, if you have it saved and invested, could pay for the life you want without you having to work. Answer three quick questions and you'll see yours.</p>
-      <div class="sample" id="sample" role="group" aria-label="A hypothetical sample result, not your numbers: an FI number of $3,640,894 at 65 with inflation, $1,749 a month, and 18% of the way by 65."><div class="sample-figs"><div class="fi"><small>FI number</small><b>$3,640,894</b></div><div><small>Each month</small><b>$1,749</b></div><div><small>How far along</small><b>18% by 65</b></div></div><p class="sample-note"><span>A sample result. Yours takes three taps.</span><span class="hyp-tag">Hypothetical</span></p><p class="sample-line"><span>Hypothetical sample:</span> <b>$3,640,894</b> · $1,749/mo · 18% by 65</p></div>
+      <div class="sample" id="sample" role="group" aria-label="A hypothetical example, not a real client, and not your numbers: an FI number of $3,640,894 at 65 with inflation, $1,749 a month, and 18% of the way by 65."><div class="sample-figs"><div class="fi"><small>FI number</small><b>$3,640,894</b></div><div><small>Each month</small><b>$1,749</b></div><div><small>How far along</small><b>18% by 65</b></div></div><p class="sample-note"><span>A hypothetical example, not a real client. Yours takes three taps.</span><span class="hyp-tag">Hypothetical</span></p><p class="sample-line"><span>Hypothetical example:</span> <b>$3,640,894</b> · $1,749/mo · 18% by 65</p></div>
       <div class="lp-q">
         <ol class="lp-steps" id="lpSteps">
           <li><button class="lp-tab" type="button" data-lp-tab="1"><b>1</b><span>Your age</span></button></li>
@@ -1159,6 +1166,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
             <p class="lp-fi" id="lpFi">$0</p>
             <p class="lp-s" id="lpSub"></p>
             <p class="lp-s" id="lpFut"></p>
+            <p class="fine lic lp-lic" data-license>Chad Miller is a licensed Florida insurance agent. He is not a registered investment adviser or broker, and this site does not give investment, tax or legal advice.</p>
           </div>
           <div class="lp-acts pair"><button class="btn btn-gold" type="button" id="lpGo">See how to get there →</button><button class="btn-link" type="button" data-lp-go="1">Change my numbers <span class="arw" aria-hidden="true">→</span></button></div>
         </div>
@@ -1214,6 +1222,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
           <a class="btn btn-gold" data-book data-book-label="Book a call" hidden>Book a call with Chad</a>
           <button class="btn-link" type="button" data-open="lm" data-topic="plan">Talk about my next steps <span class="arw" aria-hidden="true">→</span></button>
         </div>
+        <p class="fine lic" data-license>Chad Miller is a licensed Florida insurance agent. He is not a registered investment adviser or broker, and this site does not give investment, tax or legal advice.</p>
       </div>
     </section>
 
@@ -1255,18 +1264,19 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
         </div>
         <div>
           <div class="consent">
-            <input type="checkbox" id="g-consent" checked aria-describedby="e-consent">
+            <input type="checkbox" id="g-consent" aria-describedby="e-consent">
             <label for="g-consent" id="consentLabel"></label>
           </div>
           <p class="err" id="e-consent" role="alert"></p>
         </div>
         <p class="err" id="e-form" role="alert"></p>
         <button class="btn btn-primary" id="gateBtn" type="submit">Show me how to get there →</button>
-        <p class="fine">We save your name, your email, the time you agreed and which boxes you ticked. You get the report you ask for whether or not the optional email box is ticked, and you can opt out at any time. This tool is an educational illustration with hypothetical results, not financial, tax, legal or investment advice.</p>
+        <p class="fine">We save your name, your email, the time you agreed and which boxes you ticked. You get the report you ask for whether or not the optional email box is ticked, and you can opt out at any time. This tool is an educational illustration with hypothetical results, not financial, tax, legal or investment advice. <a href="terms.html#privacy" target="_blank" rel="noopener">Privacy</a></p>
         <div class="gate-alt" id="gateAlt" hidden>
           <p class="gate-alt-h" id="gateAltLead">Or talk it through.</p>
           <a class="btn btn-ghost" data-book data-book-label="Book a call" hidden>Book a call →</a>
           <p class="fine" id="gateAltReach" hidden></p>
+          <p class="fine lic" data-license>Chad Miller is a licensed Florida insurance agent. He is not a registered investment adviser or broker, and this site does not give investment, tax or legal advice.</p>
         </div>
       </form>
     </div>
@@ -1278,6 +1288,8 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
         <p class="step-k">Step 2 · How much do I need to save each month?</p>
         <h3 class="step-h" id="howH">How you could <em>get there</em></h3>
         <p class="step-p">What it could take to reach that illustrated amount. From here on the FI number is shown in future dollars, raised for inflation to your retirement age, so it can be compared with what your savings could grow to.</p>
+        <div class="rate-pick" role="group" aria-labelledby="rateL"><span class="rate-l" id="rateL">Assumed growth rate</span><button class="saved-tap rate-tap" type="button" data-rate="4" aria-pressed="false">4%</button><button class="saved-tap rate-tap" type="button" data-rate="6" aria-pressed="false">6%</button><button class="saved-tap rate-tap" type="button" data-rate="8" aria-pressed="false">8%</button><button class="saved-tap rate-tap" type="button" data-rate="9" aria-pressed="true">9%</button></div>
+        <p class="fine rate-note" id="rateNote">The rate is a hypothetical market return, not the return of any insurance or annuity product.</p>
         <div class="ans" id="getAns" aria-live="polite"></div>
       </div>
 
@@ -1384,10 +1396,11 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
           </section>
         </div>
         <p class="c2-hyp" id="c2-hyp"></p>
+        <p class="fine lic c2-lic" data-license>Chad Miller is a licensed Florida insurance agent. He is not a registered investment adviser or broker, and this site does not give investment, tax or legal advice.</p>
         <details class="how">
           <summary>How this is calculated</summary>
           <ul>
-            <li>Money is assumed to grow by the yearly rate you pick, once a year, so $1 at 9% could be $1.09 a year later. Contributions are the same amount every month, added at the end of each month.</li>
+            <li>Money is assumed to grow by the yearly rate you pick, a hypothetical market return, not the return of any insurance or annuity product. It grows once a year, so $1 at 9% could be $1.09 a year later. Contributions are the same amount every month, added at the end of each month.</li>
             <li>The monthly spending you pick is in today's dollars. In this illustration it is raised <b id="c2-inflNote">3%</b> a year (the Assumed inflation slider) to the retirement year, so the FI number, the chart and the table are in the dollars of each year, with that inflation counted.</li>
             <li>An FI number is illustrated as that future spending for a year divided by 4%, a common withdrawal rule of thumb.</li>
             <li>Assumed Social Security and pension income would reduce the amount savings might need to cover.</li>
@@ -1399,15 +1412,15 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
       </div>
     </div>
 
-    <!-- moved here from Section 1 (Chad 11-15: "add this in a diff spot"): the four pieces of a Financial Needs Analysis, as a recap after the two steps -->
+    <!-- moved here from Section 1 (Chad 11-15: "add this in a diff spot"): the four pieces of a conversation with Chad, as a recap after the two steps -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
       <linearGradient id="gm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBFAF7"/><stop offset=".52" stop-color="#E4E2DC"/><stop offset="1" stop-color="#B9B6AE"/></linearGradient>
       <linearGradient id="gt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3BF"/><stop offset=".45" stop-color="#E8C562"/><stop offset="1" stop-color="#B58B2A"/></linearGradient>
       <radialGradient id="gd" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFF6CC"/><stop offset=".5" stop-color="#E3BC55"/><stop offset="1" stop-color="#9A7420"/></radialGradient>
     </defs></svg>
     <section class="recap" aria-labelledby="recapH">
-      <h3 class="steps-h" id="recapH">Where a Financial Needs Analysis comes in</h3>
-      <p class="steps-p">Yearly spending is often the hard part to pin down. A Financial Needs Analysis looks at the whole picture together. From there it could illustrate an FI number and a monthly amount that might help reach it.</p>
+      <h3 class="steps-h" id="recapH">Where a conversation with Chad comes in</h3>
+      <p class="steps-p">Yearly spending is often the hard part to pin down. A conversation with Chad looks at the whole picture, including how life insurance and annuities could fit. From there it could illustrate an FI number and a monthly amount that might help reach it.</p>
       <ol class="steps steps3">
         <li class="step"><span class="no">1</span><b>Your budget</b><span>What you spend each month now, and what you might want to spend later.</span><button class="btn btn-ghost btn-sm step-cta" type="button" data-open="lm" data-topic="budget">Help me build a budget →</button></li>
         <li class="step"><span class="no">2</span><b>Your FI number</b><span>The target that pulls it all together: when you might stop working, what could still pay you, and the amount it could take.</span><button class="btn btn-ghost btn-sm step-cta" type="button" data-open="lm" data-topic="fi">Is my FI number reachable? →</button></li>
@@ -1428,7 +1441,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
       <h2 id="needH">What would you like to learn more about?</h2>
       <p>Type what you're needing and where you are, and we'll start there. It goes along with the hypothetical numbers on your screen.</p>
       <div class="needform">
-        <div class="fld"><label for="need-msg">What are you needing, or what would you like to learn more about?</label><textarea class="inp" id="need-msg" maxlength="600"></textarea></div>
+        <div class="fld"><label for="need-msg">What are you needing, or what would you like to learn more about?</label><p class="fine pii-note" id="need-msg-pii">Please do not enter Social Security numbers, account numbers or health details.</p><textarea class="inp" id="need-msg" maxlength="600" aria-describedby="need-msg-pii"></textarea></div>
         <div class="fld"><label for="need-where">Where are you? City or state (optional)</label><input class="inp" id="need-where" type="text" maxlength="60" autocomplete="address-level2"></div>
         <div class="fld">
           <span class="lbl" id="need-pref-l">How should we reach you?</span>
@@ -1484,12 +1497,12 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
     <section class="lp-faq" aria-labelledby="lpFaqH">
       <p class="eyebrow">Straight answers</p>
       <h2 id="lpFaqH">The retirement questions people <em>ask most.</em></h2>
-      <p>The first list comes from the retirement questions people search most and the ones advisors say they hear most. The answers are general education, not advice for your situation.</p>
+      <p>The first list comes from the retirement questions people search most and the ones people ask about most. The answers are general education, not advice for your situation.</p>
       <div class="lp-faq-cols">
         <div class="lp-faq-list">
           <h3>About retirement</h3>
           <details><summary>How much do I need to retire?</summary><p>It depends on what you want to spend. One common rule of thumb is a year of spending divided by 4%, which is the same as 25 times a year of spending. Spending $5,000 a month is $60,000 a year, and $60,000 divided by 4% is $1,500,000 in today's dollars. The calculator then raises that for inflation to the age you might retire, so at 3% a year over 30 years it could be about $3,640,894, and it does this with your own numbers.</p></details>
-          <details><summary>When can I retire?</summary><p>One way to think about it: when what you have invested could cover what you plan to spend. Retiring earlier means the money may need to last longer, so some early-retirement planners aim for 28 to 30 times a year of spending and not 25.</p></details>
+          <details><summary>When can I retire?</summary><p>One way to think about it: when what you have invested could cover what you plan to spend. Retiring earlier means the money may need to last longer, so some people who retire early aim for 28 to 30 times a year of spending and not 25.</p></details>
           <details><summary>How much should I save each month?</summary><p>Enough to close the gap between what your savings could grow to and your FI number. Step 2 of the calculator shows a hypothetical monthly amount for the numbers you enter.</p></details>
           <details><summary>Am I behind for my age?</summary><p>One widely quoted guideline, from Fidelity, suggests about 1 times your salary saved by age 30, 3 times by 40, 6 times by 50 and 10 times by 67. It is a rough yardstick. Your own number depends on what you plan to spend, which is what the calculator works from.</p></details>
           <details><summary>How reliable is the 4% rule?</summary><p>It is a rule of thumb, not a promise. It comes from research on 30-year retirements, often called the Trinity Study. Returns vary, and a longer retirement may call for taking out less each year.</p></details>
@@ -1507,8 +1520,10 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
 
     <footer class="foot">
       <p>For education and illustration only. This is not financial, tax, legal or investment advice, and it does not recommend any product. Results use the assumptions listed under "How this is calculated" and are hypothetical illustrations, not predictions. Actual returns vary and are not guaranteed.</p>
+      <p class="lic" data-license>Chad Miller is a licensed Florida insurance agent. He is not a registered investment adviser or broker, and this site does not give investment, tax or legal advice.</p>
+      <p>This site is for adults 18 and over.</p>
       <p class="contactline" id="footContact" hidden></p>
-      <div class="links"><span id="optLine"><button class="linkbtn" id="optOpen" type="button">Opt out of emails</button></span><a href="terms.html" target="_blank" rel="noopener">Terms and Privacy Policy</a><a href="terms.pdf" download>Download (PDF)</a></div>
+      <div class="links"><span id="optLine"><button class="linkbtn" id="optOpen" type="button">Opt out of emails</button></span><a href="terms.html" target="_blank" rel="noopener">Terms and Privacy Policy</a><a href="terms.html#privacy" target="_blank" rel="noopener">Privacy</a><a href="terms.pdf" download>Download (PDF)</a></div>
     </footer>
 
     <button class="btn btn-primary fab" type="button" data-open="lm">Learn More →</button>
@@ -1536,12 +1551,13 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
           <p class="fine">Adding a number means you're OK with a call about this request.</p>
           <p class="err" id="lm-phone-e" role="alert"></p>
         </div>
-        <div class="fld"><label for="lm-msg" id="lm-msg-l">What would you like to learn more about? (optional)</label><textarea class="inp" id="lm-msg" maxlength="600"></textarea></div>
+        <div class="fld"><label for="lm-msg" id="lm-msg-l">What would you like to learn more about? (optional)</label><p class="fine pii-note" id="lm-msg-pii">Please do not enter Social Security numbers, account numbers or health details.</p><textarea class="inp" id="lm-msg" maxlength="600" aria-describedby="lm-msg-pii"></textarea></div>
         <div class="fld"><label for="lm-where">Where are you? City or state (optional)</label><input class="inp" id="lm-where" type="text" maxlength="60" autocomplete="address-level2"></div>
         <label class="check"><input type="checkbox" id="lm-report" checked><span>Also email me a copy of this hypothetical report</span></label>
         <p class="err" id="lm-err" role="alert"></p>
         <button class="btn btn-primary" id="lmBtn" type="submit">Send my request</button>
         <p class="fine lm-book" data-book hidden>Rather pick a time yourself? <a data-book-label="Book a call">Book a call</a>. It opens TidyCal, a separate scheduling site.</p>
+        <p class="fine lic lm-lic" data-license>Chad Miller is a licensed Florida insurance agent. He is not a registered investment adviser or broker, and this site does not give investment, tax or legal advice.</p>
       </form>
       <div id="lmDone" hidden style="display:grid;gap:14px">
         <h2>Thank you, <span id="lmName"></span>.</h2>
@@ -1582,6 +1598,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
 var CONFIG={
   senderName:"Chad Miller",            /* your name, used in the consent line. Empty = "the person who shared this tool" */
   contact:{name:"Chad Miller",phone:"(385) 520-3988",email:"the1moneymanager@gmail.com",bookingUrl:"https://tidycal.com/chad-miller/60-minute-meeting-1jxz4je"},   /* shown after someone taps Learn More, and in the page footer */
+  license:{name:"Chad Miller",state:"Florida",type:"insurance agent",number:""},   /* LICENSED AGENT LINE (Fla. Stat. 626.9541(1)(ff)): type the license number between the quotes and it appears in every disclosure line. Empty = no number shown */
   leadEndpoint:"https://script.google.com/macros/s/AKfycbwQCv3kMhZSdTBq3SF8Bge2Q9Np03jN3n7Qu3M2srtiFE48VpR8FkIbbStouUiCybrsTg/exec",          /* where sign-ups, requests and opt-outs are POSTed. Empty = preview mode (nothing saved) */
   consentVersion:"2026-11-28",
   termsVersion:"2026-11-28",   /* the Terms and Conditions and Privacy Policy in terms.html: bump this when they change, and everyone agrees again */
@@ -1623,6 +1640,19 @@ function getSource(){
   try{var q=new URLSearchParams(location.search);var v=(q.get('ref')||q.get('src')||q.get('k')||'').replace(/[^\w\-]/g,'').slice(0,34);return v&&tag?v+'-'+tag:(v||tag)}catch(e){return tag}
 }
 
+/* ================= the licensed agent line (Fla. Stat. 626.9541(1)(ff); Rule 69B-215.235): built from CONFIG.license, shown wherever a [data-license] element sits ================= */
+function licenseText(){
+  var L=CONFIG.license||{},n=String(L.number||'').trim();
+  return (L.name||'Chad Miller')+' is a licensed '+(L.state||'Florida')+' '+(L.type||'insurance agent')+(n?', license #'+n:'')
+    +'. He is not a registered investment adviser or broker, and this site does not give investment, tax or legal advice.';
+}
+function paintLicense(root){$$('[data-license]',root).forEach(function(p){p.textContent=licenseText()})}
+function licenseNode(){var p=document.createElement('p');p.className='fine lic';p.setAttribute('data-license','');p.textContent=licenseText();return p}
+
+/* Step 2's growth rate (compliance fix, 11-28): 4, 6, 8 or 9% a year, 9% to start. It is the same S.rate the first calculator has always used. */
+function paintRate(){$$('.rate-tap').forEach(function(b){b.setAttribute('aria-pressed',String(+b.getAttribute('data-rate')===S.rate))})}
+function wireRate(){$$('.rate-tap').forEach(function(b){b.addEventListener('click',function(){S.rate=+b.getAttribute('data-rate');paintRate();render()})});paintRate()}
+
 /* ================= sending: the one place data leaves the page ================= */
 function sendLead(payload){
   if(!CONFIG.leadEndpoint) return Promise.resolve({ok:true,preview:true});
@@ -1662,7 +1692,7 @@ var NEED_GROUPS=[
 var HOW_GROUPS=[
   {g:"What you could be doing now",items:[
     {k:"contribution",label:"Monthly savings now",min:0,max:20000,step:250,mark:1000,def:0,pre:"$",suf:"/mo",fmt:function(v){return money(v)+"/mo"}},
-    {k:"rate",label:"Assumed interest rate",min:0,max:25,step:1,snap:1,def:0,suf:"% a year",fmt:function(v){return v+"% a year"}},
+    {k:"rate",label:"Assumed growth rate",hint:"A hypothetical market return, not the return of any insurance or annuity product.",min:0,max:25,step:1,snap:1,def:0,suf:"% a year",fmt:function(v){return v+"% a year"}},
     {k:"savings",label:"Invested so far",min:0,max:500000,step:1000,mark:1000,def:0,hard:5000000,pre:"$",fmt:money}   /* a big-number slider: it moves in $1,000s */
   ]},
   {g:"Other things that could change it",items:[
@@ -1709,7 +1739,7 @@ function fieldsHtml(groups,p){
         +'<div class="rng"><input type="range" id="'+p+'r-'+f.k+'" min="'+f.min+'" max="'+f.max+'" step="'+(f.sub?f.step/f.sub:f.step)+'" aria-label="'+f.label+' slider">'+ticksHtml(f)+'</div>'
         +'<div class="num">'+(f.pre?'<span aria-hidden="true">'+f.pre+'</span>':'')
         +'<input id="'+p+'n-'+f.k+'" type="text" inputmode="numeric" autocomplete="off">'
-        +(f.suf?'<span aria-hidden="true">'+f.suf+'</span>':'')+'</div></div>';
+        +(f.suf?'<span aria-hidden="true">'+f.suf+'</span>':'')+'</div>'+(f.hint?'<p class="fine fhint">'+f.hint+'</p>':'')+'</div>';
     });
     html+='</div>';
   });
@@ -2033,12 +2063,12 @@ function whenAge(s){
 }
 function paintGetAns(P){   /* Step 2's answer: one monthly amount, from the first calculator (it starts from zero at its fixed rate) */
   var el=$('#getAns');if(!el) return;
-  el.innerHTML=P.goal>0&&P.needed>0&&P.yrs>0?'<p class="ans-q">How much do I need to save each month?</p><p class="ans-a">In this illustration, putting away about <b>'+money(P.needed)+' a month</b> from now to age '+S.retire+' could reach your FI number.</p><p class="ans-n">Hypothetical, not a prediction. It starts from zero, assumes '+S.rate+'% a year and '+S.inflation+'% yearly inflation, keeps the same amount every month, and ignores taxes and fees. The full calculator below lets you add what you already have. Actual results will differ and are not guaranteed.</p>':'';
+  el.innerHTML=P.goal>0&&P.needed>0&&P.yrs>0?'<p class="ans-q">How much do I need to save each month?</p><p class="ans-a">In this illustration, putting away about <b>'+money(P.needed)+' a month</b> from now to age '+S.retire+' could reach your FI number.</p><p class="ans-n">An estimate based on the assumptions above, not a prediction. It starts from zero, assumes '+S.rate+'% a year (a hypothetical market return, not the return of any insurance or annuity product) and '+S.inflation+'% yearly inflation, keeps the same amount every month, and ignores taxes and fees. The full calculator below lets you add what you already have. Actual results could be higher or lower.</p>':'';
 }
 function paintWhenAns(){   /* the full calculator's answer is the section's headline (Chad 11-28: "Lead with the answer") */
   var el=$('#whenAns');if(!el) return;
   var w=whenAge(S2),P=LAST2||project(S2),d,h,sub;
-  var hy=$('#c2-hyp');if(hy) hy.textContent='Hypothetical, not a prediction. It assumes '+S2.rate+'% a year and '+S2.inflation+'% yearly inflation, keeps the monthly contribution the same every month, and ignores taxes and fees. Actual results will differ and are not guaranteed.';
+  var hy=$('#c2-hyp');if(hy) hy.textContent='The age, the monthly amount and the chart are an estimate based on the assumptions above, not a prediction. It assumes '+S2.rate+'% a year (a hypothetical market return, not the return of any insurance or annuity product) and '+S2.inflation+'% yearly inflation, keeps the monthly contribution the same every month, and ignores taxes and fees. Actual results could be higher or lower.';
   if(w.k==='covered'){h='Other income could already cover it.';sub='In this illustration, other income would already cover the spending, so no savings goal would be needed.'}
   else if(w.k==='empty'){h='When can I retire?';sub='Add what you have invested so far and what you add each month, and you\'ll see about what age your savings could reach your FI number.'}
   else if(w.k==='never'){h='At this pace, the illustration does not reach your FI number by age 100.';sub='A bigger monthly amount, or more time, could change that picture.'}
@@ -2048,7 +2078,7 @@ function paintWhenAns(){   /* the full calculator's answer is the section's head
     sub=d===0?'That is the age you picked.':(d<0?'That is '+(-d)+(d===-1?' year':' years')+' before the age you picked.'
       :'That is '+d+(d===1?' year':' years')+' after the age you picked'+(P.needed>0?', and about '+money(P.needed)+' a month could bring it back to '+S2.retire+'.':'.'));
   }
-  el.innerHTML='<h3 class="step-h ans-h">'+h+'</h3><p class="ans-a">'+sub+'</p>';
+  el.innerHTML='<h3 class="step-h ans-h">'+h+'</h3><p class="ans-a">'+sub+'</p><p class="c2-hyp">An estimate, not a prediction. The assumptions it rests on are just below.</p>';
 }
 /* "How much do you have invested right now?" (Chad 11-28): the field and the five taps write the same number the "Invested so far" slider does, both ways */
 function paintSavedQ(){
@@ -2293,7 +2323,7 @@ function drawChartTo(o){
     var redH=ih*(P.goal/yMax);
     if(o.need){
       var head=(gapIn&&P.needed>0?'Save about '+money(P.needed):'Saving '+money(S.contribution))+' a month';
-      var sub='for '+P.yrs+' years at an assumed '+S.rate+'% a year, with '+S.inflation+'% inflation, in this illustration';
+      var sub='for '+P.yrs+' years at an assumed '+S.rate+'% a year (a hypothetical market return, not the return of any insurance or annuity product), with '+S.inflation+'% inflation, in this illustration';
       noteHtml='<b>'+head+'</b> '+sub+'.';
       /* Chad 11-27 ("make this save per month number inside the red but centered"): only the amount a month goes inside the red, in big gold,
          centered. It sits at the middle of the chart when the red is tall enough there; otherwise it slides right (the red is a wedge that
@@ -2609,14 +2639,14 @@ function wireGate(){
       enterTool(a,true);
     }
     if(hp){done();return}   /* a bot filled the hidden field: let it in, send nothing */
-    sendLead({type:'signup',name:name,email:email,consent:ok,consentText:consentText(),consentVersion:CONFIG.consentVersion,terms:true,termsText:termsText(),termsVersion:CONFIG.termsVersion,source:getSource(),at:new Date().toISOString()})
+    sendLead({type:'signup',name:name,email:email,consent:ok,consentText:consentText(),consentVersion:CONFIG.consentVersion,terms:true,termsText:termsText(),termsVersion:CONFIG.termsVersion,formVersion:'v2 / terms '+CONFIG.termsVersion,source:getSource(),at:new Date().toISOString()})
       .then(function(r){
         if(!r.ok){btn.disabled=false;btn.textContent='Show me how to get there →';setErr('e-form',gateProblem(r));return}
         done();
       });
   });
   $('#notYou').addEventListener('click',function(){
-    store.del(KEY);$('#g-name').value='';$('#g-email').value='';$('#g-consent').checked=true;$('#g-terms').checked=false;showGate();   /* the Terms box is always ticked by hand */
+    store.del(KEY);$('#g-name').value='';$('#g-email').value='';$('#g-consent').checked=false;$('#g-terms').checked=false;showGate();   /* the Terms box is always ticked by hand */
   });
   $('#ooYes').addEventListener('click',function(){
     var b=$('#ooYes');b.disabled=true;$('#ooErr').textContent='';
@@ -2651,7 +2681,7 @@ function renderContact(){
   });
   if(c.bookingUrl){
     var a=document.createElement('a');a.href=c.bookingUrl;a.target='_blank';a.rel='noopener noreferrer';a.className='btn btn-gold';a.textContent='Book a call now →';
-    box.appendChild(a);
+    box.appendChild(a);box.appendChild(licenseNode());
   }
   box.hidden=!box.childNodes.length;
 }
@@ -2949,7 +2979,7 @@ function wireFn(){
   function showMath(){var m=$('#needCalc');if(!m||m.hidden||!m.getBoundingClientRect().height) return;window.scrollTo(0,Math.max(0,m.getBoundingClientRect().top+window.scrollY-pinOff()-10));m.classList.remove('flash');void m.offsetWidth;m.classList.add('flash')}
   ['seeMath','lpMath'].forEach(function(id){var b=$('#'+id);if(b) b.addEventListener('click',showMath)});
 }
-wireFn();buildFields();wireFields(CTX1);wireFields(CTX2);wireSavedQ();buildTopics();wireTabs(CH1);wireTabs(CH2);wireReveal(CH1);wireReveal(CH2);wireGate();wireLearnMore();wireNeed();wireReport();wireFx();renderFootContact();renderGateAlt();wireBooking();wirePin();
+wireFn();buildFields();wireFields(CTX1);wireFields(CTX2);wireSavedQ();buildTopics();wireTabs(CH1);wireTabs(CH2);wireReveal(CH1);wireReveal(CH2);wireGate();wireLearnMore();wireNeed();wireReport();wireFx();renderFootContact();paintLicense();wireRate();renderGateAlt();wireBooking();wirePin();
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){CH1.place();CH2.place()});
 var sr=document.createElement('p');sr.id='srSum';sr.className='sr';sr.setAttribute('aria-live','polite');document.body.appendChild(sr);
 var saved=null;

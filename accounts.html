@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>
-/* Account Types: a second tool on the same setup as the Financial Needs Analysis calculator (same gate, header, sheets, motion).
+/* Account Types: a second tool on the same setup as the FI Number Calculator (same gate, header, sheets, motion).
    Matte black, hairline rules, one card (the controls). The outputs are plain: a sentence, a chart, a table. */
 :root{
   color-scheme:dark;
@@ -411,6 +411,8 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
 .bgfx .c{background:radial-gradient(64% 46% at 50% 106%,rgba(110,24,48,.78),transparent 72%);opacity:var(--sp)}
 .card,.tile,.step{background:color-mix(in srgb,var(--surface) 86%,transparent)}
 
+.lic{font-size:12.5px;line-height:1.5;color:var(--ink-3);margin:0;max-width:72ch}
+.pii-note{margin:0 0 6px}
 </style>
 <style id="slider-css">
 /* Sliders (Chad 11-28): a gold fill and a squared gold foil handle on every slider. This sheet comes after the page's own slider rules. */
@@ -503,14 +505,14 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
         </div>
         <div>
           <div class="consent">
-            <input type="checkbox" id="g-consent" checked aria-describedby="e-consent">
+            <input type="checkbox" id="g-consent" aria-describedby="e-consent">
             <label for="g-consent" id="consentLabel"></label>
           </div>
           <p class="err" id="e-consent" role="alert"></p>
         </div>
         <p class="err" id="e-form" role="alert"></p>
         <button class="btn btn-primary" id="gateBtn" type="submit">Open the tool →</button>
-        <p class="fine">We save your name, your email, the time you agreed and which boxes you ticked. You get the report you ask for whether or not the optional email box is ticked, and you can opt out at any time. This tool is an educational illustration, not financial, tax, legal or investment advice.</p>
+        <p class="fine">We save your name, your email, the time you agreed and which boxes you ticked. You get the report you ask for whether or not the optional email box is ticked, and you can opt out at any time. This tool is an educational illustration, not financial, tax, legal or investment advice. <a href="terms.html#privacy" target="_blank" rel="noopener">Privacy</a></p>
       </form>
     </div>
   </main>
@@ -520,7 +522,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
     <header class="top">
       <div class="brand">
         <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#brand"/></svg>
-        <div><b>Financial Needs Analysis</b><small id="brandSub">Account types</small></div>
+        <div><b>FI Number Calculator</b><small id="brandSub">Account types</small></div>
       </div>
       <div class="sp"></div>
       <div class="who"><span id="whoName"></span><button class="linkbtn" id="notYou" type="button">Not you?</button></div>
@@ -528,7 +530,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
     </header>
 
     <section class="intro">
-      <a class="back" href="index.html">← Financial Needs Analysis calculator</a>
+      <a class="back" href="index.html">← FI Number Calculator</a>
       <p class="eyebrow">Account types</p>
       <h1>How the same money could grow in different accounts</h1>
       <p>This hypothetical illustration puts the same money into three kinds of account and shows how each one could look after taxes. Change the rate, the monthly amounts and the tax assumptions to see how the picture might move. It is a teaching tool, not a forecast.</p>
@@ -575,6 +577,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
           <p class="eyebrow" id="verdictEy">In this illustration</p>
           <p class="v-line" id="verdict"></p>
           <p class="v-sub" id="verdictSub"></p>
+          <p class="fine lic" data-license>Chad Miller is a licensed Florida insurance agent. He is not a registered investment adviser or broker, and this site does not give investment, tax or legal advice.</p>
         </section>
 
         <section class="osec reveal-sec locked" id="chartSec" aria-labelledby="chartH">
@@ -621,14 +624,14 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
         <details class="how">
           <summary>How this is calculated</summary>
           <ul>
-            <li>Money grows at the yearly rate divided by 12 each month. Each deposit lands at the end of the month, and every account starts at $0.</li>
+            <li>Money grows at the yearly rate you pick, a hypothetical market return, not the return of any insurance or annuity product, divided by 12 each month. Each deposit lands at the end of the month, and every account starts at $0.</li>
             <li><b>Tax-exempt:</b> the monthly amount goes in after tax. In this illustration its growth and its withdrawals are not taxed.</li>
             <li><b>Tax-deferred:</b> with "Same take-home cost", each deposit is the monthly amount divided by one minus your tax rate today, as if it were made before tax. With "Same amount in", the deposit is the monthly amount. The balance at the end is reduced by the tax rate on withdrawals.</li>
             <li><b>Taxable:</b> each month, the share of growth taxed each year (think dividends) is taxed at the rate on investment gains and the rest of the growth stays invested. The gain that has not been taxed yet is taxed at that rate as if the account were sold at the end.</li>
             <li>"What you could keep after taxes" is the balance minus the tax owed when taken out. "Added by the additional contribution" is that figure with the additional amount minus the same figure with the current monthly investment alone.</li>
           </ul>
         </details>
-        <p class="notes">Hypothetical illustration for education only, not tax, legal or investment advice. The same return before tax is assumed in all three accounts, and the figures are in future (nominal) dollars, not adjusted for inflation. Contribution limits, income limits for Roth accounts, early-withdrawal penalties, required distributions, state taxes and changes in tax law are not modeled. Returns vary and are not guaranteed.</p>
+        <p class="notes">Hypothetical illustration for education only, not tax, legal or investment advice. The same return before tax, a hypothetical market return, not the return of any insurance or annuity product, is assumed in all three accounts, and the figures are in future (nominal) dollars, not adjusted for inflation. Contribution limits, income limits for Roth accounts, early-withdrawal penalties, required distributions, state taxes and changes in tax law are not modeled. Returns vary and are not guaranteed.</p>
 
         <div class="cta">
           <p>Curious how an illustration like this could apply to your own situation?</p>
@@ -639,8 +642,10 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
 
     <footer class="foot">
       <p>For education and illustration only. This is not financial, tax, legal or investment advice, and it does not recommend any product. Results are hypothetical and use the assumptions listed under "How this is calculated". Actual returns vary and are not guaranteed.</p>
+      <p class="lic" data-license>Chad Miller is a licensed Florida insurance agent. He is not a registered investment adviser or broker, and this site does not give investment, tax or legal advice.</p>
+      <p>This site is for adults 18 and over.</p>
       <p class="contactline" id="footContact" hidden></p>
-      <div class="links"><a href="index.html">← Financial Needs Analysis calculator</a><a href="taxes.html">Tax picture</a><span id="optLine"><button class="linkbtn" id="optOpen" type="button">Opt out of emails</button></span><a href="terms.html" target="_blank" rel="noopener">Terms and Privacy Policy</a><a href="terms.pdf" download>Download (PDF)</a></div>
+      <div class="links"><a href="index.html">← FI Number Calculator</a><a href="taxes.html">Tax picture</a><span id="optLine"><button class="linkbtn" id="optOpen" type="button">Opt out of emails</button></span><a href="terms.html" target="_blank" rel="noopener">Terms and Privacy Policy</a><a href="terms.html#privacy" target="_blank" rel="noopener">Privacy</a><a href="terms.pdf" download>Download (PDF)</a></div>
     </footer>
 
     <button class="btn btn-primary fab" type="button" data-open="lm">Learn More →</button>
@@ -668,7 +673,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
           <p class="fine">Adding a number means you're OK with a call about this request.</p>
           <p class="err" id="lm-phone-e" role="alert"></p>
         </div>
-        <div class="fld"><label for="lm-msg">Anything else? (optional)</label><textarea class="inp" id="lm-msg" maxlength="600"></textarea></div>
+        <div class="fld"><label for="lm-msg">Anything else? (optional)</label><p class="fine pii-note" id="lm-msg-pii">Please do not enter Social Security numbers, account numbers or health details.</p><textarea class="inp" id="lm-msg" maxlength="600" aria-describedby="lm-msg-pii"></textarea></div>
         <label hidden><input type="checkbox" id="lm-report"><span>Also email me a copy of my report</span></label><!-- hidden on this page: this tool never emails a report, and sendReport is always false -->
         <p class="err" id="lm-err" role="alert"></p>
         <button class="btn btn-primary" id="lmBtn" type="submit">Send my request</button>
@@ -712,6 +717,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
 var CONFIG={
   senderName:"Chad Miller",            /* your name, used in the consent line. Empty = "the person who shared this tool" */
   contact:{name:"Chad Miller",phone:"(385) 520-3988",email:"the1moneymanager@gmail.com",bookingUrl:"https://tidycal.com/chad-miller/60-minute-meeting-1jxz4je"},   /* shown after someone taps Learn More, and in the page footer */
+  license:{name:"Chad Miller",state:"Florida",type:"insurance agent",number:""},   /* LICENSED AGENT LINE (Fla. Stat. 626.9541(1)(ff)): type the license number between the quotes and it appears in every disclosure line. Empty = no number shown */
   leadEndpoint:"https://script.google.com/macros/s/AKfycbwQCv3kMhZSdTBq3SF8Bge2Q9Np03jN3n7Qu3M2srtiFE48VpR8FkIbbStouUiCybrsTg/exec",          /* where sign-ups, requests and opt-outs are POSTed. Empty = preview mode (nothing saved) */
   consentVersion:"2026-11-28",
   termsVersion:"2026-11-28",   /* the Terms and Conditions and Privacy Policy in terms.html: bump this when they change, and everyone agrees again */
@@ -745,6 +751,15 @@ function getSource(){
   try{var q=new URLSearchParams(location.search);var v=(q.get('ref')||q.get('src')||q.get('k')||'').replace(/[^\w\-]/g,'').slice(0,34);return v&&tag?v+'-'+tag:(v||tag)}catch(e){return tag}
 }
 
+/* ================= the licensed agent line (Fla. Stat. 626.9541(1)(ff); Rule 69B-215.235): built from CONFIG.license, shown wherever a [data-license] element sits ================= */
+function licenseText(){
+  var L=CONFIG.license||{},n=String(L.number||'').trim();
+  return (L.name||'Chad Miller')+' is a licensed '+(L.state||'Florida')+' '+(L.type||'insurance agent')+(n?', license #'+n:'')
+    +'. He is not a registered investment adviser or broker, and this site does not give investment, tax or legal advice.';
+}
+function paintLicense(root){$$('[data-license]',root).forEach(function(p){p.textContent=licenseText()})}
+function licenseNode(){var p=document.createElement('p');p.className='fine lic';p.setAttribute('data-license','');p.textContent=licenseText();return p}
+
 /* ================= sending: the one place data leaves the page ================= */
 function sendLead(payload){
   if(!CONFIG.leadEndpoint) return Promise.resolve({ok:true,preview:true});
@@ -770,7 +785,7 @@ function sendLead(payload){
 /* ================= assumption fields ================= */
 var GROUPS=[
   {g:"The investment",items:[
-    {k:"rate",label:"Interest rate on investment",min:0,max:25,step:1,def:9,suf:"% a year",fmt:function(v){return v+"% a year"}},
+    {k:"rate",label:"Assumed growth rate",hint:"A hypothetical market return, not the return of any insurance or annuity product.",min:0,max:25,step:1,def:9,suf:"% a year",fmt:function(v){return v+"% a year"}},
     {k:"current",label:"Current monthly investment",min:0,max:3000,step:25,mark:250,snap:500,pull:150,def:250,pre:"$",suf:"/mo",fmt:function(v){return money(v)+"/mo"},pair:"start"},
     {k:"extra",label:"Additional monthly contribution",min:0,max:3000,step:25,mark:250,def:100,pre:"$",suf:"/mo",fmt:function(v){return money(v)+"/mo"},pair:"end"},
     {k:"years",label:"Years invested",min:1,max:50,step:1,def:30,suf:"yrs",fmt:function(v){return v+(v===1?" year":" years")}}
@@ -966,7 +981,7 @@ function verdictFor(M,C){
     var L=lead[0],vs=rest.indexOf('tax')>-1?'tax':(v[rest[0]]>=v[rest[1]]?rest[0]:rest[1]);
     h='In this illustration, the <b>'+NAMES[L]+'</b> could end with the most after taxes and '+yrs+': about '+top+', which is <b>'+money(max-v[vs])+'</b> more than the '+NAMES[vs]+'.';
   }
-  return {h:h,s:'Based on '+money(C)+' a month ('+money(S.current)+' current plus '+money(S.extra)+' additional) at '+S.rate+'% a year. A hypothetical illustration, not a forecast.'};
+  return {h:h,s:'Based on '+money(C)+' a month ('+money(S.current)+' current plus '+money(S.extra)+' additional) at '+S.rate+'% a year, a hypothetical market return, not the return of any insurance or annuity product. A hypothetical illustration, not a forecast.'};
 }
 function fillTable(){
   if(!LAST) return;
@@ -1238,14 +1253,14 @@ function wireGate(){
       enterTool(a);
     }
     if(hp){done();return}   /* a bot filled the hidden field: let it in, send nothing */
-    sendLead({type:'signup',name:name,email:email,consent:ok,consentText:consentText(),consentVersion:CONFIG.consentVersion,terms:true,termsText:termsText(),termsVersion:CONFIG.termsVersion,source:getSource(),at:new Date().toISOString()})
+    sendLead({type:'signup',name:name,email:email,consent:ok,consentText:consentText(),consentVersion:CONFIG.consentVersion,terms:true,termsText:termsText(),termsVersion:CONFIG.termsVersion,formVersion:'accounts / terms '+CONFIG.termsVersion,source:getSource(),at:new Date().toISOString()})
       .then(function(r){
         if(!r.ok){btn.disabled=false;btn.textContent='Open the tool →';setErr('e-form',gateProblem(r));return}
         done();
       });
   });
   $('#notYou').addEventListener('click',function(){
-    store.del(KEY);$('#g-name').value='';$('#g-email').value='';$('#g-consent').checked=true;$('#g-terms').checked=false;showGate();
+    store.del(KEY);$('#g-name').value='';$('#g-email').value='';$('#g-consent').checked=false;$('#g-terms').checked=false;showGate();
   });
   $('#ooYes').addEventListener('click',function(){
     var b=$('#ooYes');b.disabled=true;$('#ooErr').textContent='';
@@ -1280,7 +1295,7 @@ function renderContact(){
   });
   if(c.bookingUrl){
     var a=document.createElement('a');a.href=c.bookingUrl;a.target='_blank';a.rel='noopener noreferrer';a.className='btn btn-gold';a.textContent='Pick a time →';
-    box.appendChild(a);
+    box.appendChild(a);box.appendChild(licenseNode());
   }
   box.hidden=!box.childNodes.length;
 }
@@ -1414,7 +1429,7 @@ function wireReveal(){
 }
 
 /* ================= start ================= */
-buildFields();wireFields();wireToggles();wireReveal();wireGate();wireLearnMore();wireFx();renderFootContact();
+buildFields();wireFields();wireToggles();wireReveal();wireGate();wireLearnMore();wireFx();renderFootContact();paintLicense();
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){placeSegs();drawChart()});
 if(document.fonts&&document.fonts.addEventListener) document.fonts.addEventListener('loadingdone',function(){placeSegs();drawChart()});   /* labels are measured as drawn, so draw again once the web font is in */
 var sr=document.createElement('p');sr.id='srSum';sr.className='sr';sr.setAttribute('aria-live','polite');document.body.appendChild(sr);
