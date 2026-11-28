@@ -750,6 +750,19 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
 #tool.pre-reveal #gate{display:none!important}
 #tool.is-locked .learn,#tool.is-locked .step1{display:none!important}
 </style>
+<style id="flow-css">
+/* Outline flow (Chad 11-28, his pick of the box treatments): every box is squared, and its outline takes its color from where the box sits
+   on the page, gold at the top running to burgundy at the bottom. The script at the end of the page writes --flow onto each box.
+   Until it has run, a box falls back to a plain grey outline. This sheet comes last so these rules win over the earlier ones. */
+:root .card,:root .tile,:root .step,:root .gate-card,:root .need-calc,:root .lp-q,:root .lp-faq details,:root .hero,:root .sheet,
+:root .table-wrap,:root svg.chart,:root .next li,:root .tx-explain{border-radius:6px}
+:root .btn,:root .fab,:root .inp,:root .num,:root .consent,:root .tabs,:root .tab,:root .tabs .thumb,:root .topic,:root .chip span,
+:root .x,:root .toolmark,:root .gno,:root .livebar .btn{border-radius:4px}
+:root .toolrow{border-radius:6px;background:linear-gradient(150deg,#1B1014,#131113 60%,#0F0F10) padding-box,linear-gradient(var(--flow,#3A3A3F),var(--flow,#3A3A3F)) border-box}
+:root .card,:root .tile,:root .step,:root .gate-card,:root .need-calc,:root .lp-q,:root .lp-opts,:root .lp-steps,:root .lp-faq details,
+:root .hero,:root .sheet,:root .next li,:root .tx-explain{border:1px solid color-mix(in srgb,var(--flow,#3A3A3F) 62%,#2B2B2F)}
+:root .lp-opts,:root .lp-steps{background:color-mix(in srgb,var(--flow,#3A3A3F) 45%,#2B2B2F)}
+</style>
 <div class="wrap" id="app">
   <div class="ribbon" id="ribbon" hidden>Preview mode: sign-ups and requests are not being saved yet.</div>
 
@@ -2460,6 +2473,29 @@ else{showGate();if(saved&&typeof saved.name==='string'&&typeof saved.email==='st
   window.addEventListener('scroll',ask,{passive:true});window.addEventListener('resize',ask);
   if(window.ResizeObserver) new ResizeObserver(ask).observe(document.body);
   set();
+})();
+</script>
+<script>
+/* Outline flow: color each box's outline by where it sits on the page, gold at the top running to burgundy at the bottom.
+   Painted again when the window resizes, when the page grows or shrinks (sections unlock after sign-in), and after a click (a sheet or a pane opens). */
+(function(){
+  var root=document.documentElement;
+  var SEL='.card,.tile,.step,.gate-card,.need-calc,.lp-q,.lp-opts,.lp-steps,.lp-faq details,.hero,.toolrow,.sheet,.next li,.tx-explain';
+  var A=[242,200,75],B=[150,40,70],tick=false;
+  function paint(){
+    tick=false;
+    var H=Math.max(1,root.scrollHeight),y0=window.scrollY;
+    [].forEach.call(document.querySelectorAll(SEL),function(el){
+      var r=el.getBoundingClientRect();if(!r.height) return;   /* hidden for now: painted when it shows */
+      var t=Math.min(1,Math.max(0,(r.top+y0+r.height/2)/H));
+      el.style.setProperty('--flow','rgb('+A.map(function(a,i){return Math.round(a+(B[i]-a)*t)}).join(',')+')');
+    });
+  }
+  function ask(){if(!tick){tick=true;requestAnimationFrame(paint)}}
+  window.addEventListener('resize',ask);
+  if(window.ResizeObserver) new ResizeObserver(ask).observe(document.body);
+  document.addEventListener('click',ask,true);
+  paint();
 })();
 </script>
 </body></html>
