@@ -427,6 +427,24 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
 .ticks{left:11px;right:11px;top:27px}
 .tick.on{background:#C99A2E}
 </style>
+<style id="pair-css">
+/* One primary, one text link (Chad 11-28): wherever two actions sit side by side, exactly one is the filled button and it is on the left.
+   The other action is a plain text link with an arrow. Booking, when it is in the pair, is the filled one. */
+.pair{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
+.btn-link{appearance:none;-webkit-appearance:none;background:none;border:0;border-radius:4px;margin:0;padding:10px 2px;min-height:44px;
+  display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:16px;line-height:1.2;color:var(--ink);
+  text-decoration:none;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn-link .arw{display:inline-block;transition:transform .18s ease}
+.btn-link:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.btn-link:hover .arw{transform:translateX(3px)}
+.btn-link.is-back:hover .arw{transform:translateX(-3px)}   /* a way back points back */
+.btn-link:focus-visible{outline:2px solid var(--focus,#C9A44C);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.btn-link .arw{transition:none}}
+/* a pair that cannot share one line (set by the small script at the end of the page): the filled button goes full width on top, the link sits under it on the left */
+.pair.stacked{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:4px}
+.pair.stacked>.btn{width:100%}
+.pair.stacked>.btn-link{align-self:flex-start}
+</style>
 
 <div class="bgfx" id="bgfx" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i></div>
 <div class="wrap" id="app">
@@ -657,9 +675,9 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
         <h2 id="ooTitle">Stop emails?</h2>
         <p class="lead">We'll stop emailing <b id="ooEmail"></b>. You can keep using the calculator.</p>
         <p class="err" id="ooErr" role="alert"></p>
-        <div class="row">
+        <div class="row pair">
           <button class="btn btn-primary" id="ooYes" type="button">Yes, opt me out</button>
-          <button class="btn btn-ghost" type="button" data-close="oo">Keep emails</button>
+          <button class="btn-link" type="button" data-close="oo">Keep emails <span class="arw" aria-hidden="true">→</span></button>
         </div>
       </div>
       <div id="ooDone" hidden style="display:grid;gap:14px">
@@ -1406,6 +1424,23 @@ else{showGate();if(saved&&typeof saved.name==='string'&&typeof saved.email==='st
   window.addEventListener('scroll',ask,{passive:true});window.addEventListener('resize',ask);
   if(window.ResizeObserver) new ResizeObserver(ask).observe(document.body);
   set();
+})();
+</script>
+<script id="pair-js">
+/* One primary, one text link: when the two cannot share a line (a narrow phone, a long amount in the button), stack them. */
+(function(){
+  var pairs=[].slice.call(document.querySelectorAll('.pair'));if(!pairs.length) return;
+  function fit(g){
+    g.classList.remove('stacked');
+    var kids=[].filter.call(g.children,function(c){return c.getClientRects().length>0});
+    if(kids.length<2) return;
+    if(kids[kids.length-1].offsetTop>=kids[0].offsetTop+kids[0].offsetHeight-2) g.classList.add('stacked');   /* it wrapped: the link starts under the button */
+  }
+  function all(){pairs.forEach(fit)}
+  all();
+  window.addEventListener('resize',all);
+  if(window.ResizeObserver){var ro=new ResizeObserver(all);pairs.forEach(function(g){ro.observe(g);[].forEach.call(g.children,function(c){ro.observe(c)})})}
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(all);
 })();
 </script>
 </body></html>
