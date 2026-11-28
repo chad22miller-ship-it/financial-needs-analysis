@@ -726,6 +726,64 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
 .pair.stacked>.btn{width:100%}
 .pair.stacked>.btn-link{align-self:flex-start}
 </style>
+<style id="show-css">
+/* Show the product (Chad 11-28). A: a sample result at the top. B: two small tool results in place of the "open the tool" rows.
+   The sample figures are fixed (age 35, stopping work at 65, $5,000 a month, $50,000 saved, adding $1,500 a month, 9% growth, 3% inflation) and are never the visitor's. */
+.hyp-tag{display:inline-block;flex:none;padding:4px 9px;border:1px solid var(--line-2);border-radius:999px;font:600 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
+.sample{display:grid;gap:10px;justify-items:start;min-width:0}
+.sample[hidden]{display:none}
+.sample-figs{display:grid;grid-template-columns:repeat(3,auto);border:1px solid var(--line-2);background:rgba(17,17,18,.82);max-width:100%}
+.sample-figs>div{display:grid;gap:5px;padding:13px 20px;text-align:left;min-width:0}
+.sample-figs>div+div{border-left:1px solid var(--line-2)}
+.sample-figs small{font:700 11px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.sample-figs b{font:800 21px/1.1 var(--sans);letter-spacing:-.01em;color:var(--white);white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.sample-figs .fi b{color:var(--gold-bright)}
+.sample-note{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0;font-size:14px;line-height:1.4;color:var(--ink-2)}
+/* three in one row when they fit, otherwise one per row (a label on the left, its figure on the right). Never two and one. */
+.sample.rows .sample-figs{grid-template-columns:minmax(0,1fr);width:100%}
+.sample.rows .sample-figs>div{grid-template-columns:auto auto;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 14px}
+.sample.rows .sample-figs>div+div{border-left:0;border-top:1px solid var(--line-2)}
+.sample.rows .sample-figs b{font-size:17px}
+@media (max-width:619px){
+  .sample .sample-figs{grid-template-columns:minmax(0,1fr);width:100%}
+  .sample .sample-figs>div{grid-template-columns:auto auto;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 14px}
+  .sample .sample-figs>div+div{border-left:0;border-top:1px solid var(--line-2)}
+  .sample .sample-figs b{font-size:17px}
+  .sample{gap:8px}.sample-note{font-size:13.5px}
+}
+/* the two tool results: a label, a gold bar and a few words. The bars are proportions for the eye only; the words carry the meaning. */
+.tl-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin:0 0 14px}
+.tools .tl-head .eyebrow{margin:0}
+.tl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+.toolrow.tl-panel{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;align-items:start;gap:16px;margin:0;padding:26px 28px}
+.toolrow.tl-panel:hover{transform:none}
+.tools .tl-panel .eyebrow{margin:0;line-height:1.45;font-variant-numeric:lining-nums}
+.tl-rows{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+.tl-rows li{display:grid;grid-template-columns:minmax(0,7.2em) minmax(40px,1fr) minmax(0,11.5em);align-items:center;gap:6px 14px}
+.tl-l{font-weight:700;font-size:15px;line-height:1.25;color:var(--white)}
+.tl-w{font-size:14px;line-height:1.3;color:var(--ink-2)}
+.tl-bar{display:block;height:10px;background:var(--track);overflow:hidden}
+.tl-bar i{display:block;height:100%;width:var(--w);background:var(--metal);background-size:240% 100%}
+.tl-panel .fine{margin:0;max-width:52ch}
+.tl-panel .btn-link{justify-self:start;margin:-6px 0 -8px}
+@media (max-width:860px){.tl-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){
+  .toolrow.tl-panel{padding:20px 18px}
+  .tl-rows li{grid-template-columns:minmax(0,1fr) auto}
+  .tl-rows .tl-l{grid-column:1;grid-row:1}
+  .tl-rows .tl-w{grid-column:2;grid-row:1;text-align:right}
+  .tl-rows .tl-bar{grid-column:1/-1;grid-row:2}
+}
+/* Version 1: its rounded shapes, and on the sign-in screen its burgundy ground */
+.sample-figs{border-radius:16px;overflow:hidden}
+.tl-bar,.tl-bar i{border-radius:999px}
+.gate-side .sample{justify-items:stretch}
+.gate-side .sample-figs{background:rgba(0,0,0,.24);border-color:rgba(255,255,255,.2)}
+.gate-side .sample.rows .sample-figs>div+div{border-top-color:rgba(255,255,255,.14)}
+.gate-side .sample-figs small{color:var(--on-burgundy-2)}
+.gate-side .sample-note{color:var(--on-burgundy-2);font-size:13.5px}
+.gate-side .hyp-tag{border-color:rgba(255,255,255,.3);color:var(--on-burgundy-2)}
+</style>
 
 <div class="wrap" id="app">
   <div class="ribbon" id="ribbon" hidden>Preview mode: sign-ups and requests are not being saved yet.</div>
@@ -737,6 +795,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
         <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#brand"/></svg>
         <p class="eyebrow">Financial Needs Analysis</p>
         <h1>See what you could have, and what you could need.</h1>
+        <div class="sample rows" id="sample" role="group" aria-label="A sample result, not your numbers. Hypothetical."><div class="sample-figs"><div class="fi"><small>FI number</small><b>$1,500,000</b></div><div><small>Each month</small><b>$1,299</b></div><div><small>Could get there</small><b>Around age 64</b></div></div><p class="sample-note"><span>A sample result. Yours starts right after you sign in.</span><span class="hyp-tag">Hypothetical</span></p></div>
         <ul class="points">
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>Hypothetical savings on the day you retire</li>
           <li><svg aria-hidden="true"><use href="#i-check"/></svg>Compared with the income you might want</li>
@@ -1051,22 +1110,28 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
     </section>
 
     <section class="tools" aria-labelledby="toolH">
-      <p class="eyebrow">Additional tools</p>
-      <div class="toolrow">
-        <span class="toolmark" aria-hidden="true"><svg><use href="#i-tax"/></svg></span>
-        <div class="tooltxt">
-          <h2 class="tool-t" id="toolH">While you save: which account could grow your money the most</h2>
-          <p class="tool-d">For the years you are putting money in. A hypothetical side by side of the same savings in a taxable, a tax-deferred and a tax-exempt account.</p>
+      <div class="tl-head"><p class="eyebrow" id="toolH">Additional tools</p><span class="hyp-tag">Hypothetical</span></div>
+      <div class="tl-grid">
+        <div class="toolrow tl-panel">
+          <p class="eyebrow" id="tlEye1">While you save · The same savings, three ways</p>
+          <ul class="tl-rows">
+            <li><span class="tl-l">Taxable</span><span class="tl-bar" aria-hidden="true"><i style="--w:62%"></i></span><span class="tl-w">could keep least</span></li>
+            <li><span class="tl-l">Tax deferred</span><span class="tl-bar" aria-hidden="true"><i style="--w:81%"></i></span><span class="tl-w">could keep more</span></li>
+            <li><span class="tl-l">Tax exempt</span><span class="tl-bar" aria-hidden="true"><i style="--w:100%"></i></span><span class="tl-w">could keep most</span></li>
+          </ul>
+          <p class="fine">A hypothetical picture at one set of tax rates. Your order could be different.</p>
+          <a class="btn-link" href="accounts.html">Change the tax rates <span class="arw" aria-hidden="true">→</span></a>
         </div>
-        <a class="btn btn-gold toollink" href="accounts.html" aria-describedby="toolH">Open the tool →</a>
-      </div>
-      <div class="toolrow">
-        <span class="toolmark" aria-hidden="true"><svg><use href="#i-steps"/></svg></span>
-        <div class="tooltxt">
-          <h2 class="tool-t" id="toolH2">When you take it out: what taxes could take</h2>
-          <p class="tool-d">For the years you are living on it. A hypothetical look at how a withdrawal could be taxed from a 401(k) or IRA, a taxable account and a Roth, with capital gains and required withdrawals explained.</p>
+        <div class="toolrow tl-panel">
+          <p class="eyebrow">When you take it out · What taxes could take</p>
+          <ul class="tl-rows">
+            <li><span class="tl-l">401(k) or IRA</span><span class="tl-bar" aria-hidden="true"><i style="--w:70%"></i></span><span class="tl-w">could be taxed as income</span></li>
+            <li><span class="tl-l">Taxable account</span><span class="tl-bar" aria-hidden="true"><i style="--w:85%"></i></span><span class="tl-w">gains could be taxed</span></li>
+            <li><span class="tl-l">Roth</span><span class="tl-bar" aria-hidden="true"><i style="--w:100%"></i></span><span class="tl-w">could come out tax free</span></li>
+          </ul>
+          <p class="fine">A hypothetical picture. Rules and rates change, and yours could differ.</p>
+          <a class="btn-link" href="taxes.html">See what taxes could take <span class="arw" aria-hidden="true">→</span></a>
         </div>
-        <a class="btn btn-gold toollink" href="taxes.html" aria-describedby="toolH2">Open the tool →</a>
       </div>
     </section>
 
@@ -1664,7 +1729,11 @@ function render2(){   /* calculator 2: the full, all-in-one calculator, with its
   paintWhenAns();
   renderTax(P);
   updateBar();
+  paintToolEye();
 }
+/* the first tool result names the monthly amount from the full calculator (Chad 11-28); with none entered it speaks generally */
+function paintToolEye(){var e=$('#tlEye1');if(!e) return;var m=+S2.contribution||0;
+  e.textContent=m>0?'While you save \u00b7 Your '+money(m)+' a month, three ways':'While you save \u00b7 The same savings, three ways'}
 /* the phone's live bar (hidden on a wide screen): the FI number from the first calculator, savings and income from the full one */
 /* ===== the pinned numbers and the scroll progress bar (Chad 11-28) =====
    The strip sits under the header once there is an FI number to show: the FI number as the page headlines it, the monthly amount from
