@@ -626,21 +626,21 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
         <div class="hp" aria-hidden="true"><label for="g-hp">Leave this empty</label><input id="g-hp" name="website" type="text" tabindex="-1" autocomplete="off"></div>
         <div>
           <div class="consent">
+            <input type="checkbox" id="g-terms" checked aria-describedby="e-terms">
+            <label for="g-terms" id="termsLabel">I have read and agree to the <a href="terms.html" target="_blank" rel="noopener">Terms and Conditions and Privacy Policy</a> (<a href="terms.pdf" download>download a copy</a>).</label>
+          </div>
+          <p class="err" id="e-terms" role="alert"></p>
+        </div>
+        <div>
+          <div class="consent">
             <input type="checkbox" id="g-consent" aria-describedby="e-consent">
             <label for="g-consent" id="consentLabel"></label>
           </div>
           <p class="err" id="e-consent" role="alert"></p>
         </div>
-        <div>
-          <div class="consent">
-            <input type="checkbox" id="g-terms" aria-describedby="e-terms">
-            <label for="g-terms" id="termsLabel">I have read and agree to the <a href="terms.html" target="_blank" rel="noopener">Terms and Conditions and Privacy Policy</a> (<a href="terms.pdf" download>download a copy</a>).</label>
-          </div>
-          <p class="err" id="e-terms" role="alert"></p>
-        </div>
         <p class="err" id="e-form" role="alert"></p>
         <button class="btn btn-primary" id="gateBtn" type="submit">Open my calculator →</button>
-        <p class="fine">We save your name, your email and the time you agreed, so you receive what you asked for. You can opt out at any time. This tool is an educational illustration with hypothetical results, not financial, tax, legal or investment advice.</p>
+        <p class="fine">We save your name, your email, the time you agreed and which boxes you ticked. You get the report you ask for whether or not you tick the optional email box, and you can opt out at any time. This tool is an educational illustration with hypothetical results, not financial, tax, legal or investment advice.</p>
       </form>
     </div>
   </main>
@@ -961,11 +961,11 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
 
 /* ================= SETTINGS: the only part you edit ================= */
 var CONFIG={
-  senderName:"",            /* your name, used in the consent line. Empty = "the person who shared this tool" */
+  senderName:"Chad Miller",            /* your name, used in the consent line. Empty = "the person who shared this tool" */
   contact:{name:"Chad Miller",phone:"(385) 520-3988",email:"the1moneymanager@gmail.com",bookingUrl:""},   /* shown after someone taps Learn More, and in the page footer */
   leadEndpoint:"https://script.google.com/macros/s/AKfycbwQCv3kMhZSdTBq3SF8Bge2Q9Np03jN3n7Qu3M2srtiFE48VpR8FkIbbStouUiCybrsTg/exec",          /* where sign-ups, requests and opt-outs are POSTed. Empty = preview mode (nothing saved) */
-  consentVersion:"2026-11-14",
-  termsVersion:"2026-11-16.1",   /* the Terms and Conditions and Privacy Policy in terms.html: bump this when they change, and everyone agrees again */
+  consentVersion:"2026-11-28",
+  termsVersion:"2026-11-28",   /* the Terms and Conditions and Privacy Policy in terms.html: bump this when they change, and everyone agrees again */
   inflation:0.03,
   withdrawal:0.04
 };
@@ -1821,7 +1821,7 @@ function updateOpt(){
 }
 function wireGate(){
   var who=CONFIG.senderName?CONFIG.senderName:'the person who shared this tool';
-  $('#consentLabel').textContent='I consent to receive emails from '+who+' about my results, including a copy of my report, financial education and next steps. I understand I can opt out at any time.';
+  $('#consentLabel').textContent='Optional: I would also like to receive financial education, helpful resources and occasional updates by email from '+who+'. I can unsubscribe at any time.';
   $('#ribbon').hidden=!!CONFIG.leadEndpoint;
   $('#gateForm').addEventListener('submit',function(e){
     e.preventDefault();
@@ -1830,7 +1830,7 @@ function wireGate(){
     setErr('e-form','');
     var b1=setErr('e-name',name?'':'Enter your first name.');
     var b2=setErr('e-email',EMAIL_OK.test(email)?'':'Enter a valid email address, like name@example.com.');
-    var b3=setErr('e-consent',ok?'':'Tick the box to continue. We need your OK before we email you.');
+    var b3=false;   /* the email box is optional (2026-11-28): only the terms box is required */
     var b4=setErr('e-terms',tk?'':'Tick the box to continue. You need to agree to the Terms and Privacy Policy to use this.');
     if(b1){$('#g-name').focus();return}
     if(b2){$('#g-email').focus();return}
@@ -1844,14 +1844,14 @@ function wireGate(){
       enterTool(a);
     }
     if(hp){done();return}   /* a bot filled the hidden field: let it in, send nothing */
-    sendLead({type:'signup',name:name,email:email,consent:true,consentText:consentText(),consentVersion:CONFIG.consentVersion,terms:true,termsText:termsText(),termsVersion:CONFIG.termsVersion,source:getSource(),at:new Date().toISOString()})
+    sendLead({type:'signup',name:name,email:email,consent:ok,consentText:consentText(),consentVersion:CONFIG.consentVersion,terms:true,termsText:termsText(),termsVersion:CONFIG.termsVersion,source:getSource(),at:new Date().toISOString()})
       .then(function(r){
         if(!r.ok){btn.disabled=false;btn.textContent='Open my calculator →';setErr('e-form',gateProblem(r));return}
         done();
       });
   });
   $('#notYou').addEventListener('click',function(){
-    store.del(KEY);$('#g-name').value='';$('#g-email').value='';$('#g-consent').checked=false;$('#g-terms').checked=false;showGate();
+    store.del(KEY);$('#g-name').value='';$('#g-email').value='';$('#g-consent').checked=false;$('#g-terms').checked=true;showGate();
   });
   $('#ooYes').addEventListener('click',function(){
     var b=$('#ooYes');b.disabled=true;$('#ooErr').textContent='';
