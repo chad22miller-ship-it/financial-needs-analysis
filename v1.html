@@ -605,6 +605,32 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
 .intro p:not(.eyebrow){font-size:clamp(16px,1.6vw,18px);line-height:1.55;max-width:54ch}
 @media (max-width:700px){.intro{padding:28px 0 26px;margin-bottom:18px}.intro h1{font-size:34px}}
 </style>
+<style id="fn-css">
+/* "See the math" and the progress arc (Chad 11-27: "make it have more functions like this see the math button on my 2 split versions") */
+.s1-out #seeMath{margin:4px auto 8px}
+.mo{max-width:560px;margin:20px auto 0;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:6px 18px 18px;text-align:left}
+.mo .nc-h{padding:10px 0 14px}
+.mo.flash{animation:moflash 1.5s ease}
+@keyframes moflash{0%{box-shadow:0 0 0 0 rgba(242,200,75,0)}25%{box-shadow:0 0 0 3px rgba(242,200,75,.75)}100%{box-shadow:0 0 0 0 rgba(242,200,75,0)}}
+.mo-eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,.6fr) auto minmax(0,1.15fr);gap:6px 10px;align-items:end}
+.mo-eq div{display:grid;gap:5px;min-width:0}
+.mo-eq b{font:800 clamp(18px,2.6vw,26px)/1.1 var(--sans);color:var(--white);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.mo-eq small{font-size:12px;line-height:1.3;color:var(--ink-3);border-top:1px solid var(--line-2);padding-top:5px}
+.mo-eq i{font:500 clamp(18px,2.4vw,24px)/1.1 var(--sans);font-style:normal;color:var(--accent-text);padding-bottom:24px}
+.mo-eq .ans b{color:var(--accent-text)}
+@media (max-width:560px){.mo-eq{grid-template-columns:minmax(0,1fr)}.mo-eq i{padding:0}}
+.arcrow{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(18px,4vw,44px);align-items:center;border:1px solid var(--line);border-radius:20px;background:var(--surface);padding:20px 24px;min-width:0}
+.arcrow svg{width:100%;height:auto;display:block}
+.arcrow .trk{fill:none;stroke:#2B2B2F;stroke-width:14}
+.arcrow .fil{fill:none;stroke:url(#arcg);stroke-width:14}
+.arcrow text.big{font:800 44px var(--sans);fill:var(--white)}
+.arcrow text.cap{font:600 11.5px var(--sans);fill:var(--ink-3);letter-spacing:.12em}
+.arcrow h4{font:700 clamp(20px,2.4vw,26px)/1.2 var(--serif);color:var(--white);margin:0 0 8px;text-wrap:balance}
+.arcrow p{margin:0;color:var(--ink-2);font-size:15px;max-width:52ch}
+.arcrow p b{color:var(--white);font-weight:600}
+@media (max-width:640px){.arcrow{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.arcrow svg{max-width:240px}}
+
+</style>
 <div class="wrap" id="app">
   <div class="ribbon" id="ribbon" hidden>Preview mode: sign-ups and requests are not being saved yet.</div>
 
@@ -701,8 +727,19 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
         <span class="gno gdone" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span>
         <p class="eyebrow">An illustrated FI number</p>
         <p class="need-num" id="needNum">$0</p>
+        <button class="btn btn-gold btn-sm" id="seeMath" type="button" hidden>See the math</button>
         <p class="need-sub" id="needSub"></p>
         <p class="need-what" id="needWhat"></p>
+        <div class="mo" id="mathOpen" hidden>
+          <p class="nc-h">The math, in the open</p>
+          <div class="mo-eq">
+            <div><b id="moY"></b><small id="moYl">a year of spending</small></div>
+            <i aria-hidden="true">÷</i>
+            <div><b id="moR">0.04</b><small>yearly withdrawal rate</small></div>
+            <i aria-hidden="true">=</i>
+            <div class="ans"><b id="moF"></b><small>illustrated FI number</small></div>
+          </div>
+        </div>
         <div class="need-calc" id="needCalc" hidden></div>
         <p class="need-note" id="needInfl"></p>
       </div>
@@ -764,6 +801,14 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
           <div class="tile"><div class="k">Illustrated contributions</div><div class="v" id="c2-t2v"></div><div class="s" id="c2-t2s"></div></div>
           <div class="tile"><div class="k">Illustrated growth</div><div class="v" id="c2-t3v"></div><div class="s" id="c2-t3s"></div></div>
           <div class="tile"><div class="k">Illustrated income</div><div class="v" id="c2-t4v"></div><div class="s" id="c2-t4s"></div></div>
+        </div>
+        <div class="arcrow" id="arcRow">
+          <svg viewBox="0 0 300 180" role="img" aria-labelledby="arcT"><title id="arcT">Progress toward the illustrated FI number</title>
+            <defs><linearGradient id="arcg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#9A7621"/><stop offset=".5" stop-color="#FFF0B0"/><stop offset="1" stop-color="#D6B052"/></linearGradient></defs>
+            <path class="trk" d="M 30 160 A 120 120 0 0 1 270 160"/><path class="fil" id="arcFill" d="M 30 160 A 120 120 0 0 1 270 160" stroke-dasharray="0 400"/>
+            <text class="big" id="arcPct" x="150" y="140" text-anchor="middle">0%</text><text class="cap" x="150" y="166" text-anchor="middle">OF THE WAY THERE</text>
+          </svg>
+          <div aria-live="polite"><p class="step-k">How far along</p><h4 id="arcH"></h4><p id="arcP"></p></div>
         </div>
         <div class="shell2">
           <section class="card scenario" aria-labelledby="c2-scnH">
@@ -1418,6 +1463,7 @@ function fillTableTo(o){
 function render(){   /* calculator 1: Step 1 gives the FI number, Step 2 the tiles and the chart */
   var P=project(S);LAST=P;
   $('#needNum').textContent=money(P.goal);
+  paintFn(P.goal,P,false);
   $('#needSub').innerHTML=P.goal>0
     ?'In this illustration, that amount could support <b>'+money(S.income)+' a month</b> in today\'s dollars from age '+S.retire+'.'
     :'In this illustration, other income would already cover the spending, so no savings goal would be needed.';
@@ -1450,6 +1496,7 @@ function render(){   /* calculator 1: Step 1 gives the FI number, Step 2 the til
   updateBar();
 }
 function render2(){   /* calculator 2: the full, all-in-one calculator, with its own numbers */
+  paintArcText();
   var S=S2,P=project(S2);LAST2=P;
   $('#c2-inflNote').textContent=S.inflation+'%';
   $('#c2-t1v').textContent=P.yrs+(P.yrs===1?' year':' years');
@@ -2054,7 +2101,38 @@ function wireReport(){
 }
 
 /* ================= start ================= */
-buildFields();wireFields(CTX1);wireFields(CTX2);buildTopics();wireTabs(CH1);wireTabs(CH2);wireReveal(CH1);wireReveal(CH2);wireGate();wireLearnMore();wireNeed();wireReport();wireFx();renderFootContact();
+/* ===== "See the math" and the progress arc ===== */
+var ARC={pct:0,vis:REDUCED?1:0};
+function paintArc(){var f=$('#arcFill');if(f) f.setAttribute('stroke-dasharray',(Math.PI*120*ARC.pct/100*ARC.vis).toFixed(1)+' 400')}
+function paintFn(shown,P,today){   /* the equation, with the visitor's own numbers */
+  var mo=$('#mathOpen');if(!mo) return;
+  mo.hidden=!(P.goal>0);var sb=$('#seeMath');if(sb) sb.hidden=!(P.goal>0);
+  $('#moY').textContent=money(shown*CONFIG.withdrawal);$('#moR').textContent=String(CONFIG.withdrawal);$('#moF').textContent=money(shown);
+  $('#moYl').textContent=today?'a year of spending, at today\'s prices':'a year of spending at age '+S.retire+', after '+S.inflation+'% yearly inflation';
+}
+function paintArcText(){   /* the arc sits in the full calculator: what is invested so far, against that calculator's FI number in today's dollars */
+  var h=$('#arcH');if(!h) return;
+  var now=Math.max(0,S2.income-S2.other)*12/CONFIG.withdrawal,pct=now>0?Math.min(100,S2.savings/now*100):0;
+  ARC.pct=pct;paintArc();
+  var t=pct>=10?Math.round(pct)+'%':(pct>=1?(Math.round(pct*10)/10)+'%':(pct>0?'under 1%':'0%'));
+  $('#arcPct').textContent=pct>0&&pct<1?'<1%':Math.round(pct)+'%';
+  h.textContent='You could be '+t+' of the way there.';
+  $('#arcP').innerHTML=!(now>0)?'In this illustration, other income would already cover the spending.'
+    :(S2.savings>0?'With <b>'+money(S2.savings)+'</b> invested so far, against an illustrated FI number of <b>'+money(now)+'</b> in today\'s dollars. Hypothetical, not a forecast.'
+    :'Move the "Invested so far" slider below, and this arc fills in to show how far along you could be.');
+}
+function wireFn(){
+  function showMath(){var m=$('#mathOpen');if(!m||m.hidden||!m.getBoundingClientRect().height) return;window.scrollTo(0,Math.max(0,m.getBoundingClientRect().top+window.scrollY-110));m.classList.remove('flash');void m.offsetWidth;m.classList.add('flash')}
+  ['seeMath','lpMath'].forEach(function(id){var b=$('#'+id);if(b) b.addEventListener('click',showMath)});
+  var tk=false;
+  function onS(){tk=false;var el=$('#arcRow');if(!el) return;var r=el.getBoundingClientRect();if(!r.height) return;   /* still locked or hidden: nothing to fill yet */
+    if(REDUCED){ARC.vis=1}else{var h=window.innerHeight;ARC.vis=Math.max(ARC.vis,Math.min(1,Math.max(0,(h-r.top-50)/(h*0.5))))}paintArc()}
+  window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(onS)}},{passive:true});
+  window.addEventListener('resize',onS);
+  if(window.ResizeObserver) new ResizeObserver(onS).observe(document.body);
+  onS();
+}
+wireFn();buildFields();wireFields(CTX1);wireFields(CTX2);buildTopics();wireTabs(CH1);wireTabs(CH2);wireReveal(CH1);wireReveal(CH2);wireGate();wireLearnMore();wireNeed();wireReport();wireFx();renderFootContact();
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){CH1.place();CH2.place()});
 var sr=document.createElement('p');sr.id='srSum';sr.className='sr';sr.setAttribute('aria-live','polite');document.body.appendChild(sr);
 var saved=null;
