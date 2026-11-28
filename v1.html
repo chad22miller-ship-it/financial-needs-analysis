@@ -116,6 +116,7 @@ textarea.inp{resize:vertical;min-height:92px}
 .learn-copy{padding:26px;display:grid;gap:14px;align-content:start}
 .learn-copy p{margin:0;color:var(--ink-2);max-width:62ch}
 .learn-copy p b{color:var(--ink)}
+@media (min-width:900px){.learn-copy{display:block;columns:2;column-gap:52px;padding:30px 34px}.learn-copy p{max-width:none;break-inside:avoid;margin:0 0 14px}.learn-copy p:last-child{margin-bottom:0}}
 .steps-h{font:700 22px/1.2 var(--serif);margin:32px 0 8px}
 .recap{border-top:1px solid var(--line-2);padding:34px 0 8px;margin-top:12px}
 .recap .steps-h{margin-top:0}
@@ -592,6 +593,18 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
 
 <noscript><p style="padding:24px;font:16px system-ui">This calculator needs JavaScript turned on.</p></noscript>
 
+<style id="intro-hero-css">
+/* The intro in the Version 3 look (Chad 11-27, "make the intro look more like this style/theme"): black with gold growth curves behind,
+   a small gold label and a big serif headline. */
+.intro{position:relative;overflow:hidden;padding:clamp(40px,7vw,96px) 0 clamp(34px,6vw,70px);border-bottom:1px solid var(--line);margin-bottom:26px}
+.intro>*{position:relative;z-index:1}
+.intro svg.intro-curves{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.intro svg.intro-curves path{fill:none;stroke:#D8B45A;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.intro::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(62% 84% at 22% 46%,rgba(11,11,12,.86),rgba(11,11,12,.34) 62%,transparent 100%)}
+.intro h1{font:700 clamp(36px,6.2vw,70px)/1.06 var(--serif);letter-spacing:-.015em;color:var(--white);max-width:17ch;margin:14px 0 18px}
+.intro p:not(.eyebrow){font-size:clamp(16px,1.6vw,18px);line-height:1.55;max-width:54ch}
+@media (max-width:700px){.intro{padding:28px 0 26px;margin-bottom:18px}.intro h1{font-size:34px}}
+</style>
 <div class="wrap" id="app">
   <div class="ribbon" id="ribbon" hidden>Preview mode: sign-ups and requests are not being saved yet.</div>
 
@@ -658,9 +671,10 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
     </header>
 
     <section class="intro">
+      <svg class="intro-curves" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g id="introCurves"></g></svg>
       <p class="eyebrow">Financial Needs Analysis</p>
-      <h1>See what you could have, and what you could need.</h1>
-      <p>First, what an FI number is and how a Financial Needs Analysis could estimate one. Then try some hypothetical numbers of your own.</p>
+      <h1>Let's see what you could have, and what you could need.</h1>
+      <p>Here's how this works. First I'll show you what an FI number is in plain words, and then you can plug in your own numbers and see what they could look like. It's all hypothetical, so think of it as a starting point and not a promise.</p>
     </section>
 
     <section class="learn" aria-labelledby="learnH">
@@ -668,10 +682,10 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
       <h2 id="learnH">What is an FI number?</h2>
       <div class="learn-top">
         <div class="card learn-copy">
-          <p><b>FI</b> stands for <b>financial independence</b>. An FI number is the amount of money that, if it were invested, might be able to pay for the life you have in mind without needing a paycheck.</p>
-          <p>A common rule of thumb suggests that taking about <b>4% a year</b> out of an invested nest egg could last. Under that assumption the math is simple: take a year of spending and divide it by 4%.</p>
-          <p>For example, spending $2,000 a month would be $24,000 a year. Divided by 4%, that illustrates an FI number of $600,000. The calculator below also raises spending for inflation to the retirement year, so an illustrated number could be higher.</p>
-          <p class="fine">The 4% rule is a rule of thumb, not a promise. Actual returns vary and may be lower.</p>
+          <p><b>FI</b> stands for <b>financial independence</b>, and your FI number is just the amount of money that, if it were invested, might be able to pay for the life you want without you needing a paycheck.</p>
+          <p>So how do you find it? A common rule of thumb says that taking out about <b>4% a year</b> from what you have invested could last, and that keeps the math simple because you just take a year of spending and divide it by 4%.</p>
+          <p>Say you spend $2,000 a month. That's $24,000 a year, and $24,000 divided by 4% illustrates an FI number of $600,000. The calculator below also raises your spending for inflation up to the year you retire, so your illustrated number could be higher.</p>
+          <p class="fine">Just remember the 4% rule is a rule of thumb and not a promise. Actual returns vary and may be lower.</p>
         </div>
       </div>
     </section>
@@ -2048,5 +2062,11 @@ try{saved=JSON.parse(store.get(KEY))}catch(e){}
 if(saved&&typeof saved.name==='string'&&typeof saved.email==='string'&&saved.name&&saved.email&&saved.terms===CONFIG.termsVersion) enterTool({name:saved.name,email:saved.email,optedOut:!!saved.optedOut});
 else{showGate();if(saved&&typeof saved.name==='string'&&typeof saved.email==='string'){$('#g-name').value=saved.name;$('#g-email').value=saved.email}}   /* new or changed terms: back to the gate, name and email filled in, both boxes to tick again */
 })();
+</script>
+<script>
+/* intro backdrop: nine compound-growth curves, each at a higher yearly rate */
+(function(){var g=document.getElementById('introCurves');if(!g) return;var d='';
+ for(var i=0;i<9;i++){var r=0.014+i*0.0042,p='';for(var x=0;x<=100;x+=2){var y=98-(Math.exp(r*x)-1)*(8+i*2.4);p+=(x?'L':'M')+x+' '+y.toFixed(2)+' '}d+='<path d="'+p+'" opacity="'+(0.26+i*0.06).toFixed(2)+'"/>'}
+ g.innerHTML=d})();
 </script>
 </body></html>
