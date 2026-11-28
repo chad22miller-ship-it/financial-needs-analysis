@@ -460,6 +460,22 @@ table.ref{margin-top:2px}
 .card,.tile,.step{background:color-mix(in srgb,var(--surface) 86%,transparent)}
 
 </style>
+<style id="slider-css">
+/* Sliders (Chad 11-28): a gold fill and a squared gold foil handle on every slider. This sheet comes after the page's own slider rules. */
+input[type=range],.cfields input[type=range],.shell>.scenario input[type=range]{height:34px}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;border:1px solid var(--line-2);background:linear-gradient(to right,#9A7621 0,#F2C84B var(--pct),var(--well) var(--pct))}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;border:1px solid var(--line-2);background:var(--well)}
+input[type=range]::-moz-range-progress{height:8px;border-radius:4px;background:linear-gradient(to right,#9A7621,#F2C84B)}
+input[type=range]::-webkit-slider-thumb{width:22px!important;height:30px!important;margin-top:-12px!important;border-radius:4px;background:var(--metal);background-size:180% 100%;border:2px solid var(--on-gold);box-shadow:0 0 0 1px var(--gold-bright),0 6px 14px rgba(0,0,0,.6)}
+input[type=range]::-moz-range-thumb{width:18px!important;height:26px!important;border-radius:4px;background:var(--metal);border:2px solid var(--on-gold);box-shadow:0 0 0 1px var(--gold-bright),0 6px 14px rgba(0,0,0,.6)}
+input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 1px var(--gold-bright),0 0 0 5px var(--focus-ring)}
+input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 1px var(--gold-bright),0 0 0 5px var(--focus-ring)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.06)}
+input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
+.ticks{left:11px;right:11px;top:27px}
+.tick.on{background:#C99A2E}
+</style>
+
 <div class="bgfx" id="bgfx" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i></div>
 <div class="wrap" id="app">
   <div class="ribbon" id="ribbon" hidden>Preview mode: sign-ups and requests are not being saved yet.</div>
