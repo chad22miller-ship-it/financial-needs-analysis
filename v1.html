@@ -601,6 +601,11 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
 @media (max-width:700px){.intro{padding:28px 0 26px;margin-bottom:18px}.intro h1{font-size:34px}}
 </style>
 <style id="fn-css">
+/* three cards a row, and the second row for what the calculator cannot see (Chad 11-28) */
+.steps.steps3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:820px){.steps.steps3{grid-template-columns:minmax(0,1fr)}}
+.steps-h2{margin-top:34px}
+.recap ul.steps .step b{margin-top:2px}
 /* Section 1, the basics (Chad 11-28, "make this flow better"): the heading and one lead line sit outside the box, three steps inside lead
    into each other, the example is one line of math, and a bridge line hands off to Step 1 */
 .learn h2{margin-bottom:10px}
@@ -945,12 +950,18 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
     <section class="recap" aria-labelledby="recapH">
       <h3 class="steps-h" id="recapH">Where a Financial Needs Analysis comes in</h3>
       <p class="steps-p">Yearly spending is often the hard part to pin down. A Financial Needs Analysis looks at the whole picture together. From there it could illustrate an FI number and a monthly amount that might help reach it.</p>
-      <ol class="steps">
+      <ol class="steps steps3">
         <li class="step"><span class="no">1</span><b>Your budget</b><span>What you spend each month now, and what you might want to spend later.</span><button class="btn btn-ghost btn-sm step-cta" type="button" data-open="lm" data-topic="budget">Help me build a budget →</button></li>
-        <li class="step"><span class="no">2</span><b>When you stop working</b><span>The age you might retire, and what could still pay you after that, like Social Security or a pension.</span><button class="btn btn-ghost btn-sm step-cta" type="button" data-open="lm" data-topic="retire">Plan my retirement date →</button></li>
+        <li class="step"><span class="no">2</span><b>Your FI number</b><span>The target that pulls it all together: when you might stop working, what could still pay you, and the amount it could take.</span><button class="btn btn-ghost btn-sm step-cta" type="button" data-open="lm" data-topic="fi">Is my FI number reachable? →</button></li>
         <li class="step"><span class="no">3</span><b>Your time and savings</b><span>How many years there could be, what you have invested so far, and what you might add each month.</span><button class="btn btn-ghost btn-sm step-cta" type="button" data-open="lm" data-topic="invest">Talk about my savings →</button></li>
-        <li class="step"><span class="no">4</span><b>Your FI number</b><span>The target that pulls it all together, and the monthly amount that might help you reach it.</span><button class="btn btn-ghost btn-sm step-cta" type="button" data-open="lm" data-topic="fi">Is my FI number reachable? →</button></li>
       </ol>
+      <h3 class="steps-h steps-h2">And what this calculator can't see</h3>
+      <p class="steps-p">An illustrated number is only a starting point. This calculator keeps things simple on purpose, and each of these could change the picture.</p>
+      <ul class="steps steps3">
+        <li class="step"><b>Debt payoff</b><span>See how clearing a mortgage, student loans or cards could free up monthly cash to put to work.</span><button class="btn btn-ghost btn-sm step-cta" type="button" data-open="lm" data-topic="debt">Talk about my debt →</button></li>
+        <li class="step"><b>Protecting your income</b><span>Look at what your household might need if a paycheck stopped tomorrow.</span><button class="btn btn-ghost btn-sm step-cta" type="button" data-open="lm" data-topic="protect">Talk about protecting my income →</button></li>
+        <li class="step"><b>Taxes</b><span>See how account types and tax brackets could change what you keep, in a hypothetical example.</span><button class="btn btn-ghost btn-sm step-cta" type="button" data-open="lm" data-topic="tax">Talk about taxes →</button></li>
+      </ul>
     </section>
     <section class="taxcard" id="taxCard" aria-labelledby="tx-h">
       <div class="calc2-head">
@@ -970,12 +981,6 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
       <div class="taxrow"><a class="btn btn-gold" id="tx-link" href="taxes.html">See the full tax estimator →</a></div>
     </section>
 
-    <section class="more" aria-labelledby="moreH">
-      <p class="eyebrow">Section 3 · Beyond the calculator</p>
-      <h2 id="moreH">An illustrated number is only a starting point.</h2>
-      <p>This calculator keeps things simple on purpose. These are pieces it can't see, and each one could change the illustration. Pick the one that matters most to you.</p>
-      <div class="topics" id="topics"></div>
-    </section>
 
     <section class="need" aria-labelledby="needH">
       <p class="eyebrow">In your own words</p>
@@ -984,8 +989,22 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
       <div class="needform">
         <div class="fld"><label for="need-msg">What are you needing, or what would you like to learn more about?</label><textarea class="inp" id="need-msg" maxlength="600"></textarea></div>
         <div class="fld"><label for="need-where">Where are you? City or state (optional)</label><input class="inp" id="need-where" type="text" maxlength="60" autocomplete="address-level2"></div>
-        <button class="btn btn-primary" id="needGo" type="button">Continue →</button>
-        <p class="fine">Next, you choose how we reach you. Nothing is sent until you tap Send my request.</p>
+        <div class="fld">
+          <span class="lbl" id="need-pref-l">How should we reach you?</span>
+          <div class="chips" role="radiogroup" aria-labelledby="need-pref-l">
+            <label class="chip"><input type="radio" name="npref" value="email" checked><span>Email me</span></label>
+            <label class="chip"><input type="radio" name="npref" value="call"><span>Call me</span></label>
+          </div>
+        </div>
+        <div class="fld" id="need-phone-wrap" hidden>
+          <label for="need-phone">Phone number</label>
+          <input class="inp" id="need-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" aria-describedby="need-phone-e">
+          <p class="fine">Adding a number means you're OK with a call about this request.</p>
+          <p class="err" id="need-phone-e" role="alert"></p>
+        </div>
+        <label class="check"><input type="checkbox" id="need-report" checked><span>Also email me a copy of this hypothetical report</span></label>
+        <p class="err" id="need-err" role="alert"></p>
+        <button class="btn btn-primary" id="needGo" type="button">Send my request</button>
       </div>
     </section>
 
@@ -1853,7 +1872,6 @@ function wireReveal(o){
 /* ================= topics ================= */
 var TOPICS=[
   {id:"plan",  label:"My overall plan"},
-  {id:"retire",label:"My retirement income"},   /* no tile of their own: the four cards open these two (Chad 11-28, "2 and 4 dont differ") */
   {id:"fi",    label:"My FI number"},
   {id:"debt",  label:"Paying off debt",            icon:"i-card",    t:"Debt payoff",              d:"See how clearing a mortgage, student loans or cards could free up monthly cash to put to work."},
   {id:"protect",label:"Protecting my income",      icon:"i-shield",  t:"Protecting your income",   d:"Look at what your household might need if a paycheck stopped tomorrow."},
@@ -1864,8 +1882,7 @@ var TOPICS=[
 /* Each topic gets its own questionnaire: its own heading, intro line, question and example (Chad 11-28, "no diff for these 2 boxes"). */
 var TOPIC_ASK={
   plan:   {h:"Let's talk about your plan",h2:"Tell me a little about where you are and I'll reach out to go over it with you.",q:"What would you like help with most?",ph:"For example: I want to know if I'm on track."},
-  retire: {h:"Let's talk through your retirement",h2:"We can look at when you might stop working and what could still pay you after that.",q:"When would you like to stop working, and what income do you expect then?",ph:"For example: I'd like to retire around 62 and I expect Social Security and a small pension."},
-  fi:     {h:"Let's talk about your FI number",h2:"We can go over the number you got and what it could take to reach it.",q:"What number did you get, and does it feel reachable?",ph:"For example: my number came out around $1.5 million and I'm not sure how to get there."},
+  fi:     {h:"Let's talk about your FI number",h2:"We can go over when you might stop working, what could still pay you after that, and what your number could take to reach.",q:"When would you like to stop working, and does your FI number feel reachable?",ph:"For example: I'd like to retire around 62, my number came out around $1.5 million and I'm not sure how to get there."},
   budget: {h:"Let's build your budget",h2:"We can put together a simple monthly plan that could point more of what you earn toward your goals.",q:"Where does most of your money go each month?",ph:"For example: rent, a car payment and about $600 on food."},
   invest: {h:"Let's talk about your savings",h2:"We can look at what you have put away so far and what you might add each month.",q:"What have you saved so far, and what are you adding each month?",ph:"For example: about $40,000 in a 401(k) and $300 a month."},
   debt:   {h:"Let's talk about paying off debt",h2:"We can look at how clearing debt could free up monthly cash.",q:"What debts are you working on?",ph:"For example: a mortgage, a car loan and two credit cards."},
@@ -1879,35 +1896,9 @@ function paintTopic(){
   $('#lm-msg-l').textContent=a.q+' (optional)';
   $('#lm-msg').setAttribute('placeholder',a.ph);
 }
-function buildTopics(){
-  var on=TOPICS.filter(function(t){return t.icon});
-  $('#topics').innerHTML='<div class="tp-list" role="tablist" aria-label="Topics">'+on.map(function(t,i){
-    return '<button class="topic" type="button" role="tab" id="tp-'+t.id+'" data-pick="'+i+'" aria-controls="tp-detail"><span class="t">'+t.t+'</span></button>';
-  }).join('')+'</div>'
-    +'<div class="tp-detail" id="tp-detail" role="tabpanel" aria-live="polite"><h3 class="tp-h" id="tp-h"></h3><p class="tp-d" id="tp-d"></p>'
-    +'<button class="btn btn-gold" type="button" data-open="lm" data-topic="" id="tp-go">Talk it through →</button></div>';
+function buildTopics(){   /* the topics are cards on the page now; this only fills the questionnaire's dropdown */
   $('#lm-topic').innerHTML=TOPICS.map(function(t){return '<option value="'+t.id+'">'+t.label+'</option>'}).join('');
   $('#lm-topic').addEventListener('change',paintTopic);paintTopic();
-  var tabs=$$('#topics .topic'),det=$('#tp-detail');
-  function pickTopic(i,focus){
-    var t=on[i];
-    tabs.forEach(function(b,j){b.setAttribute('aria-selected',String(j===i));b.tabIndex=j===i?0:-1});
-    $('#tp-h').textContent=t.t;$('#tp-d').textContent=t.d;$('#tp-go').setAttribute('data-topic',t.id);
-    det.setAttribute('aria-labelledby','tp-'+t.id);
-    det.classList.remove('slide-in');void det.offsetWidth;det.classList.add('slide-in');
-    if(focus) tabs[i].focus();
-  }
-  tabs.forEach(function(b,i){
-    b.addEventListener('click',function(){pickTopic(i)});
-    b.addEventListener('keydown',function(e){
-      var k=e.key,n=-1;
-      if(k==='ArrowDown'||k==='ArrowRight') n=(i+1)%tabs.length;
-      else if(k==='ArrowUp'||k==='ArrowLeft') n=(i+tabs.length-1)%tabs.length;
-      else if(k==='Home') n=0; else if(k==='End') n=tabs.length-1;
-      if(n>-1){e.preventDefault();pickTopic(n,true)}
-    });
-  });
-  pickTopic(0);
 }
 
 /* ================= sheets (Learn More, Opt out) ================= */
@@ -2090,13 +2081,35 @@ function renderFootContact(){
   p.hidden=false;
 }
 /* the box on the page: what they need and where they are. Continue opens Learn More with both carried over, so they choose how to be reached. */
-function wireNeed(){
+function wireNeed(){   /* the "In your own words" box sends in one step (Chad 11-28, "this needs to be just send") */
   var go=$('#needGo');if(!go) return;
+  $$('input[name=npref]').forEach(function(r){r.addEventListener('change',function(){$('#need-phone-wrap').hidden=$('input[name=npref]:checked').value!=='call'})});
   go.addEventListener('click',function(){
-    SCN=inputs;
+    if(!ACCESS){var gt=$('#gate');if(gt&&gt.scrollIntoView) gt.scrollIntoView({block:'center'});return}
     var msg=$('#need-msg').value.trim().slice(0,600),where=$('#need-where').value.trim().slice(0,60);
-    openSheet('lm','');
-    $('#lm-msg').value=msg;$('#lm-where').value=where;
+    var pref=$('input[name=npref]:checked').value,phone=$('#need-phone').value.trim();
+    $('#need-err').textContent='';$('#need-phone-e').textContent='';
+    if(!msg){$('#need-err').textContent='Type a few words first, so we know where to start.';$('#need-msg').focus();return}
+    if(pref==='call'&&phone.replace(/\D/g,'').length<7){$('#need-phone-e').textContent='Add a phone number, or choose Email me.';$('#need-phone').focus();return}
+    var topicLabel=(TOPICS.filter(function(t){return t.id==='plan'})[0]||{}).label||'plan';
+    go.disabled=true;go.textContent='Sending…';
+    sendLead({type:'learn_more',name:ACCESS.name,email:ACCESS.email,topic:'plan',topicLabel:topicLabel,contactPref:pref,phone:pref==='call'?phone:'',
+      message:msg,where:where,
+      callConsent:pref==='call'?$('#need-phone-wrap .fine').textContent.trim():'',   /* the exact words shown next to the phone box, kept with the number */
+      scenario:inputs(),sendReport:$('#need-report').checked&&!ACCESS.optedOut,
+      consentVersion:CONFIG.consentVersion,source:getSource(),at:new Date().toISOString()})
+      .then(function(r){
+        go.disabled=false;go.textContent='Send my request';
+        if(!r.ok){$('#need-err').textContent=requestProblem(r);return}
+        ['#lm-msg','#lm-where','#need-msg','#need-where','#need-phone'].forEach(function(id){var f=$(id);if(f) f.value=''});
+        /* the thank you, the contact details and the booking button are the questionnaire's own "sent" screen */
+        openSheet('lm','');
+        $('#lmName').textContent=ACCESS.name;
+        $('#lmDoneMsg').textContent=r.preview?'Preview mode: nothing was sent. In the live version your request and the hypothetical numbers on your screen would go straight to the person who shared this tool.':lmMessage(r);
+        renderContact();
+        $('#lmForm').hidden=true;$('#lmDone').hidden=false;
+        var f=focusables($('#lm'));(f[1]||f[0]).focus();
+      });
   });
 }
 function reportProblem(code){
