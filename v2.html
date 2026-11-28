@@ -1715,23 +1715,41 @@ function drawChartTo(o){
       var head=(gapIn&&P.needed>0?'Save about '+money(P.needed):'Saving '+money(S.contribution))+' a month';
       var sub='for '+P.yrs+' years at an assumed '+S.rate+'% a year, with '+S.inflation+'% inflation, in this illustration';
       noteHtml='<b>'+head+'</b> '+sub+'.';
-      var fs=Math.max(15,Math.min(22,(window.innerWidth||800)*0.022)),fs2=Math.max(12.5,Math.round(fs*0.68*10)/10),xr=W-m.r-14,yb=Y(0)-14;
-      var maxCh=Math.max(14,Math.floor(Math.min(iw-28,420)/(fs2*0.56))),ln=[],cur='';
-      sub.split(' ').forEach(function(w){if(cur&&(cur+' '+w).length>maxCh){ln.push(cur);cur=w}else{cur=cur?cur+' '+w:w}});
-      if(cur) ln.push(cur);
-      var lh=fs2*1.4,subH=ln.length*lh,room=redH-26;
-      /* the text only goes inside the red when it clears the gold curve (the red wedge is thin on a phone); otherwise the same sentence is shown under the chart */
+      /* Chad 11-27 ("make this save per month number inside the red but centered"): only the amount a month goes inside the red, in big gold,
+         centered. It sits at the middle of the chart when the red is tall enough there; otherwise it slides right (the red is a wedge that
+         rises to the right), and the type steps down before it gives up. The full sentence always stays under the chart. */
+      var pts=nT?nT.map(function(p){return p.split(',').map(Number)}):null;
       var curveAt=function(x){
-        if(!nT) return -1e9;
-        var a=nT.map(function(p){return p.split(',').map(Number)});
-        for(var i=1;i<a.length;i++){if(x<=a[i][0]) return a[i-1][1]+(a[i][1]-a[i-1][1])*(x-a[i-1][0])/(a[i][0]-a[i-1][0])}
-        return a[a.length-1][1];
+        if(!pts) return -1e9;
+        if(x<=pts[0][0]) return pts[0][1];
+        for(var i=1;i<pts.length;i++){if(x<=pts[i][0]) return pts[i-1][1]+(pts[i][1]-pts[i-1][1])*(x-pts[i-1][0])/(pts[i][0]-pts[i-1][0])}
+        return pts[pts.length-1][1];
       };
-      var headW=head.length*fs*0.58,subW=Math.max.apply(null,ln.map(function(l){return l.length}))*fs2*0.52;
-      if(fs*1.25+subH+6<=room&&curveAt(xr-Math.max(headW,subW))<yb-subH-fs*1.25-8){
-        inChart=true;
-        s+='<text class="lab big" text-anchor="end" x="'+xr+'" y="'+(yb-subH-2).toFixed(1)+'">'+head+'</text>'
-         +'<text class="say" text-anchor="end" font-size="'+fs2+'">'+ln.map(function(t,i){return '<tspan x="'+xr+'" y="'+(yb-(ln.length-1-i)*lh).toFixed(1)+'">'+t+'</tspan>'}).join('')+'</text>';
+      var base=Y(0),fsMax=Math.max(15,Math.min(24,(window.innerWidth||800)*0.022)),placed=false;
+      for(var f=fsMax;f>=13&&!placed;f-=1){
+        var half=head.length*f*0.58/2+8,xmax=W-m.r-half-4;
+        for(var x=m.l+iw/2;x<=xmax;x+=6){
+          var top=Math.max(curveAt(x-half),curveAt(x+half));   /* the lowest point of the curve over the text */
+          if(top+6+f*0.62+f*0.45+8>base) continue;               /* the red is too thin here */
+          var cy=Math.max((curveAt(x)+base)/2,top+6+f*0.62);
+          if(cy+f*0.45+8>base) cy=base-8-f*0.45;
+          s+='<text class="lab big" text-anchor="middle" style="font-size:'+f+'px" x="'+x.toFixed(1)+'" y="'+(cy+f*0.35).toFixed(1)+'">'+head+'</text>';
+          placed=true;break;
+        }
+      }
+      if(!placed){   /* a narrow chart (a phone): the same words on two lines, so they still fit inside the red */
+        var cut=head.indexOf('$'),two=cut>0?[head.slice(0,cut).trim(),head.slice(cut)]:[head];
+        for(var f2=16;f2>=12&&!placed&&two.length===2;f2-=1){
+          var half2=Math.max(two[0].length,two[1].length)*f2*0.58/2+2,xmax2=W-m.r-half2,th=f2*2.25;
+          for(var x2=m.l+iw/2;x2<=xmax2;x2+=4){
+            var top2=Math.max(curveAt(x2-half2),curveAt(x2+half2));
+            if(top2+5+th+5>base) continue;
+            var y1=Math.max((curveAt(x2)+base)/2-th/2,top2+5)+f2*0.85;
+            if(y1-f2*0.85+th+5>base) y1=base-5-th+f2*0.85;
+            s+='<text class="lab big" text-anchor="middle" style="font-size:'+f2+'px"><tspan x="'+x2.toFixed(1)+'" y="'+y1.toFixed(1)+'">'+two[0]+'</tspan><tspan x="'+x2.toFixed(1)+'" y="'+(y1+f2*1.2).toFixed(1)+'">'+two[1]+'</tspan></text>';
+            placed=true;break;
+          }
+        }
       }
     }
   }
