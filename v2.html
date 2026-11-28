@@ -1088,7 +1088,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
     <section class="lp" aria-labelledby="lpH">
       <h1 id="lpH"><span id="lpHi">When</span> can you <em>retire?</em></h1>
       <p class="lp-lead">If you've ever wondered whether you'll have enough, you're not alone. This calculator finds your <b>FI number</b>, which means the amount that, if you have it saved and invested, could pay for the life you want without you having to work. Answer three quick questions and you'll see yours.</p>
-      <div class="sample" id="sample" role="group" aria-label="A hypothetical sample result, not your numbers: an FI number of $1,500,000, $1,299 a month, and 18% of the way by 65."><div class="sample-figs"><div class="fi"><small>FI number</small><b>$1,500,000</b></div><div><small>Each month</small><b>$1,299</b></div><div><small>How far along</small><b>18% by 65</b></div></div><p class="sample-note"><span>A sample result. Yours takes three taps.</span><span class="hyp-tag">Hypothetical</span></p><p class="sample-line"><span>Hypothetical sample:</span> <b>$1,500,000</b> · $1,299/mo · 18% by 65</p></div>
+      <div class="sample" id="sample" role="group" aria-label="A hypothetical sample result, not your numbers: an FI number of $3,640,894 at 65 with inflation, $1,749 a month, and 18% of the way by 65."><div class="sample-figs"><div class="fi"><small>FI number</small><b>$3,640,894</b></div><div><small>Each month</small><b>$1,749</b></div><div><small>How far along</small><b>18% by 65</b></div></div><p class="sample-note"><span>A sample result. Yours takes three taps.</span><span class="hyp-tag">Hypothetical</span></p><p class="sample-line"><span>Hypothetical sample:</span> <b>$3,640,894</b> · $1,749/mo · 18% by 65</p></div>
       <div class="lp-q">
         <ol class="lp-steps" id="lpSteps">
           <li><button class="lp-tab" type="button" data-lp-tab="1"><b>1</b><span>Your age</span></button></li>
@@ -1140,7 +1140,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
         </div>
         <div class="lp-step" data-lp-step="4" hidden>
           <div class="lp-out" aria-live="polite">
-            <p class="eyebrow" style="color:var(--accent-text)">An illustrated FI number, in today's dollars</p>
+            <p class="eyebrow" style="color:var(--accent-text)">An illustrated FI number, with inflation</p>
             <p class="lp-fi" id="lpFi">$0</p>
             <p class="lp-s" id="lpSub"></p>
             <p class="lp-s" id="lpFut"></p>
@@ -1159,7 +1159,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
         <p>Say you spend $2,000 a month.</p>
         <p class="learn-line" aria-hidden="true">$2,000 a month <i>×</i> 12 <i>=</i> $24,000 a year <i>÷</i> 4% <i>=</i> <b>$600,000</b></p>
         <p class="sr">$2,000 a month times 12 is $24,000 a year, and $24,000 divided by 4% illustrates an FI number of $600,000.</p>
-        <p>The calculator shows your number in today's dollars first, and then what it could be once prices have risen by the time you retire.</p>
+        <p>The calculator shows your number in the dollars of the year you might retire, with inflation counted, because prices tend to rise by then.</p>
         <p class="fine">Just remember the 4% rule is a rule of thumb and not a promise. Actual returns vary and may be lower.</p>
       </div>
       <p class="learn-bridge">That's the idea, so now let's fine tune yours.</p>
@@ -1178,7 +1178,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
       </div>
       <div class="s1-out" aria-live="polite">
         <span class="gno gdone" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span>
-        <p class="eyebrow">An illustrated FI number, in today's dollars</p>
+        <p class="eyebrow">An illustrated FI number, with inflation</p>
         <p class="need-num" id="needNum">$0</p>
         <p class="need-sub" id="needSub"></p>
         <p class="need-fut" id="needFut"></p>
@@ -1372,8 +1372,8 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
         <details class="how">
           <summary>How this is calculated</summary>
           <ul>
-            <li>Money is assumed to grow by the yearly rate you pick, once a year, so $1 at 9% could be $1.09 a year later. Contributions are added at the end of each month.</li>
-            <li>The monthly spending is in today's dollars. In this illustration it is raised <b id="c2-inflNote">3%</b> a year (the Assumed inflation slider) to the retirement year, so it can be compared with the illustrated savings.</li>
+            <li>Money is assumed to grow by the yearly rate you pick, once a year, so $1 at 9% could be $1.09 a year later. Contributions are the same amount every month, added at the end of each month.</li>
+            <li>The monthly spending you pick is in today's dollars. In this illustration it is raised <b id="c2-inflNote">3%</b> a year (the Assumed inflation slider) to the retirement year, so the FI number, the chart and the table are in the dollars of each year, with that inflation counted.</li>
             <li>An FI number is illustrated as that future spending for a year divided by 4%, a common withdrawal rule of thumb.</li>
             <li>Assumed Social Security and pension income would reduce the amount savings might need to cover.</li>
             <li>Taxes, fees and market swings are not included. Actual returns vary and are never guaranteed.</li>
@@ -1473,12 +1473,12 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
       <div class="lp-faq-cols">
         <div class="lp-faq-list">
           <h3>About retirement</h3>
-          <details><summary>How much do I need to retire?</summary><p>It depends on what you want to spend. One common rule of thumb is a year of spending divided by 4%, which is the same as 25 times a year of spending. Spending $5,000 a month is $60,000 a year, which illustrates an FI number of $1,500,000. The calculator does this with your own number.</p></details>
+          <details><summary>How much do I need to retire?</summary><p>It depends on what you want to spend. One common rule of thumb is a year of spending divided by 4%, which is the same as 25 times a year of spending. Spending $5,000 a month is $60,000 a year, and $60,000 divided by 4% is $1,500,000 in today's dollars. The calculator then raises that for inflation to the age you might retire, so at 3% a year over 30 years it could be about $3,640,894, and it does this with your own numbers.</p></details>
           <details><summary>When can I retire?</summary><p>One way to think about it: when what you have saved could cover what you plan to spend. Retiring earlier means the money may need to last longer, so some early-retirement planners aim for 28 to 30 times a year of spending and not 25.</p></details>
           <details><summary>How much should I save each month?</summary><p>Enough to close the gap between what your savings could grow to and your FI number. Step 2 of the calculator shows a hypothetical monthly amount for the numbers you enter.</p></details>
           <details><summary>Am I behind for my age?</summary><p>One widely quoted guideline, from Fidelity, suggests about 1 times your salary saved by age 30, 3 times by 40, 6 times by 50 and 10 times by 67. It is a rough yardstick. Your own number depends on what you plan to spend, which is what the calculator works from.</p></details>
           <details><summary>Is the 4% rule safe?</summary><p>It is a rule of thumb, not a promise. It comes from research on 30-year retirements, often called the Trinity Study. Returns vary, and a longer retirement may call for taking out less each year.</p></details>
-          <details><summary>Will inflation change my number?</summary><p>Yes. At 3% a year, prices could roughly double in about 24 years. The calculator shows your FI number in today's dollars first, and then what it could be in future dollars at your retirement age.</p></details>
+          <details><summary>Will inflation change my number?</summary><p>Yes. At 3% a year, prices could roughly double in about 24 years. The calculator shows your FI number in the dollars of your retirement age, with that inflation counted, and the monthly amount stays the same every month.</p></details>
           <details><summary>Will Social Security be enough?</summary><p>For many people it covers part of their spending, not all of it. The full calculator lets you enter other income, such as Social Security or a pension, and lowers the illustrated number to match.</p></details>
           <details><summary>Roth or traditional: which is better?</summary><p>It mostly comes down to your tax rate now compared with your tax rate later, and nobody knows the second one for sure. The Account Types tool shows a hypothetical side-by-side so you can see how the comparison could move.</p></details>
         </div>
@@ -2018,12 +2018,12 @@ function whenAge(s){
 }
 function paintGetAns(P){   /* Step 2's answer: one monthly amount, from the first calculator (it starts from zero at its fixed rate) */
   var el=$('#getAns');if(!el) return;
-  el.innerHTML=P.goal>0&&P.needed>0&&P.yrs>0?'<p class="ans-q">How much do I need to save each month?</p><p class="ans-a">In this illustration, putting away about <b>'+money(P.needed)+' a month</b> from now to age '+S.retire+' could reach your FI number.</p><p class="ans-n">Hypothetical, not a prediction. It starts from zero and assumes '+S.rate+'% a year, and it ignores taxes and fees. The full calculator below lets you add what you already have. Actual results will differ and are not guaranteed.</p>':'';
+  el.innerHTML=P.goal>0&&P.needed>0&&P.yrs>0?'<p class="ans-q">How much do I need to save each month?</p><p class="ans-a">In this illustration, putting away about <b>'+money(P.needed)+' a month</b> from now to age '+S.retire+' could reach your FI number.</p><p class="ans-n">Hypothetical, not a prediction. It starts from zero, assumes '+S.rate+'% a year and '+S.inflation+'% yearly inflation, keeps the same amount every month, and ignores taxes and fees. The full calculator below lets you add what you already have. Actual results will differ and are not guaranteed.</p>':'';
 }
 function paintWhenAns(){   /* the full calculator's answer is the section's headline (Chad 11-28: "Lead with the answer") */
   var el=$('#whenAns');if(!el) return;
   var w=whenAge(S2),P=LAST2||project(S2),d,h,sub;
-  var hy=$('#c2-hyp');if(hy) hy.textContent='Hypothetical, not a prediction. It assumes '+S2.rate+'% a year and '+S2.inflation+'% inflation, and it ignores taxes and fees. Actual results will differ and are not guaranteed.';
+  var hy=$('#c2-hyp');if(hy) hy.textContent='Hypothetical, not a prediction. It assumes '+S2.rate+'% a year and '+S2.inflation+'% yearly inflation, keeps the monthly contribution the same every month, and ignores taxes and fees. Actual results will differ and are not guaranteed.';
   if(w.k==='covered'){h='Other income could already cover it.';sub='In this illustration, other income would already cover the spending, so no savings goal would be needed.'}
   else if(w.k==='empty'){h='When can I retire?';sub='Add what you have saved so far and what you save each month, and you\'ll see about what age your savings could reach your FI number.'}
   else if(w.k==='never'){h='At this pace, the illustration does not reach your FI number by age 100.';sub='A bigger monthly amount, or more time, could change that picture.'}
@@ -2051,29 +2051,29 @@ function wireSavedQ(){
 function render(){   /* calculator 1: Step 1 gives the FI number, Step 2 the tiles and the chart */
   var P=project(S);LAST=P;
   var inflF=Math.pow(1+S.inflation/100,P.yrs),goalNow=P.goal/inflF;   /* the same FI number before inflation is added: it does not change with the retirement age */
-  $('#needNum').textContent=money(goalNow);
+  $('#needNum').textContent=money(P.goal);   /* with inflation (Chad 11-28) */
   paintGetAns(P);
   paintHero(goalNow,P);
   paintFn(goalNow,P,true);
-  $('#needFut').innerHTML=P.goal>0&&P.yrs>0&&S.inflation>0?'Prices tend to rise. At about '+S.inflation+'% a year, that same FI number could be about <b>'+money(P.goal)+'</b> in future dollars by age '+S.retire+'.':'';
+  $('#needFut').textContent='';   /* the today's-dollar figure is shown once, under the reveal at the top */
   $('#needSub').innerHTML=P.goal>0
-    ?'In this illustration, that amount could support <b>'+money(S.income)+' a month</b> at today\'s prices.'
+    ?'In this illustration, that amount could support <b>'+money(S.income)+' a month</b> in today\'s dollars from age '+S.retire+', with '+S.inflation+'% yearly inflation counted.'
     :'In this illustration, other income would already cover the spending, so no savings goal would be needed.';
   /* inflation, explained instead of just built in (Chad 11-15): what it does to the spending, in today's dollars and at the retirement age */
   var fut=S.income*Math.pow(1+S.inflation/100,P.yrs);
-  $('#needInfl').textContent=P.goal>0?'Inflation is the rise in prices over time. At about '+S.inflation+'% a year, '+money(S.income)+' a month today could cost about '+money(fut)+' a month by age '+S.retire+'. That is why the future-dollar figure is higher the later the retirement age is.':'';
+  $('#needInfl').textContent=P.goal>0?'Inflation is the rise in prices over time. At about '+S.inflation+'% a year, '+money(S.income)+' a month today could cost about '+money(fut)+' a month by age '+S.retire+'. That is why the FI number is higher the later the retirement age is.':'';
   /* more explanation under the FI number (Chad 11-15: "add in more explanation here"): what it is, and how it was figured, step by step */
   $('#needWhat').textContent=P.goal>0?'An FI number is the amount that, if it were invested, might be able to pay for this spending without needing a paycheck. It is an illustration, not a promise.':'';
   var nc=$('#needCalc');
   if(P.goal>0){
-    var yearlyNow=goalNow*CONFIG.withdrawal,leftNow=yearlyNow/12;
+    var yearly=P.goal*CONFIG.withdrawal,left=yearly/12;   /* in the dollars of age S.retire, so the last row is the FI number shown above */
     /* Chad 11-27 ("remove this part"): the other-income row is gone. It comes back only if other income is above $0, because the rows would not add up without it. */
     var rowsHtml=[
       ['Spending you picked, in today\'s dollars',money(S.income)+'/mo'],
-      S.other>0?['After other income you entered, such as Social Security or a pension','about '+money(leftNow)+'/mo left to cover']:null,
-      ['Times 12 months','about '+money(yearlyNow)+'/yr'],
-      ['Divided by 4%, a common rule of thumb',money(goalNow),1],
-      ['Raised for '+S.inflation+'% yearly inflation to age '+S.retire+' (future dollars)','about '+money(P.goal)]
+      ['Raised for '+S.inflation+'% yearly inflation by age '+S.retire,'about '+money(fut)+'/mo'],
+      S.other>0?['After other income you entered, such as Social Security or a pension','about '+money(left)+'/mo left to cover']:null,
+      ['Times 12 months','about '+money(yearly)+'/yr'],
+      ['Divided by 4%, a common rule of thumb',money(P.goal),1]
     ].filter(Boolean).map(function(r){return '<div class="nc-row'+(r[2]?' nc-last':'')+'"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join('');
     nc.innerHTML='<p class="nc-h">How this illustrated number is figured</p>'+rowsHtml;
     nc.hidden=false;
@@ -2097,8 +2097,10 @@ function render2(){   /* calculator 2: the full, all-in-one calculator, with its
   $('#c2-t2s').textContent='Includes '+money(S.savings)+' invested so far';
   $('#c2-t3v').textContent=money(P.growth);
   $('#c2-t3s').textContent=(P.fv>0?Math.round(P.growth/P.fv*100):0)+'% of the illustrated total';
-  $('#c2-t4v').textContent=money(P.income)+'/mo';
-  $('#c2-t4s').textContent=P.need>0?'toward the '+money(P.need)+'/mo in mind, in today\'s dollars':'Nothing would need covering beyond other income';
+  /* Chad 11-28: the FI number is shown WITH inflation everywhere, so the income tile is in the same dollars (age S.retire), not today's */
+  var inc2=Math.pow(1+S.inflation/100,P.yrs);
+  $('#c2-t4v').textContent=money(P.income*inc2)+'/mo';
+  $('#c2-t4s').textContent=P.need>0?'at age '+S.retire+', toward the '+money(P.need*inc2)+'/mo in mind with '+S.inflation+'% yearly inflation':'Nothing would need covering beyond other income';
   if(!$('#c2-pane-table').hidden) fillTableTo(CH2);
   if(!$('#tool').hidden) drawChartTo(CH2);
   first2=false;
@@ -2124,7 +2126,7 @@ function paintPin(){
   var el=$('#pin');if(!el||!LAST) return;   /* the first calculator is enough: before sign-in on Version 2 the full one has not been drawn yet */
   var show=pinOpen();el.hidden=!show;pinMeasure();
   if(!show) return;
-  var P=LAST,fi=(P.yrs>0?P.goal/Math.pow(1+S.inflation/100,P.yrs):P.goal),locked=!ACCESS,w=whenAge(S2);
+  var P=LAST,fi=P.goal,locked=!ACCESS,w=whenAge(S2);   /* the FI number with inflation, as everywhere else (Chad 11-28) */
   $('#pinFi').textContent=money(fi);
   $('#pinMo').textContent=locked?'Sign in to see':(!(P.goal>0)?'Covered':(!(P.yrs>0)?'Now':money(P.needed)+'/mo'));
   $('#pinAge').textContent=locked?'Sign in to see':(w.k==='covered'?'Covered':(w.k==='empty'?'Add your savings':(w.k==='never'?'Not by 100':(w.age<=S2.age?'Already there':'Around age '+w.age))));
@@ -2843,12 +2845,12 @@ function wireReport(){
 
 /* ================= start ================= */
 /* ===== Version 2 front: the two tap questions drive the calculator's own age and spending (one set of numbers, shown in two places) ===== */
-function paintHero(goalNow,P){
+function paintHero(goalNow,P){   /* Chad 11-28: the FI number is shown WITH inflation; the today's-dollar figure is one quiet line under it, and nowhere else */
   var f=$('#lpFi');if(!f) return;
-  f.textContent=money(goalNow);
-  $('#lpSub').innerHTML=P.goal>0?'In this illustration, that amount could support <b>'+money(S.income)+' a month</b> at today\'s prices.':'In this illustration, other income would already cover the spending.';
-  $('#lpFut').innerHTML=P.goal>0&&P.yrs>0&&S.inflation>0?'At about '+S.inflation+'% yearly inflation, that could be about <b>'+money(P.goal)+'</b> in future dollars by age '+S.retire+'.':'';
-  $('#lpGo').textContent=P.goal>0&&goalNow>0?'See how to get to '+money(goalNow)+' \u2192':'See how to get there \u2192';   /* the button names the number they just saw */
+  f.textContent=money(P.goal);
+  $('#lpSub').textContent=P.goal>0&&P.yrs>0&&S.inflation>0?'About '+money(goalNow)+' in today\'s dollars.':'';
+  $('#lpFut').innerHTML=P.goal>0?'In this illustration, that amount could support <b>'+money(S.income)+' a month</b> in today\'s dollars from age '+S.retire+', with '+S.inflation+'% yearly inflation counted.':'In this illustration, other income would already cover the spending.';
+  $('#lpGo').textContent=P.goal>0?'See how to get to '+money(P.goal)+' \u2192':'See how to get there \u2192';   /* the button names the number they just saw */
   $$('.lp-opt[data-age]').forEach(function(b){b.setAttribute('aria-pressed',String(+b.getAttribute('data-age')===S.age))});
   $$('.lp-opt[data-spend]').forEach(function(b){b.setAttribute('aria-pressed',String(+b.getAttribute('data-spend')===S.income))});
   $$('.lp-opt[data-ret]').forEach(function(b){var v=+b.getAttribute('data-ret');b.disabled=v<=S.age;b.setAttribute('aria-pressed',String(v===S.retire))});   /* a retirement age at or under the current age cannot be picked */
