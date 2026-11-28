@@ -511,7 +511,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
         <div class="hp" aria-hidden="true"><label for="g-hp">Leave this empty</label><input id="g-hp" name="website" type="text" tabindex="-1" autocomplete="off"></div>
         <div>
           <div class="consent">
-            <input type="checkbox" id="g-terms" checked aria-describedby="e-terms">
+            <input type="checkbox" id="g-terms" aria-describedby="e-terms">
             <label for="g-terms" id="termsLabel">I have read and agree to the <a href="terms.html" target="_blank" rel="noopener">Terms and Conditions and Privacy Policy</a> (<a href="terms.pdf" download>download a copy</a>).</label>
           </div>
           <p class="err" id="e-terms" role="alert"></p>
@@ -1404,7 +1404,7 @@ function wireGate(){
       });
   });
   $('#notYou').addEventListener('click',function(){
-    store.del(KEY);$('#g-name').value='';$('#g-email').value='';$('#g-consent').checked=true;$('#g-terms').checked=true;showGate();
+    store.del(KEY);$('#g-name').value='';$('#g-email').value='';$('#g-consent').checked=true;$('#g-terms').checked=false;showGate();
   });
   $('#ooYes').addEventListener('click',function(){
     var b=$('#ooYes');b.disabled=true;$('#ooErr').textContent='';
