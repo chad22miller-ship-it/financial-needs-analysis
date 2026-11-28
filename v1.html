@@ -1040,8 +1040,8 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
           <div class="ans-lead" id="whenAns" aria-live="polite"></div>
         </div>
         <div class="saved-q" id="c2-savedQ">
-          <label class="saved-l" for="c2-savedIn">How much have you saved so far?</label>
-          <div class="saved-row" role="group" aria-label="Saved so far">
+          <label class="saved-l" for="c2-savedIn">How much do you have invested right now?</label>
+          <div class="saved-row" role="group" aria-label="Invested so far">
             <div class="saved-money"><span aria-hidden="true">$</span><input id="c2-savedIn" type="text" inputmode="numeric" autocomplete="off" aria-describedby="c2-savedHint"></div>
             <button class="saved-tap" type="button" data-saved="0" aria-pressed="false">$0</button>
             <button class="saved-tap" type="button" data-saved="10000" aria-pressed="false">$10,000</button>
@@ -1737,7 +1737,7 @@ function paintWhenAns(){   /* the full calculator's answer is the section's head
   }
   el.innerHTML='<h3 class="step-h ans-h">'+h+'</h3><p class="ans-a">'+sub+'</p>';
 }
-/* "How much have you saved so far?" (Chad 11-28): the field and the five taps write the same number the "Invested so far" slider does, both ways */
+/* "How much do you have invested right now?" (Chad 11-28): the field and the five taps write the same number the "Invested so far" slider does, both ways */
 function paintSavedQ(){
   var i=$('#c2-savedIn');if(!i) return;
   if(document.activeElement!==i) i.value=S2.savings.toLocaleString('en-US');
