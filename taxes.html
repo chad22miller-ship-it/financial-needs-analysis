@@ -475,6 +475,21 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
 .ticks{left:11px;right:11px;top:27px}
 .tick.on{background:#C99A2E}
 </style>
+<style id="tap-css">
+/* phones: every tap target is at least 44px tall (the independent phone check, 11-28). Only hit areas grow; text and the sliders' track keep their size. */
+@media (max-width:760px){
+  .btn,.pin-i,.tab,.seg button{min-height:44px}
+  .x{width:44px;height:44px}
+  input[type=range],.cfields input[type=range],.shell>.scenario input[type=range]{height:44px!important}   /* a taller hit area; the track and handle are drawn the same size */
+  .zoomtog{display:inline-flex;align-items:center;min-height:44px}
+  details summary{padding-block:12px}
+  .consent label{min-height:44px}
+  .check{min-height:44px}
+  .foot .links a,.foot .links .linkbtn,a.back{display:inline-flex;align-items:center;min-height:44px}
+  .saved-money input{align-self:stretch}
+  .num input{min-height:44px}   /* the number boxes beside the sliders */
+}
+</style>
 <style id="pair-css">
 /* One primary, one text link (Chad 11-28): wherever two actions sit side by side, exactly one is the filled button and it is on the left.
    The other action is a plain text link with an arrow. Booking, when it is in the pair, is the filled one. */
