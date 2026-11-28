@@ -721,7 +721,7 @@ function sendLead(payload){
 /* ================= assumption fields ================= */
 var GROUPS=[
   {g:"The investment",items:[
-    {k:"rate",label:"Interest rate on investment",min:0,max:25,step:1,def:6,suf:"% a year",fmt:function(v){return v+"% a year"}},
+    {k:"rate",label:"Interest rate on investment",min:0,max:25,step:1,def:9,suf:"% a year",fmt:function(v){return v+"% a year"}},
     {k:"current",label:"Current monthly investment",min:0,max:3000,step:25,mark:250,snap:500,pull:150,def:250,pre:"$",suf:"/mo",fmt:function(v){return money(v)+"/mo"},pair:"start"},
     {k:"extra",label:"Additional monthly contribution",min:0,max:3000,step:25,mark:250,def:100,pre:"$",suf:"/mo",fmt:function(v){return money(v)+"/mo"},pair:"end"},
     {k:"years",label:"Years invested",min:1,max:50,step:1,def:30,suf:"yrs",fmt:function(v){return v+(v===1?" year":" years")}}
