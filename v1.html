@@ -633,14 +633,14 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
         </div>
         <div>
           <div class="consent">
-            <input type="checkbox" id="g-consent" aria-describedby="e-consent">
+            <input type="checkbox" id="g-consent" checked aria-describedby="e-consent">
             <label for="g-consent" id="consentLabel"></label>
           </div>
           <p class="err" id="e-consent" role="alert"></p>
         </div>
         <p class="err" id="e-form" role="alert"></p>
         <button class="btn btn-primary" id="gateBtn" type="submit">Open my calculator →</button>
-        <p class="fine">We save your name, your email, the time you agreed and which boxes you ticked. You get the report you ask for whether or not you tick the optional email box, and you can opt out at any time. This tool is an educational illustration with hypothetical results, not financial, tax, legal or investment advice.</p>
+        <p class="fine">We save your name, your email, the time you agreed and which boxes you ticked. You get the report you ask for whether or not the optional email box is ticked, and you can opt out at any time. This tool is an educational illustration with hypothetical results, not financial, tax, legal or investment advice.</p>
       </form>
     </div>
   </main>
@@ -1854,7 +1854,7 @@ function wireGate(){
       });
   });
   $('#notYou').addEventListener('click',function(){
-    store.del(KEY);$('#g-name').value='';$('#g-email').value='';$('#g-consent').checked=false;$('#g-terms').checked=true;showGate();
+    store.del(KEY);$('#g-name').value='';$('#g-email').value='';$('#g-consent').checked=true;$('#g-terms').checked=true;showGate();
   });
   $('#ooYes').addEventListener('click',function(){
     var b=$('#ooYes');b.disabled=true;$('#ooErr').textContent='';
