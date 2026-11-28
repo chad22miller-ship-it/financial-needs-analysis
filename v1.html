@@ -652,6 +652,9 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
 .next li b{font:700 18px/1.25 var(--serif);color:var(--white)}
 .next li span{font-size:14.5px;line-height:1.5;color:var(--ink-2)}
 .next .btn{justify-self:start}
+.next-acts{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
+.lm-book{margin:0;text-align:center}
+.lm-book a{color:var(--gold-bright)}
 @media (max-width:760px){.next ol{grid-template-columns:minmax(0,1fr)}}
 .recap + .taxcard{margin-top:34px;padding-bottom:10px}
 /* each of the four cards has a button that opens the questionnaire on that topic (Chad 11-27) */
@@ -801,7 +804,10 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
           <li><b>See when you could get there</b><span>The full calculator adds what you already have, and shows about what age your savings could reach it.</span></li>
           <li><b>Talk it through</b><span>Send me your illustration and we can go over it together, by email or a call, whichever you like.</span></li>
         </ol>
-        <button class="btn btn-gold" type="button" data-open="lm" data-topic="plan">Talk about my next steps →</button>
+        <div class="next-acts">
+          <button class="btn btn-gold" type="button" data-open="lm" data-topic="plan">Talk about my next steps →</button>
+          <a class="btn btn-ghost" data-book data-book-label="Book a call" hidden>Book a call →</a>
+        </div>
       </div>
     </section>
 
@@ -1039,6 +1045,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
         <label class="check"><input type="checkbox" id="lm-report" checked><span>Also email me a copy of this hypothetical report</span></label>
         <p class="err" id="lm-err" role="alert"></p>
         <button class="btn btn-primary" id="lmBtn" type="submit">Send my request</button>
+        <p class="fine lm-book" data-book hidden>Rather pick a time yourself? <a data-book-label="Book a call">Book a call</a>. It opens TidyCal, a separate scheduling site.</p>
       </form>
       <div id="lmDone" hidden style="display:grid;gap:14px">
         <h2>Thank you, <span id="lmName"></span>.</h2>
@@ -1078,7 +1085,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
 /* ================= SETTINGS: the only part you edit ================= */
 var CONFIG={
   senderName:"Chad Miller",            /* your name, used in the consent line. Empty = "the person who shared this tool" */
-  contact:{name:"Chad Miller",phone:"(385) 520-3988",email:"the1moneymanager@gmail.com",bookingUrl:""},   /* shown after someone taps Learn More, and in the page footer */
+  contact:{name:"Chad Miller",phone:"(385) 520-3988",email:"the1moneymanager@gmail.com",bookingUrl:"https://tidycal.com/chad-miller/60-minute-meeting-1jxz4je"},   /* shown after someone taps Learn More, and in the page footer */
   leadEndpoint:"https://script.google.com/macros/s/AKfycbwQCv3kMhZSdTBq3SF8Bge2Q9Np03jN3n7Qu3M2srtiFE48VpR8FkIbbStouUiCybrsTg/exec",          /* where sign-ups, requests and opt-outs are POSTed. Empty = preview mode (nothing saved) */
   consentVersion:"2026-11-28",
   termsVersion:"2026-11-28",   /* the Terms and Conditions and Privacy Policy in terms.html: bump this when they change, and everyone agrees again */
@@ -2049,10 +2056,21 @@ function renderContact(){
     d.appendChild(sp);d.appendChild(bt);box.appendChild(d);
   });
   if(c.bookingUrl){
-    var a=document.createElement('a');a.href=c.bookingUrl;a.target='_blank';a.rel='noopener noreferrer';a.className='btn btn-gold';a.textContent='Pick a time →';
+    var a=document.createElement('a');a.href=c.bookingUrl;a.target='_blank';a.rel='noopener noreferrer';a.className='btn btn-gold';a.textContent='Book a call now →';
     box.appendChild(a);
   }
   box.hidden=!box.childNodes.length;
+}
+/* the booking link (Chad 11-28): every [data-book] link points at CONFIG.contact.bookingUrl and stays hidden when there is none */
+function wireBooking(){
+  var u=CONFIG.contact.bookingUrl,first=String(CONFIG.contact.name||'').trim().split(/\s+/)[0];
+  $$('[data-book]').forEach(function(a){
+    if(!u){a.hidden=true;return}
+    var link=a.tagName==='A'?a:a.querySelector('a');
+    link.href=u;link.target='_blank';link.rel='noopener noreferrer';
+    if(link.hasAttribute('data-book-label')) link.textContent=(link.getAttribute('data-book-label')||'Book a call')+(first?' with '+first:'')+(link.classList.contains('btn')?' →':'');
+    a.hidden=false;
+  });
 }
 /* who to reach, in the page footer (Chad 11-15: "add in my phone number ... and how to reach me") */
 function renderFootContact(){
@@ -2061,11 +2079,12 @@ function renderFootContact(){
   var bits=[];
   if(c.phone) bits.push({t:c.phone,h:'tel:'+c.phone.replace(/[^\d+]/g,'')});
   if(c.email) bits.push({t:c.email,h:'mailto:'+c.email});
+  if(c.bookingUrl) bits.push({t:'book a call',h:c.bookingUrl,x:1});
   if(!bits.length){p.hidden=true;return}
   p.appendChild(document.createTextNode('Questions? Reach '+(c.name||'us')+' at '));
   bits.forEach(function(b,i){
     if(i) p.appendChild(document.createTextNode(' or '));
-    var a=document.createElement('a');a.href=b.h;a.textContent=b.t;p.appendChild(a);
+    var a=document.createElement('a');a.href=b.h;a.textContent=b.t;if(b.x){a.target='_blank';a.rel='noopener noreferrer'}p.appendChild(a);
   });
   p.appendChild(document.createTextNode(". Don't want calls? Email your number and we'll add it to our do-not-call list."));
   p.hidden=false;
@@ -2209,7 +2228,7 @@ function wireFn(){
   function showMath(){var m=$('#needCalc');if(!m||m.hidden||!m.getBoundingClientRect().height) return;window.scrollTo(0,Math.max(0,m.getBoundingClientRect().top+window.scrollY-110));m.classList.remove('flash');void m.offsetWidth;m.classList.add('flash')}
   ['seeMath','lpMath'].forEach(function(id){var b=$('#'+id);if(b) b.addEventListener('click',showMath)});
 }
-wireFn();buildFields();wireFields(CTX1);wireFields(CTX2);buildTopics();wireTabs(CH1);wireTabs(CH2);wireReveal(CH1);wireReveal(CH2);wireGate();wireLearnMore();wireNeed();wireReport();wireFx();renderFootContact();
+wireFn();buildFields();wireFields(CTX1);wireFields(CTX2);buildTopics();wireTabs(CH1);wireTabs(CH2);wireReveal(CH1);wireReveal(CH2);wireGate();wireLearnMore();wireNeed();wireReport();wireFx();renderFootContact();wireBooking();
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){CH1.place();CH2.place()});
 var sr=document.createElement('p');sr.id='srSum';sr.className='sr';sr.setAttribute('aria-live','polite');document.body.appendChild(sr);
 var saved=null;
@@ -2223,5 +2242,128 @@ else{showGate();if(saved&&typeof saved.name==='string'&&typeof saved.email==='st
 (function(){var g=document.getElementById('introCurves');if(!g) return;var d='';
  for(var i=0;i<9;i++){var r=0.014+i*0.0042,p='';for(var x=0;x<=100;x+=2){var y=98-(Math.exp(r*x)-1)*(8+i*2.4);p+=(x?'L':'M')+x+' '+y.toFixed(2)+' '}d+='<path d="'+p+'" opacity="'+(0.26+i*0.06).toFixed(2)+'"/>'}
  g.innerHTML=d})();
+</script>
+<style id="journey-css">
+/* The climb in the intro (Chad 11-28: the mountain, Plate labels, alternating sides). The picture is the map of
+   this page: each numbered stop is a real section and jumps to it. Every label and marker sits on whole pixels with a solid background,
+   so the text is sharp and the trail never shows through it. */
+.intro svg.intro-curves,.intro::after{display:none}
+.intro{padding-bottom:clamp(18px,3vw,34px)}
+.jr{position:relative;width:100%;margin-top:clamp(26px,4.4vw,50px)}
+.intro.jr-wide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);column-gap:clamp(28px,4vw,64px);align-content:center}
+.intro.jr-wide>.eyebrow,.intro.jr-wide>h1,.intro.jr-wide>p,.intro.jr-wide>.twoq{grid-column:1}
+.intro.jr-wide>.jr{grid-column:2;grid-row:1 / span 6;align-self:stretch;margin-top:0;min-height:400px}
+.jr-art{position:relative;width:100%}
+.jr-svg{position:absolute;left:0;top:0;display:block;overflow:visible}
+.jr-ridge{fill:none;stroke:#E2BC55;stroke-width:2;stroke-linejoin:miter;stroke-linecap:butt}
+.jr-ridge.dim{stroke:rgba(216,180,90,.38);stroke-width:1.5}
+.jr-far{fill:rgba(216,180,90,.05);stroke:rgba(216,180,90,.18);stroke-width:1}
+.jr-fill{fill:url(#jrG)}
+.jr.go .jr-wipe{transform-box:fill-box;transform-origin:0 0;animation:jrWipe 1.9s cubic-bezier(.4,0,.2,1) both}
+@keyframes jrWipe{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.jr-stops{list-style:none;margin:0;padding:0}
+.jr-stop{position:absolute;width:0;height:0}
+.jr.go .jr-stop{animation:jrIn .45s ease both}
+@keyframes jrIn{from{opacity:0}to{opacity:1}}
+.jr-b{position:absolute;left:0;top:0;width:0;height:0;border:0;background:none;padding:0;margin:0;color:inherit;font:inherit}
+button.jr-b{cursor:pointer}
+button.jr-b:focus-visible{outline:none}
+/* markers: solid, hard edged, sized in even pixels so the centre lands on a whole pixel */
+.jr-dot{position:absolute;left:-17px;top:-17px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#6B1A2C;border:2px solid #E2BC55;color:#FFF3C4;font:800 16px/1 var(--sans);font-variant-numeric:tabular-nums;transition:background .2s ease,color .2s ease}
+button.jr-b:hover .jr-dot,button.jr-b:focus-visible .jr-dot{background:#E2BC55;color:#14100A}
+.jr-stop[data-k="start"] .jr-dot{left:-9px;top:-9px;width:18px;height:18px;background:#FFF0B0;border:0;box-shadow:0 0 0 5px rgba(216,180,90,.3)}
+.jr-stop[data-k="start"] .jr-dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #E2BC55;animation:jrPulse 2.4s ease-out infinite}
+@keyframes jrPulse{from{transform:scale(1);opacity:.9}to{transform:scale(2.4);opacity:0}}
+.jr-stop[data-k="end"] .jr-dot{left:-23px;top:-23px;width:46px;height:46px;border:0;background:linear-gradient(135deg,#9A7621,#FFF0B0 50%,#C99A2E);box-shadow:0 0 0 6px rgba(216,180,90,.18),0 0 36px 6px rgba(216,180,90,.4)}
+/* labels: placed by the script on whole pixels, no transforms */
+.jr-cap{position:absolute;box-sizing:border-box;display:grid;width:max-content;max-width:196px;text-align:left;-webkit-font-smoothing:antialiased}
+.jr-stop[data-side="l"] .jr-cap{text-align:right}
+.jr-cap b,.jr-cap i{display:block;font-style:normal}
+/* 1. Plate: the serif titles, bigger, pure white on a solid black plate with a gold hairline */
+html[data-jl="1"] .jr-cap{gap:3px;padding:8px 12px;background:#0C0C0E;border:1px solid rgba(226,188,85,.6);border-radius:4px}
+html[data-jl="1"] .jr-cap b{font:700 17px/1.2 var(--serif);color:#FFFFFF}
+html[data-jl="1"] .jr-cap i{font:500 13.5px/1.35 var(--sans);color:#DDDCD6}
+html[data-jl="1"] .jr-stop[data-k="end"] .jr-cap b,html[data-jl="1"] .jr-stop[data-k="start"] .jr-cap b{color:#FFE9A0}
+/* stacked under the words (tablet and phone): only the two ends are labelled, the numbered stops are listed below */
+.jr-legend{display:none}
+.jr.sm .jr-stop[data-k="mid"] .jr-cap{width:1px;height:1px;max-width:none;overflow:hidden;clip-path:inset(50%);padding:0;border:0}
+.jr.sm .jr-cap{max-width:none;white-space:nowrap}
+.jr.sm .jr-cap i{display:none}
+.jr.sm .jr-dot{left:-15px;top:-15px;width:30px;height:30px;font-size:15px}
+.jr.sm .jr-stop[data-k="end"] .jr-dot{left:-20px;top:-20px;width:40px;height:40px}
+.jr.sm .jr-stop[data-k="start"] .jr-dot{left:-8px;top:-8px;width:16px;height:16px}
+.jr.sm .jr-legend{display:grid;gap:10px;margin:16px 0 0;padding:0}
+.jr-legend>span{display:flex;gap:12px;align-items:flex-start;font:500 15px/1.4 var(--sans);color:#D5D4CE}
+.jr-legend>span>b{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#6B1A2C;border:2px solid #E2BC55;color:#FFF3C4;font:800 13.5px/1 var(--sans)}
+.jr-legend em{font-style:normal;color:#FFFFFF;font-weight:800}
+@media (prefers-reduced-motion:reduce){.jr.go .jr-wipe,.jr.go .jr-stop,.jr-stop[data-k="start"] .jr-dot::after{animation:none}}
+</style>
+<script>
+(function(){
+  var intro=document.querySelector('.intro');if(!intro) return;
+  var REDUCED=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var FLAG='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 21V3h1.6v1.2H18l-2.6 4 2.6 4H7.6V21z" fill="#14100A"/></svg>';
+  var STOPS=[{f:0,k:'start'},
+    {f:.28,k:'mid',n:1,t:'Know your number',s:'What you could need',go:'.step1'},
+    {f:.52,k:'mid',n:2,t:'See the gap',s:'What you could have',go:'.steps2'},
+    {f:.75,k:'mid',n:3,t:'Close the gap',s:'A monthly amount that might help',go:'#calc2'},
+    {f:1,k:'end'}];
+  var box=document.createElement('div');box.className='jr';
+  box.innerHTML='<div class="jr-art"><svg class="jr-svg" aria-hidden="true" focusable="false"></svg><ol class="jr-stops" aria-label="The steps on this page"></ol></div>'
+    +'<div class="jr-legend" aria-hidden="true">'+STOPS.filter(function(s){return s.n}).map(function(s){return '<span><b>'+s.n+'</b><span><em>'+s.t+'.</em> '+s.s+'.</span></span>'}).join('')+'</div>';
+  intro.appendChild(box);
+  var art=box.firstChild,svg=art.firstChild,ol=art.children[1];
+  function who(){var t=(document.getElementById('introH')||{}).textContent||'',i=t.indexOf(',');return i>0&&i<26?t.slice(0,i):''}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function poly(p){return 'M'+p.map(function(q){return q[0]+' '+q[1]}).join(' L')}
+  var lastKey='';
+  function draw(animate){
+    var wide=intro.clientWidth>=980;intro.classList.toggle('jr-wide',wide);box.classList.toggle('wide',wide);
+    var W=box.clientWidth;if(!W) return;
+    var n=who(),jl=document.documentElement.getAttribute('data-jl')||'1',key=W+'|'+wide+'|'+n+'|'+jl;if(key===lastKey&&!animate) return;lastKey=key;
+    var sm=!wide,H=W<640?210:260,px=W<640?16:30;
+    if(wide){art.style.height='0px';H=Math.max(400,Math.min(540,box.clientHeight));px=22}   /* as tall as the words beside it */
+    var w=W-2*px,alt=true,xs=wide&&alt?.78:1;   /* every style alternates now (Chad 11-28, "do plate but alternate") */ //   /* alternating labels: the mountain keeps to the left so the right hand labels fit */
+    box.classList.toggle('sm',sm);art.style.height=H+'px';
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('width',W);svg.setAttribute('height',H);
+    function P(a){return a.map(function(q){return [Math.round(px+q[0]*w*xs)+.5,Math.round(q[1]*H)+.5]})}   /* half pixels keep the thin lines sharp */
+    var p=P(wide?[[0,.78],[.10,.73],[.16,.76],[.30,.61],[.36,.65],[.50,.47],[.56,.51],[.70,.31],[.75,.35],[.88,.12]]:[[0,.68],[.09,.62],[.15,.66],[.27,.52],[.33,.57],[.45,.42],[.51,.47],[.64,.32],[.70,.37],[.86,.17]]),main=poly(p);
+    var down=P(wide?[[.88,.12],[.95,.33],[1,.47]]:[[.86,.17],[.93,.38],[1,.50]]),far=P(wide?[[.0,.84],[.18,.57],[.32,.75],[.5,.35],[.66,.63],[.8,.43],[1,.80]]:[[.02,.76],[.2,.48],[.34,.64],[.52,.32],[.7,.56],[.8,.42],[1,.72]]);
+    svg.innerHTML='<defs><linearGradient id="jrG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#D8B45A" stop-opacity=".2"/><stop offset="1" stop-color="#D8B45A" stop-opacity="0"/></linearGradient>'
+      +'<clipPath id="jrClip"><rect class="jr-wipe" x="-40" y="-40" width="'+(W+80)+'" height="'+(H+80)+'"/></clipPath></defs><g clip-path="url(#jrClip)">'
+      +'<path class="jr-far" d="'+poly(far)+' L'+Math.round(px+w*xs)+' '+H+' L'+px+' '+H+'Z"/>'
+      +'<path class="jr-fill" d="'+poly(p.concat(down.slice(1)))+' L'+Math.round(px+w*xs)+' '+H+' L'+px+' '+H+'Z"/>'
+      +'<path class="jr-ridge dim" d="'+poly(down)+'"/><path class="jr-ridge" d="'+main+'"/></g><path id="jrMain" d="'+main+'" fill="none" stroke="none"/>';
+    var m=svg.querySelector('#jrMain'),L=m.getTotalLength();
+    ol.innerHTML='';
+    STOPS.forEach(function(s){
+      var pt=m.getPointAtLength(L*s.f),x=Math.round(pt.x),y=Math.round(pt.y),li=document.createElement('li'),inner,side;
+      /* which side of the stop the label sits on: beside the words the low stops read to the right (over the slope) and the high ones to the left (in the sky) */
+      side=s.k==='start'?'b':(wide?(alt?(s.k==='end'?'l':(s.n%2?'r':'l')):(x<W*.5?'r':'l')):(s.k==='end'?'l':'a'));   /* styles 4 to 6: stop 1 right, 2 left, 3 right, the flag left */
+      li.className='jr-stop';li.setAttribute('data-k',s.k);li.setAttribute('data-side',side);
+      li.style.left=x+'px';li.style.top=y+'px';li.style.animationDelay=(.25+s.f*1.5).toFixed(2)+'s';
+      if(s.k==='start') inner='<span class="jr-b"><span class="jr-dot"></span><span class="jr-cap"><b>'+(n?esc(n)+', you are here':'You are here')+'</b><i>Signed in, so the first step is done.</i></span></span>';
+      else if(s.k==='end') inner='<span class="jr-b"><span class="jr-dot">'+FLAG+'</span><span class="jr-cap"><b>'+(n?'Future '+esc(n):'Future you')+'</b><i>Your FI number, where work could be optional.</i></span></span>';
+      else inner='<button class="jr-b" type="button" data-go="'+s.go+'"><span class="jr-dot">'+s.n+'</span><span class="jr-cap"><b>'+s.t+'</b><i>'+s.s+'</i></span></button>';
+      li.innerHTML=inner;ol.appendChild(li);
+      var cap=li.querySelector('.jr-cap'),cw=cap.offsetWidth,ch=cap.offsetHeight,r=s.k==='end'?(sm?20:23):(s.k==='start'?(sm?8:9):(sm?15:17)),gap=12,cx,cy;
+      if(sm&&s.k==='mid') return;
+      if(side==='r'){cx=r+gap;cy=-Math.round(ch*.34)}
+      else if(side==='l'){cx=-(cw+r+gap);cy=-Math.round(ch*(s.k==='end'?(sm?.78:.5):.66))}
+      else if(side==='b'){cx=-r-4;cy=r+gap}   /* under the start dot, at the foot of the mountain */
+      else{cx=-r-4;cy=-(ch+r+gap)}
+      cx=Math.max(-x,Math.min(W-x-cw,cx));   /* never off the picture */
+      cap.style.left=cx+'px';cap.style.top=cy+'px';
+    });
+    if(animate&&!REDUCED){box.classList.remove('go');void box.offsetWidth;box.classList.add('go')}else box.classList.remove('go');   /* a restyle or a resize shows at once, only the first draw animates */
+  }
+  ol.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[data-go]');if(!b) return;
+    var el=document.querySelector(b.getAttribute('data-go'));if(!el) return;
+    window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+window.scrollY-90),behavior:REDUCED?'auto':'smooth'})});
+  document.documentElement.setAttribute('data-jl','1');draw(true);
+  if(window.ResizeObserver) new ResizeObserver(function(){draw(false)}).observe(box.parentNode);else window.addEventListener('resize',function(){draw(false)});
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){lastKey='';draw(false)});   /* the labels are measured, so place them again once the real fonts are in */
+  var hh=document.getElementById('introH');if(hh&&window.MutationObserver) new MutationObserver(function(){draw(true)}).observe(hh,{childList:true,characterData:true,subtree:true});   /* the name arrives at sign-in */
+})();
 </script>
 </body></html>

@@ -726,6 +726,9 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
 .next li b{font:700 18px/1.25 var(--serif);color:var(--white)}
 .next li span{font-size:14.5px;line-height:1.5;color:var(--ink-2)}
 .next .btn{justify-self:start}
+.next-acts{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
+.lm-book{margin:0;text-align:center}
+.lm-book a{color:var(--gold-bright)}
 @media (max-width:760px){.next ol{grid-template-columns:minmax(0,1fr)}}
 .recap + .taxcard{margin-top:34px;padding-bottom:10px}
 /* each of the four cards has a button that opens the questionnaire on that topic (Chad 11-27) */
@@ -928,7 +931,10 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
           <li><b>See when you could get there</b><span>The full calculator adds what you already have, and shows about what age your savings could reach it.</span></li>
           <li><b>Talk it through</b><span>Send me your illustration and we can go over it together, by email or a call, whichever you like.</span></li>
         </ol>
-        <button class="btn btn-gold" type="button" data-open="lm" data-topic="plan">Talk about my next steps →</button>
+        <div class="next-acts">
+          <button class="btn btn-gold" type="button" data-open="lm" data-topic="plan">Talk about my next steps →</button>
+          <a class="btn btn-ghost" data-book data-book-label="Book a call" hidden>Book a call →</a>
+        </div>
       </div>
     </section>
 
@@ -1243,6 +1249,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
         <label class="check"><input type="checkbox" id="lm-report" checked><span>Also email me a copy of this hypothetical report</span></label>
         <p class="err" id="lm-err" role="alert"></p>
         <button class="btn btn-primary" id="lmBtn" type="submit">Send my request</button>
+        <p class="fine lm-book" data-book hidden>Rather pick a time yourself? <a data-book-label="Book a call">Book a call</a>. It opens TidyCal, a separate scheduling site.</p>
       </form>
       <div id="lmDone" hidden style="display:grid;gap:14px">
         <h2>Thank you, <span id="lmName"></span>.</h2>
@@ -1282,7 +1289,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
 /* ================= SETTINGS: the only part you edit ================= */
 var CONFIG={
   senderName:"Chad Miller",            /* your name, used in the consent line. Empty = "the person who shared this tool" */
-  contact:{name:"Chad Miller",phone:"(385) 520-3988",email:"the1moneymanager@gmail.com",bookingUrl:""},   /* shown after someone taps Learn More, and in the page footer */
+  contact:{name:"Chad Miller",phone:"(385) 520-3988",email:"the1moneymanager@gmail.com",bookingUrl:"https://tidycal.com/chad-miller/60-minute-meeting-1jxz4je"},   /* shown after someone taps Learn More, and in the page footer */
   leadEndpoint:"https://script.google.com/macros/s/AKfycbwQCv3kMhZSdTBq3SF8Bge2Q9Np03jN3n7Qu3M2srtiFE48VpR8FkIbbStouUiCybrsTg/exec",          /* where sign-ups, requests and opt-outs are POSTed. Empty = preview mode (nothing saved) */
   consentVersion:"2026-11-28",
   termsVersion:"2026-11-28",   /* the Terms and Conditions and Privacy Policy in terms.html: bump this when they change, and everyone agrees again */
@@ -2280,10 +2287,21 @@ function renderContact(){
     d.appendChild(sp);d.appendChild(bt);box.appendChild(d);
   });
   if(c.bookingUrl){
-    var a=document.createElement('a');a.href=c.bookingUrl;a.target='_blank';a.rel='noopener noreferrer';a.className='btn btn-gold';a.textContent='Pick a time →';
+    var a=document.createElement('a');a.href=c.bookingUrl;a.target='_blank';a.rel='noopener noreferrer';a.className='btn btn-gold';a.textContent='Book a call now →';
     box.appendChild(a);
   }
   box.hidden=!box.childNodes.length;
+}
+/* the booking link (Chad 11-28): every [data-book] link points at CONFIG.contact.bookingUrl and stays hidden when there is none */
+function wireBooking(){
+  var u=CONFIG.contact.bookingUrl,first=String(CONFIG.contact.name||'').trim().split(/\s+/)[0];
+  $$('[data-book]').forEach(function(a){
+    if(!u){a.hidden=true;return}
+    var link=a.tagName==='A'?a:a.querySelector('a');
+    link.href=u;link.target='_blank';link.rel='noopener noreferrer';
+    if(link.hasAttribute('data-book-label')) link.textContent=(link.getAttribute('data-book-label')||'Book a call')+(first?' with '+first:'')+(link.classList.contains('btn')?' →':'');
+    a.hidden=false;
+  });
 }
 /* who to reach, in the page footer (Chad 11-15: "add in my phone number ... and how to reach me") */
 function renderFootContact(){
@@ -2292,11 +2310,12 @@ function renderFootContact(){
   var bits=[];
   if(c.phone) bits.push({t:c.phone,h:'tel:'+c.phone.replace(/[^\d+]/g,'')});
   if(c.email) bits.push({t:c.email,h:'mailto:'+c.email});
+  if(c.bookingUrl) bits.push({t:'book a call',h:c.bookingUrl,x:1});
   if(!bits.length){p.hidden=true;return}
   p.appendChild(document.createTextNode('Questions? Reach '+(c.name||'us')+' at '));
   bits.forEach(function(b,i){
     if(i) p.appendChild(document.createTextNode(' or '));
-    var a=document.createElement('a');a.href=b.h;a.textContent=b.t;p.appendChild(a);
+    var a=document.createElement('a');a.href=b.h;a.textContent=b.t;if(b.x){a.target='_blank';a.rel='noopener noreferrer'}p.appendChild(a);
   });
   p.appendChild(document.createTextNode(". Don't want calls? Email your number and we'll add it to our do-not-call list."));
   p.hidden=false;
@@ -2520,7 +2539,7 @@ function wireFn(){
   function showMath(){var m=$('#needCalc');if(!m||m.hidden||!m.getBoundingClientRect().height) return;window.scrollTo(0,Math.max(0,m.getBoundingClientRect().top+window.scrollY-110));m.classList.remove('flash');void m.offsetWidth;m.classList.add('flash')}
   ['seeMath','lpMath'].forEach(function(id){var b=$('#'+id);if(b) b.addEventListener('click',showMath)});
 }
-wireFn();buildFields();wireFields(CTX1);wireFields(CTX2);buildTopics();wireTabs(CH1);wireTabs(CH2);wireReveal(CH1);wireReveal(CH2);wireGate();wireLearnMore();wireNeed();wireReport();wireFx();renderFootContact();
+wireFn();buildFields();wireFields(CTX1);wireFields(CTX2);buildTopics();wireTabs(CH1);wireTabs(CH2);wireReveal(CH1);wireReveal(CH2);wireGate();wireLearnMore();wireNeed();wireReport();wireFx();renderFootContact();wireBooking();
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){CH1.place();CH2.place()});
 var sr=document.createElement('p');sr.id='srSum';sr.className='sr';sr.setAttribute('aria-live','polite');document.body.appendChild(sr);
 var saved=null;
