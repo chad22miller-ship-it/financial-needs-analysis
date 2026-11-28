@@ -718,13 +718,26 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
 /* Version 2's top section as a click-through (Chad 11-27: "like the click version of three only revealing after button says reveal fin number
    and have the progress bar at the top"): age, then spending, then Reveal FI number. Until the reveal, the rest of the calculator stays folded away. */
 .lp-steps{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line-2);border:1px solid var(--line-2);border-radius:4px;overflow:hidden;text-align:left}
-.lp-steps li{background:#1A1A1C;padding:11px 12px;display:flex;gap:10px;align-items:center;font:700 13.5px/1.2 var(--sans);color:var(--ink-3);min-width:0}
-.lp-steps li b{flex:none;width:24px;height:24px;border-radius:3px;display:grid;place-items:center;background:var(--well);border:1px solid var(--line-2);font:800 12.5px/1 var(--sans)}
-.lp-steps li[aria-current=step]{color:var(--white)}
-.lp-steps li[aria-current=step] b{background:var(--metal);color:var(--on-gold);border-color:transparent}
-.lp-steps li.done b{background:var(--burgundy);color:var(--gold-bright);border-color:var(--thumb-ring)}
-.lp-steps span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@media (max-width:620px){.lp-steps span{display:none}.lp-steps li{justify-content:center}}
+.lp-steps li{background:#1A1A1C;display:flex;min-width:0}
+/* each step is a button (Chad 11-28: hitting 2 at the top goes to the second question). Step 4 stays locked until the number has been revealed once. */
+.lp-tab{flex:1;min-width:0;display:flex;gap:10px;align-items:center;padding:11px 12px;margin:0;border:0;border-radius:0;background:none;text-align:left;font:700 13.5px/1.2 var(--sans);color:var(--ink-3);cursor:pointer;transition:background .2s ease,color .2s ease}
+.lp-tab:hover:not(:disabled){background:#242427;color:var(--ink)}
+.lp-tab:focus-visible{outline:2px solid var(--gold-bright);outline-offset:-2px}
+.lp-tab:disabled{cursor:default;opacity:.62}
+.lp-tab b{flex:none;width:24px;height:24px;border-radius:3px;display:grid;place-items:center;background:var(--well);border:1px solid var(--line-2);font:800 12.5px/1 var(--sans)}
+.lp-tab[aria-current=step]{color:var(--white)}
+.lp-tab[aria-current=step] b{background:var(--metal);color:var(--on-gold);border-color:transparent}
+.lp-steps li.done .lp-tab b{background:var(--burgundy);color:var(--gold-bright);border-color:var(--thumb-ring)}
+.lp-tab span{min-width:0;overflow-wrap:break-word}   /* the label wraps to a second line before it is ever cut off */
+@media (max-width:620px){   /* phone: numbers only, and the step you are on shows its name */
+  .lp-steps{display:flex}
+  .lp-steps li{flex:0 0 auto}
+  .lp-steps li.cur{flex:1 1 auto}
+  .lp-tab{justify-content:center;padding:11px 13px}
+  .lp-tab span{display:none}
+  .lp-tab[aria-current=step]{justify-content:flex-start}
+  .lp-tab[aria-current=step] span{display:block}
+}
 .lp-step{display:grid;gap:14px}
 .lp-acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
 .lp .lp-q .lp-acts .btn{border-radius:4px;box-shadow:none;padding:16px 28px;margin:0}
@@ -758,10 +771,10 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
       <p class="lp-lead">Most people save for retirement without ever knowing what they're saving toward. This calculator finds your <b>FI number</b>, the amount that could pay for the life you want without a paycheck. Answer three quick questions and you'll see yours.</p>
       <div class="lp-q">
         <ol class="lp-steps" id="lpSteps">
-          <li><b>1</b><span>Your age</span></li>
-          <li><b>2</b><span>Retirement age</span></li>
-          <li><b>3</b><span>Monthly spending</span></li>
-          <li><b>4</b><span>Your FI number</span></li>
+          <li><button class="lp-tab" type="button" data-lp-tab="1"><b>1</b><span>Your age</span></button></li>
+          <li><button class="lp-tab" type="button" data-lp-tab="2"><b>2</b><span>Retirement age</span></button></li>
+          <li><button class="lp-tab" type="button" data-lp-tab="3"><b>3</b><span>Monthly spending</span></button></li>
+          <li><button class="lp-tab" type="button" data-lp-tab="4" disabled><b>4</b><span>Your FI number</span></button></li>
         </ol>
         <div class="lp-step" data-lp-step="1">
           <h2 id="lpAgeH">How old are you now?</h2>
@@ -2341,6 +2354,7 @@ function paintHero(goalNow,P){
   f.textContent=money(goalNow);
   $('#lpSub').innerHTML=P.goal>0?'In this illustration, that amount could support <b>'+money(S.income)+' a month</b> at today\'s prices.':'In this illustration, other income would already cover the spending.';
   $('#lpFut').innerHTML=P.goal>0&&P.yrs>0&&S.inflation>0?'At about '+S.inflation+'% yearly inflation, that could be about <b>'+money(P.goal)+'</b> in future dollars by age '+S.retire+'.':'';
+  $('#lpGo').textContent=P.goal>0&&goalNow>0?'See how to get to '+money(goalNow)+' \u2192':'See how to get there \u2192';   /* the button names the number they just saw */
   $$('.lp-opt[data-age]').forEach(function(b){b.setAttribute('aria-pressed',String(+b.getAttribute('data-age')===S.age))});
   $$('.lp-opt[data-spend]').forEach(function(b){b.setAttribute('aria-pressed',String(+b.getAttribute('data-spend')===S.income))});
   $$('.lp-opt[data-ret]').forEach(function(b){var v=+b.getAttribute('data-ret');b.disabled=v<=S.age;b.setAttribute('aria-pressed',String(v===S.retire))});   /* a retirement age at or under the current age cannot be picked */
@@ -2388,10 +2402,17 @@ function confetti(){
   }
   requestAnimationFrame(frame);
 }
-function lpStep(n){   /* the click-through: 1 age, 2 retirement age, 3 spending, 4 the number. The sign-in appears at the reveal and stays. */
+var LP_REVEALED=false;   /* step 4 at the top opens only once "Reveal FI number" has been hit in this visit */
+function lpStep(n,fromReveal){   /* the click-through: 1 age, 2 retirement age, 3 spending, 4 the number. The sign-in appears at the reveal and stays. */
+  if(n===4&&!fromReveal&&!LP_REVEALED) return;
   $$('.lp-step').forEach(function(st){st.hidden=+st.getAttribute('data-lp-step')!==n});
-  $$('#lpSteps li').forEach(function(li,i){li.classList.toggle('done',i+1<n);if(i+1===n) li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')});
-  if(n===4){$('#tool').classList.remove('pre-reveal');CH1.place();CH2.place();confetti()}
+  $$('#lpSteps li').forEach(function(li,i){var b=li.querySelector('.lp-tab');li.classList.toggle('done',i+1<n);li.classList.toggle('cur',i+1===n);
+    if(i+1===n) b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+  if(n===4){
+    LP_REVEALED=true;var t4=$('#lpSteps [data-lp-tab="4"]');if(t4) t4.disabled=false;
+    $('#tool').classList.remove('pre-reveal');CH1.place();CH2.place();
+    if(fromReveal) confetti();   /* the confetti belongs to the Reveal button, not to coming back through the step at the top */
+  }
 }
 function wireHero(){
   if(!$('#lpFi')) return;
@@ -2399,7 +2420,8 @@ function wireHero(){
   $$('.lp-opt[data-age]').forEach(function(b){b.addEventListener('click',function(){setVal('age',+b.getAttribute('data-age'),'hero')})});
   $$('.lp-opt[data-spend]').forEach(function(b){b.addEventListener('click',function(){setVal('income',+b.getAttribute('data-spend'),'hero')})});
   $$('.lp-opt[data-ret]').forEach(function(b){b.addEventListener('click',function(){setVal('retire',+b.getAttribute('data-ret'),'hero')})});
-  $$('[data-lp-go]').forEach(function(b){b.addEventListener('click',function(){lpStep(+b.getAttribute('data-lp-go'))})});
+  $$('[data-lp-go]').forEach(function(b){b.addEventListener('click',function(){var n=+b.getAttribute('data-lp-go');lpStep(n,n===4)})});
+  $$('#lpSteps [data-lp-tab]').forEach(function(b){b.addEventListener('click',function(){lpStep(+b.getAttribute('data-lp-tab'),false)})});
   $('#lpGo').addEventListener('click',function(){
     var t=ACCESS?$('.steps2'):$('#gate');
     window.scrollTo(0,Math.max(0,t.getBoundingClientRect().top+window.scrollY-90));
