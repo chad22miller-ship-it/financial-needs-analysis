@@ -888,9 +888,9 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
       <p class="steps-p">Yearly spending is often the hard part to pin down. A Financial Needs Analysis looks at the whole picture together. From there it could illustrate an FI number and a monthly amount that might help reach it.</p>
       <ol class="steps">
         <li class="step"><span class="no">1</span><b>Your budget</b><span>What you spend each month now, and what you might want to spend later.</span><button class="btn btn-ghost btn-sm step-cta" type="button" data-open="lm" data-topic="budget">Help me build a budget →</button></li>
-        <li class="step"><span class="no">2</span><b>Your retirement</b><span>When you might stop working, and which income, like Social Security or a pension, could help cover it.</span><button class="btn btn-ghost btn-sm step-cta" type="button" data-open="lm" data-topic="retire">Talk through my retirement →</button></li>
+        <li class="step"><span class="no">2</span><b>When you stop working</b><span>The age you might retire, and what could still pay you after that, like Social Security or a pension.</span><button class="btn btn-ghost btn-sm step-cta" type="button" data-open="lm" data-topic="retire">Plan my retirement date →</button></li>
         <li class="step"><span class="no">3</span><b>Your time and savings</b><span>How many years there could be, what you have invested so far, and what you might add each month.</span><button class="btn btn-ghost btn-sm step-cta" type="button" data-open="lm" data-topic="invest">Talk about my savings →</button></li>
-        <li class="step"><span class="no">4</span><b>An FI number</b><span>A number you could aim for, and a monthly amount that might help reach it.</span><button class="btn btn-ghost btn-sm step-cta" type="button" data-open="lm" data-topic="fi">Talk about my FI number →</button></li>
+        <li class="step"><span class="no">4</span><b>Your FI number</b><span>The target that pulls it all together, and the monthly amount that might help you reach it.</span><button class="btn btn-ghost btn-sm step-cta" type="button" data-open="lm" data-topic="fi">Is my FI number reachable? →</button></li>
       </ol>
     </section>
     <section class="taxcard" id="taxCard" aria-labelledby="tx-h">
@@ -966,7 +966,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
       <button class="x" type="button" data-close="lm" aria-label="Close">×</button>
       <form id="lmForm" novalidate style="display:grid;gap:14px">
         <h2 id="lmTitle">Let's talk about this illustration</h2>
-        <p class="lead">Tell us what you'd like to explore. We'll include the hypothetical numbers on your screen so we can start where you are.</p>
+        <p class="lead" id="lmLead">Tell us what you'd like to explore. We'll include the hypothetical numbers on your screen so we can start where you are.</p>
         <div class="fld"><label for="lm-topic">What would you like to talk about?</label><select class="inp" id="lm-topic"></select></div>
         <div class="fld">
           <span class="lbl" id="lm-pref-l">How should we reach you?</span>
@@ -981,7 +981,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
           <p class="fine">Adding a number means you're OK with a call about this request.</p>
           <p class="err" id="lm-phone-e" role="alert"></p>
         </div>
-        <div class="fld"><label for="lm-msg">What would you like to learn more about? (optional)</label><textarea class="inp" id="lm-msg" maxlength="600"></textarea></div>
+        <div class="fld"><label for="lm-msg" id="lm-msg-l">What would you like to learn more about? (optional)</label><textarea class="inp" id="lm-msg" maxlength="600"></textarea></div>
         <div class="fld"><label for="lm-where">Where are you? City or state (optional)</label><input class="inp" id="lm-where" type="text" maxlength="60" autocomplete="address-level2"></div>
         <label class="check"><input type="checkbox" id="lm-report" checked><span>Also email me a copy of this hypothetical report</span></label>
         <p class="err" id="lm-err" role="alert"></p>
@@ -1774,6 +1774,24 @@ var TOPICS=[
   {id:"tax",   label:"Taxes",                      icon:"i-receipt", t:"Taxes",                    d:"See how account types and tax brackets could change what you keep, in a hypothetical example."},
   {id:"invest",label:"Investment strategy",        icon:"i-chart",   t:"Investment strategy",      d:"Explore how your timeline and comfort with risk could line up with the way money is invested."}
 ];
+/* Each topic gets its own questionnaire: its own heading, intro line, question and example (Chad 11-28, "no diff for these 2 boxes"). */
+var TOPIC_ASK={
+  plan:   {h:"Let's talk about your plan",h2:"Tell me a little about where you are and I'll reach out to go over it with you.",q:"What would you like help with most?",ph:"For example: I want to know if I'm on track."},
+  retire: {h:"Let's talk through your retirement",h2:"We can look at when you might stop working and what could still pay you after that.",q:"When would you like to stop working, and what income do you expect then?",ph:"For example: I'd like to retire around 62 and I expect Social Security and a small pension."},
+  fi:     {h:"Let's talk about your FI number",h2:"We can go over the number you got and what it could take to reach it.",q:"What number did you get, and does it feel reachable?",ph:"For example: my number came out around $1.5 million and I'm not sure how to get there."},
+  budget: {h:"Let's build your budget",h2:"We can put together a simple monthly plan that could point more of what you earn toward your goals.",q:"Where does most of your money go each month?",ph:"For example: rent, a car payment and about $600 on food."},
+  invest: {h:"Let's talk about your savings",h2:"We can look at what you have put away so far and what you might add each month.",q:"What have you saved so far, and what are you adding each month?",ph:"For example: about $40,000 in a 401(k) and $300 a month."},
+  debt:   {h:"Let's talk about paying off debt",h2:"We can look at how clearing debt could free up monthly cash.",q:"What debts are you working on?",ph:"For example: a mortgage, a car loan and two credit cards."},
+  protect:{h:"Let's talk about protecting your income",h2:"We can look at what your household might need if a paycheck stopped.",q:"Who counts on your income today?",ph:"For example: my spouse and two kids."},
+  tax:    {h:"Let's talk about taxes",h2:"We can look at how account types could change what you keep, in a hypothetical example.",q:"Which accounts are you saving in now?",ph:"For example: a 401(k) at work and a Roth IRA."}
+};
+function paintTopic(){
+  var a=TOPIC_ASK[$('#lm-topic').value]||TOPIC_ASK.plan;
+  $('#lmTitle').textContent=a.h;
+  $('#lmLead').textContent=a.h2+" The hypothetical numbers on your screen go with your request, so we can start where you are.";
+  $('#lm-msg-l').textContent=a.q+' (optional)';
+  $('#lm-msg').setAttribute('placeholder',a.ph);
+}
 function buildTopics(){
   var on=TOPICS.filter(function(t){return t.icon});
   $('#topics').innerHTML='<div class="tp-list" role="tablist" aria-label="Topics">'+on.map(function(t,i){
@@ -1782,6 +1800,7 @@ function buildTopics(){
     +'<div class="tp-detail" id="tp-detail" role="tabpanel" aria-live="polite"><h3 class="tp-h" id="tp-h"></h3><p class="tp-d" id="tp-d"></p>'
     +'<button class="btn btn-gold" type="button" data-open="lm" data-topic="" id="tp-go">Talk it through →</button></div>';
   $('#lm-topic').innerHTML=TOPICS.map(function(t){return '<option value="'+t.id+'">'+t.label+'</option>'}).join('');
+  $('#lm-topic').addEventListener('change',paintTopic);paintTopic();
   var tabs=$$('#topics .topic'),det=$('#tp-detail');
   function pickTopic(i,focus){
     var t=on[i];
@@ -1814,6 +1833,7 @@ function openSheet(id,topic){
   if(id==='lm'){
     $('#lmForm').hidden=false;$('#lmDone').hidden=true;$('#lm-err').textContent='';
     if(topic) $('#lm-topic').value=topic;
+    paintTopic();
   }
   if(id==='oo'){$('#ooAsk').hidden=false;$('#ooDone').hidden=true;$('#ooErr').textContent='';$('#ooEmail').textContent=ACCESS?ACCESS.email:''}
   var f=focusables(el);(f[1]||f[0]).focus();
