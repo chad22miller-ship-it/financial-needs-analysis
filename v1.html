@@ -748,7 +748,6 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
 .tl-bar{display:block;height:10px;background:var(--track);overflow:hidden}
 .tl-bar i{display:block;height:100%;width:var(--w);background:var(--metal);background-size:240% 100%}
 .tl-panel .fine{margin:0;max-width:52ch}
-.tl-panel .btn-link{justify-self:start;margin:-6px 0 -8px}
 @media (max-width:860px){.tl-grid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:520px){
   .toolrow.tl-panel{padding:20px 18px}
@@ -776,6 +775,22 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
   .sample-line b{font-weight:700;color:var(--gold-bright)}
   .gate-side .sample{margin:0 -6px -8px}   /* the panel's own 8px gap sits above it and 8px of its padding below; the side gutter is trimmed a little for this one line so it fits at 360 */
   .gate-side .sample-line{color:var(--on-burgundy-2)}
+}
+/* the tools are their own section (Chad 11-28): a hairline and clear room above, a heading that says what they are for, outlined buttons */
+.tools{margin-top:44px;padding-top:44px;border-top:1px solid var(--line-2)}
+.tools .tl-head{margin:0 0 12px}
+.tools .tl-h{margin:0 0 8px;text-wrap:balance;color:var(--white);font:700 clamp(24px,3vw,32px)/1.15 var(--serif)}
+.tools .tl-lead{margin:0 0 22px;max-width:62ch;color:var(--ink-2);font-size:inherit;line-height:1.55}
+.tl-for{margin:-4px 0 0;font-size:15.5px;line-height:1.45;color:var(--ink)}
+.btn.btn-ghost.tl-btn{justify-self:start;min-height:46px;background:transparent;border-color:var(--gold);color:var(--ink);text-decoration:none}
+.btn.btn-ghost.tl-btn:hover{background:rgba(168,131,46,.16);border-color:var(--gold-bright)}
+.btn.tl-btn:focus-visible{outline:2px solid var(--focus,#C9A44C);outline-offset:3px}
+.btn.tl-btn .arw{display:inline-block;transition:transform .18s ease}
+.btn.tl-btn:hover .arw{transform:translateX(3px)}
+@media (prefers-reduced-motion:reduce){.btn.tl-btn .arw{transition:none}}
+@media (max-width:700px){
+  .tools{margin-top:36px;padding-top:36px}
+  .btn.btn-ghost.tl-btn{width:100%;justify-self:stretch;white-space:normal;text-align:center;padding:12px 14px;line-height:1.25}
 }
 </style>
 
@@ -1085,28 +1100,32 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
       </div>
     </section>
 
-    <section class="tools" aria-labelledby="toolH">
+    <section class="tools" aria-labelledby="toolsH">
       <div class="tl-head"><p class="eyebrow" id="toolH">Additional tools</p><span class="hyp-tag">Hypothetical</span></div>
+      <h2 class="tl-h" id="toolsH">Your FI number is before taxes.</h2>
+      <p class="tl-lead">These two free tools show how the kind of account you use could change what you keep.</p>
       <div class="tl-grid">
         <div class="toolrow tl-panel">
           <p class="eyebrow" id="tlEye1">While you save · The same savings, three ways</p>
+          <p class="tl-for">For the years you're putting money in.</p>
           <ul class="tl-rows">
             <li><span class="tl-l">Taxable</span><span class="tl-bar" aria-hidden="true"><i style="--w:62%"></i></span><span class="tl-w">could keep least</span></li>
             <li><span class="tl-l">Tax deferred</span><span class="tl-bar" aria-hidden="true"><i style="--w:81%"></i></span><span class="tl-w">could keep more</span></li>
             <li><span class="tl-l">Tax exempt</span><span class="tl-bar" aria-hidden="true"><i style="--w:100%"></i></span><span class="tl-w">could keep most</span></li>
           </ul>
           <p class="fine">A hypothetical picture at one set of tax rates. Your order could be different.</p>
-          <a class="btn-link" href="accounts.html">Change the tax rates <span class="arw" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost tl-btn" href="accounts.html">See which account could keep more <span class="arw" aria-hidden="true">→</span></a>
         </div>
         <div class="toolrow tl-panel">
           <p class="eyebrow">When you take it out · What taxes could take</p>
+          <p class="tl-for">For the years you're living on it.</p>
           <ul class="tl-rows">
             <li><span class="tl-l">401(k) or IRA</span><span class="tl-bar" aria-hidden="true"><i style="--w:70%"></i></span><span class="tl-w">could be taxed as income</span></li>
             <li><span class="tl-l">Taxable account</span><span class="tl-bar" aria-hidden="true"><i style="--w:85%"></i></span><span class="tl-w">gains could be taxed</span></li>
             <li><span class="tl-l">Roth</span><span class="tl-bar" aria-hidden="true"><i style="--w:100%"></i></span><span class="tl-w">could come out tax free</span></li>
           </ul>
           <p class="fine">A hypothetical picture. Rules and rates change, and yours could differ.</p>
-          <a class="btn-link" id="tlTaxLink" href="taxes.html">See what taxes could take <span class="arw" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost tl-btn" id="tlTaxLink" href="taxes.html">See what taxes could take <span class="arw" aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
