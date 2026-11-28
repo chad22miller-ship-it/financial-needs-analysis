@@ -801,7 +801,10 @@ var store={
 };
 var KEY='fna.access.v1';   /* the same key as the calculator, so a visitor who signed in there is not asked again on the same site */
 function getSource(){
-  try{var q=new URLSearchParams(location.search);var v=q.get('ref')||q.get('src')||q.get('k')||'';return v.replace(/[^\w\-]/g,'').slice(0,40)}catch(e){return ''}
+  /* split test (Chad 11-27): every sign-up and request carries the page version the visitor was given, after any ref code: "ig-abv2", or "abv1" alone */
+  var ab='';try{var st=localStorage.getItem('fna.ab');if(!ab&&(st==='1'||st==='2')) ab=st}catch(e){}
+  var tag=ab?'abv'+ab:'';
+  try{var q=new URLSearchParams(location.search);var v=(q.get('ref')||q.get('src')||q.get('k')||'').replace(/[^\w\-]/g,'').slice(0,34);return v&&tag?v+'-'+tag:(v||tag)}catch(e){return tag}
 }
 
 /* ================= sending: the one place data leaves the page ================= */
