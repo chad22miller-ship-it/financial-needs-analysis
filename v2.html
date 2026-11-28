@@ -1557,13 +1557,14 @@ function render(){   /* calculator 1: Step 1 gives the FI number, Step 2 the til
   var nc=$('#needCalc');
   if(P.goal>0){
     var yearlyNow=goalNow*CONFIG.withdrawal,leftNow=yearlyNow/12;
+    /* Chad 11-27 ("remove this part"): the other-income row is gone. It comes back only if other income is above $0, because the rows would not add up without it. */
     var rowsHtml=[
       ['Spending you picked, in today\'s dollars',money(S.income)+'/mo'],
-      ['After other income you might have, such as Social Security or a pension','about '+money(leftNow)+'/mo left to cover'],
+      S.other>0?['After other income you entered, such as Social Security or a pension','about '+money(leftNow)+'/mo left to cover']:null,
       ['Times 12 months','about '+money(yearlyNow)+'/yr'],
-      ['Divided by 4%, a common rule of thumb',money(goalNow)],
+      ['Divided by 4%, a common rule of thumb',money(goalNow),1],
       ['Raised for '+S.inflation+'% yearly inflation to age '+S.retire+' (future dollars)','about '+money(P.goal)]
-    ].map(function(r,i){return '<div class="nc-row'+(i===3?' nc-last':'')+'"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join('');
+    ].filter(Boolean).map(function(r){return '<div class="nc-row'+(r[2]?' nc-last':'')+'"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join('');
     nc.innerHTML='<p class="nc-h">How this illustrated number is figured</p>'+rowsHtml;
     nc.hidden=false;
   }else{nc.hidden=true;nc.innerHTML=''}
