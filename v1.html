@@ -608,17 +608,8 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
 <style id="fn-css">
 /* "See the math" and the progress arc (Chad 11-27: "make it have more functions like this see the math button on my 2 split versions") */
 .s1-out #seeMath{margin:4px auto 8px}
-.mo{max-width:560px;margin:20px auto 0;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:6px 18px 18px;text-align:left}
-.mo .nc-h{padding:10px 0 14px}
-.mo.flash{animation:moflash 1.5s ease}
+.need-calc.flash{animation:moflash 1.5s ease}
 @keyframes moflash{0%{box-shadow:0 0 0 0 rgba(242,200,75,0)}25%{box-shadow:0 0 0 3px rgba(242,200,75,.75)}100%{box-shadow:0 0 0 0 rgba(242,200,75,0)}}
-.mo-eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,.6fr) auto minmax(0,1.15fr);gap:6px 10px;align-items:end}
-.mo-eq div{display:grid;gap:5px;min-width:0}
-.mo-eq b{font:800 clamp(18px,2.6vw,26px)/1.1 var(--sans);color:var(--white);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.mo-eq small{font-size:12px;line-height:1.3;color:var(--ink-3);border-top:1px solid var(--line-2);padding-top:5px}
-.mo-eq i{font:500 clamp(18px,2.4vw,24px)/1.1 var(--sans);font-style:normal;color:var(--accent-text);padding-bottom:24px}
-.mo-eq .ans b{color:var(--accent-text)}
-@media (max-width:560px){.mo-eq{grid-template-columns:minmax(0,1fr)}.mo-eq i{padding:0}}
 .arcrow{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(18px,4vw,44px);align-items:center;border:1px solid var(--line);border-radius:20px;background:var(--surface);padding:20px 24px;min-width:0}
 .arcrow svg{width:100%;height:auto;display:block}
 .arcrow .trk{fill:none;stroke:#2B2B2F;stroke-width:14}
@@ -730,16 +721,6 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
         <button class="btn btn-gold btn-sm" id="seeMath" type="button" hidden>See the math</button>
         <p class="need-sub" id="needSub"></p>
         <p class="need-what" id="needWhat"></p>
-        <div class="mo" id="mathOpen" hidden>
-          <p class="nc-h">The math, in the open</p>
-          <div class="mo-eq">
-            <div><b id="moY"></b><small id="moYl">a year of spending</small></div>
-            <i aria-hidden="true">÷</i>
-            <div><b id="moR">0.04</b><small>yearly withdrawal rate</small></div>
-            <i aria-hidden="true">=</i>
-            <div class="ans"><b id="moF"></b><small>illustrated FI number</small></div>
-          </div>
-        </div>
         <div class="need-calc" id="needCalc" hidden></div>
         <p class="need-note" id="needInfl"></p>
       </div>
@@ -2105,11 +2086,8 @@ function wireReport(){
 /* ===== "See the math" and the progress arc ===== */
 var ARC={pct:0,vis:REDUCED?1:0};
 function paintArc(){var f=$('#arcFill');if(f) f.setAttribute('stroke-dasharray',(Math.PI*120*ARC.pct/100*ARC.vis).toFixed(1)+' 400')}
-function paintFn(shown,P,today){   /* the equation, with the visitor's own numbers */
-  var mo=$('#mathOpen');if(!mo) return;
-  mo.hidden=!(P.goal>0);var sb=$('#seeMath');if(sb) sb.hidden=!(P.goal>0);
-  $('#moY').textContent=money(shown*CONFIG.withdrawal);$('#moR').textContent=String(CONFIG.withdrawal);$('#moF').textContent=money(shown);
-  $('#moYl').textContent=today?'a year of spending, at today\'s prices':'a year of spending at age '+S.retire+', after '+S.inflation+'% yearly inflation';
+function paintFn(shown,P,today){   /* "See the math" shows only while there is a number to explain. It jumps to the step-by-step table (Chad 11-27 removed the separate equation box). */
+  var sb=$('#seeMath');if(sb) sb.hidden=!(P.goal>0);
 }
 function paintArcText(){   /* the arc sits in the full calculator: what is invested so far, against that calculator's FI number in today's dollars */
   var h=$('#arcH');if(!h) return;
@@ -2123,7 +2101,7 @@ function paintArcText(){   /* the arc sits in the full calculator: what is inves
     :'Move the "Invested so far" slider below, and this arc fills in to show how far along you could be.');
 }
 function wireFn(){
-  function showMath(){var m=$('#mathOpen');if(!m||m.hidden||!m.getBoundingClientRect().height) return;window.scrollTo(0,Math.max(0,m.getBoundingClientRect().top+window.scrollY-110));m.classList.remove('flash');void m.offsetWidth;m.classList.add('flash')}
+  function showMath(){var m=$('#needCalc');if(!m||m.hidden||!m.getBoundingClientRect().height) return;window.scrollTo(0,Math.max(0,m.getBoundingClientRect().top+window.scrollY-110));m.classList.remove('flash');void m.offsetWidth;m.classList.add('flash')}
   ['seeMath','lpMath'].forEach(function(id){var b=$('#'+id);if(b) b.addEventListener('click',showMath)});
   var tk=false;
   function onS(){tk=false;var el=$('#arcRow');if(!el) return;var r=el.getBoundingClientRect();if(!r.height) return;   /* still locked or hidden: nothing to fill yet */
