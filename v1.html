@@ -608,28 +608,17 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
 .recap ul.steps .step b{margin-top:2px}
 /* Section 1, the basics (Chad 11-28, "make this flow better"): the heading and one lead line sit outside the box, three steps inside lead
    into each other, the example is one line of math, and a bridge line hands off to Step 1 */
-.learn h2{margin-bottom:10px}
-.learn-lead{margin:0 0 20px;max-width:62ch;color:var(--ink-2);font-size:clamp(16px,1.4vw,18px);line-height:1.55}
-.learn-box{padding:clamp(20px,3vw,34px);display:grid;gap:22px;min-width:0}
-.learn-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
-.learn-steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start;min-width:0}
-.learn-steps .ln{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--burgundy);border:1px solid var(--gold);color:var(--gold-bright);font:800 15px/1 var(--sans)}
-.learn-steps h3{font:700 clamp(19px,2vw,22px)/1.25 var(--serif);color:var(--white);margin:4px 0 6px}
-.learn-steps p{margin:0;color:var(--ink-2);max-width:60ch;line-height:1.55}
-.learn-steps p b{color:var(--ink)}
-.learn-steps li:nth-child(3){padding-top:22px;border-top:1px solid var(--line)}
-@media (min-width:900px){.learn-steps{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:44px}.learn-steps li:nth-child(3){grid-column:1 / -1}}
-.learn-math{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.learn-math span{display:grid;gap:3px;align-content:center;padding:11px 16px;background:var(--well);border:1px solid var(--line);border-radius:12px;min-width:0}
-.learn-math b{font:800 clamp(19px,2.1vw,25px)/1.1 var(--sans);letter-spacing:-.01em;color:var(--white);font-variant-numeric:tabular-nums;white-space:nowrap}
-.learn-math b i{font-style:normal;color:var(--accent-text);margin-right:.32em}
-.learn-math small{font-size:12.5px;line-height:1.3;color:var(--ink-3)}
-.learn-math .res{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--well))}
-.learn-math .res b{color:var(--gold-bright)}
-.learn-steps .learn-after{margin-top:14px}
-.learn-box .fine{max-width:72ch}
-.learn-bridge{margin:20px 0 0;font:700 clamp(18px,2vw,22px)/1.3 var(--serif);color:var(--white)}
-@media (max-width:520px){.learn-math span{flex:1 1 calc(50% - 5px)}.learn-math .res{flex-basis:100%}}
+/* the basics as flowing text, no box (Chad 11-28) */
+.learn h2{margin-bottom:14px}
+.learn-flow{max-width:66ch;display:grid;gap:14px;min-width:0}
+.learn-flow p{margin:0;color:var(--ink-2);font-size:clamp(16px,1.35vw,18px);line-height:1.65}
+.learn-flow p b{color:var(--ink);font-weight:600}
+.learn-flow .learn-line{margin:2px 0;padding:4px 0 4px 16px;border-left:2px solid var(--gold);font:600 clamp(17px,1.9vw,22px)/1.6 var(--sans);color:var(--white);font-variant-numeric:tabular-nums}
+.learn-line i{font-style:normal;color:var(--accent-text);margin:0 .3em}
+@media (min-width:760px){.learn-flow .learn-line{white-space:nowrap;justify-self:start}}
+.learn-flow .learn-line b{color:var(--gold-bright);font-weight:800}
+.learn-flow .fine{font-size:13.5px;line-height:1.5;color:var(--ink-3)}
+.learn-bridge{margin:22px 0 0;font:700 clamp(18px,2vw,22px)/1.3 var(--serif);color:var(--white)}
 /* the two questions the page answers, and the plain answer lines (Chad 11-28) */
 .twoq{list-style:none;margin:18px 0;padding:0;display:grid;gap:14px;max-width:58ch}
 .twoq li{display:grid;gap:3px;padding-left:16px;border-left:2px solid var(--gold);min-width:0}
@@ -759,25 +748,13 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
     <section class="learn" aria-labelledby="learnH">
       <p class="eyebrow">Section 1 · The basics</p>
       <h2 id="learnH">First, what is an FI number?</h2>
-      <p class="learn-lead">It's the one number both of your questions hang on, so it helps to know what it is before you plug anything in.</p>
-      <div class="card learn-box">
-        <ol class="learn-steps">
-          <li><span class="ln" aria-hidden="true">1</span><div>
-            <h3>What it means</h3>
-            <p><b>FI</b> stands for <b>financial independence</b>, and your FI number is the amount that, if you have it saved and invested, could pay for the life you want without you having to work.</p>
-          </div></li>
-          <li><span class="ln" aria-hidden="true">2</span><div>
-            <h3>How it's figured</h3>
-            <p>A common rule of thumb says that taking out about <b>4% a year</b> from what you have invested could last, so you take a year of spending and divide it by 4%.</p>
-          </div></li>
-          <li><span class="ln" aria-hidden="true">3</span><div>
-            <h3>An example</h3>
-            <p>Say you spend $2,000 a month. Here's how that turns into a number.</p>
-            <div class="learn-math" aria-hidden="true"><span><b>$2,000</b><small>a month</small></span><span><b><i>×</i>12</b><small>months</small></span><span><b><i>=</i>$24,000</b><small>a year</small></span><span><b><i>÷</i>4%</b><small>rule of thumb</small></span><span class="res"><b><i>=</i>$600,000</b><small>illustrated FI number</small></span></div>
-            <p class="sr">$2,000 a month times 12 is $24,000 a year, and $24,000 divided by 4% illustrates an FI number of $600,000.</p>
-            <p class="learn-after">Your own number could come out higher, because the calculator below also raises your spending for inflation up to the year you retire.</p>
-          </div></li>
-        </ol>
+      <div class="learn-flow">
+        <p><b>FI</b> stands for <b>financial independence</b>. Your FI number is the amount that, if you have it saved and invested, could pay for the life you want without you having to work.</p>
+        <p>So how do you find it? A common rule of thumb says that taking out about <b>4% a year</b> from what you have invested could last, so you take a year of spending and divide it by 4%.</p>
+        <p>Say you spend $2,000 a month.</p>
+        <p class="learn-line" aria-hidden="true">$2,000 a month <i>×</i> 12 <i>=</i> $24,000 a year <i>÷</i> 4% <i>=</i> <b>$600,000</b></p>
+        <p class="sr">$2,000 a month times 12 is $24,000 a year, and $24,000 divided by 4% illustrates an FI number of $600,000.</p>
+        <p>Your own number could come out higher, because the calculator below also raises your spending for inflation up to the year you retire.</p>
         <p class="fine">Just remember the 4% rule is a rule of thumb and not a promise. Actual returns vary and may be lower.</p>
       </div>
       <p class="learn-bridge">That's the idea, so now let's find yours.</p>
