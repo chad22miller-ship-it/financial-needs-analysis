@@ -965,7 +965,7 @@ function fillTable(){
    +row('Tax owed when taken out',function(a){return money(M[a].owed)})
    +row('What you could keep after taxes',function(a){return money(M[a].keep)},'em')
    +row('Compared with taxable',function(a){
-      if(a==='tax') return '—';
+      if(a==='tax') return 'n/a';   /* the taxable column against itself (no em dash shown, 11-28) */
       var d=M[a].keep-T,neg=Math.round(d)<0;
       return '<span class="'+(neg?'neg':'')+'">'+signed(d)+'</span>'+(T>=1?'<span class="pct '+(neg?'neg':'')+'">'+(Math.round(d)===0?'0.0':(d>0?'+':'−')+Math.abs(d/T*100).toFixed(1))+'%</span>':'');
     })
@@ -981,7 +981,7 @@ function render(){
   $('#verdict').innerHTML=vd.h;$('#verdictSub').textContent=vd.s;
   fillTable();
   var F0=LAST.main.final,has=C>0;
-  liveBar(has?'What you could keep after taxes, '+yearsText(S.years):'Add a monthly amount to compare',[{l:'Taxable',v:has?lbMoney(F0.tax.keep):'—',k:'var(--a-tax)'},{l:'Deferred',v:has?lbMoney(F0.def.keep):'—',k:'var(--a-def)'},{l:'Exempt',v:has?lbMoney(F0.ex.keep):'—',k:'var(--a-ex)'}]);
+  liveBar(has?'What you could keep after taxes, '+yearsText(S.years):'Add a monthly amount to compare',[{l:'Taxable',v:has?lbMoney(F0.tax.keep):'$0',k:'var(--a-tax)'},{l:'Deferred',v:has?lbMoney(F0.def.keep):'$0',k:'var(--a-def)'},{l:'Exempt',v:has?lbMoney(F0.ex.keep):'$0',k:'var(--a-ex)'}]);
   if(!$('#tool').hidden) drawChart();
   var F=LAST.main.final;
   clearTimeout(render.t);

@@ -1118,15 +1118,15 @@ function fillTable(){
   function row(label,fn,cls){return '<tr'+(cls?' class="'+cls+'"':'')+'><th scope="row">'+label+'</th>'+cells(fn)+'</tr>'}
   var h=row('Money taken out',function(a){return money(R[a].amount)})
    +row('Counted as taxable income',function(a){return money(R[a].counted)})
-   +row('Covered by the standard deduction',function(a){return R[a].counted>0?money(R[a].coveredByStd):'—'})
+   +row('Covered by the standard deduction',function(a){return R[a].counted>0?money(R[a].coveredByStd):'$0'})
    +row('Federal income tax',function(a){return money(R.v[a].fed)})
    +row('Extra 3.8% on investment income',function(a){return money(R.v[a].niit)});
   if(AGEBAND==='early') h+=row('Extra 10% for taking it out early',function(a){return money(R.v[a].early)});
   if(S.state>0) h+=row('State tax (rough)',function(a){return money(R.v[a].state)});
   h+=row('Total tax',function(a){return money(R.v[a].total)},'em')
    +row('You could keep',function(a){return money(R.v[a].keep)})
-   +row('Tax as a share of what comes out',function(a){return R[a].amount>0?pct(R.v[a].eff):'—'})
-   +row('Tax on the next dollar (about)',function(a){return R[a].next!=null&&R[a].amount>=0?pct(R[a].next,0):'—'});
+   +row('Tax as a share of what comes out',function(a){return R[a].amount>0?pct(R.v[a].eff):'n/a'})
+   +row('Tax on the next dollar (about)',function(a){return R[a].next!=null&&R[a].amount>=0?pct(R[a].next,0):'n/a'});
   $('#tbody').innerHTML=h;
   $('#tblCap').textContent='Hypothetical 2026 federal figures for '+taxFacts(STATUS).label.toLowerCase()+', with '+money(S.other)+' of other income';
 }

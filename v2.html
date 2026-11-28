@@ -1474,10 +1474,10 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
         <div class="lp-faq-list">
           <h3>About retirement</h3>
           <details><summary>How much do I need to retire?</summary><p>It depends on what you want to spend. One common rule of thumb is a year of spending divided by 4%, which is the same as 25 times a year of spending. Spending $5,000 a month is $60,000 a year, and $60,000 divided by 4% is $1,500,000 in today's dollars. The calculator then raises that for inflation to the age you might retire, so at 3% a year over 30 years it could be about $3,640,894, and it does this with your own numbers.</p></details>
-          <details><summary>When can I retire?</summary><p>One way to think about it: when what you have saved could cover what you plan to spend. Retiring earlier means the money may need to last longer, so some early-retirement planners aim for 28 to 30 times a year of spending and not 25.</p></details>
+          <details><summary>When can I retire?</summary><p>One way to think about it: when what you have invested could cover what you plan to spend. Retiring earlier means the money may need to last longer, so some early-retirement planners aim for 28 to 30 times a year of spending and not 25.</p></details>
           <details><summary>How much should I save each month?</summary><p>Enough to close the gap between what your savings could grow to and your FI number. Step 2 of the calculator shows a hypothetical monthly amount for the numbers you enter.</p></details>
           <details><summary>Am I behind for my age?</summary><p>One widely quoted guideline, from Fidelity, suggests about 1 times your salary saved by age 30, 3 times by 40, 6 times by 50 and 10 times by 67. It is a rough yardstick. Your own number depends on what you plan to spend, which is what the calculator works from.</p></details>
-          <details><summary>Is the 4% rule safe?</summary><p>It is a rule of thumb, not a promise. It comes from research on 30-year retirements, often called the Trinity Study. Returns vary, and a longer retirement may call for taking out less each year.</p></details>
+          <details><summary>How reliable is the 4% rule?</summary><p>It is a rule of thumb, not a promise. It comes from research on 30-year retirements, often called the Trinity Study. Returns vary, and a longer retirement may call for taking out less each year.</p></details>
           <details><summary>Will inflation change my number?</summary><p>Yes. At 3% a year, prices could roughly double in about 24 years. The calculator shows your FI number in the dollars of your retirement age, with that inflation counted, and the monthly amount stays the same every month.</p></details>
           <details><summary>Will Social Security be enough?</summary><p>For many people it covers part of their spending, not all of it. The full calculator lets you enter other income, such as Social Security or a pension, and lowers the illustrated number to match.</p></details>
           <details><summary>Roth or traditional: which is better?</summary><p>It mostly comes down to your tax rate now compared with your tax rate later, and nobody knows the second one for sure. The Account Types tool shows a hypothetical side-by-side so you can see how the comparison could move.</p></details>
@@ -2003,7 +2003,7 @@ function fillTableTo(o){
   var P=o.P();if(!P) return;
   $('#'+o.pfx+'tbody').innerHTML=P.rows.map(function(r){
     return '<tr><td>'+r.age+'</td><td>'+r.year+'</td><td>'+money(r.contrib)+'</td><td>'+money(r.growth)+'</td><td>'+money(r.bal)+'</td>'
-      +(o.need?'<td>'+(P.goal>0&&P.needed>0?money(r.balN):'—')+'</td>':'')+'</tr>';
+      +(o.need?'<td>'+(P.goal>0&&P.needed>0?money(r.balN):'n/a')+'</td>':'')+'</tr>';
   }).join('');
 }
 /* "When can I retire?": the first age at which the savings, at the pace entered, would reach the FI number for that age
@@ -2025,9 +2025,9 @@ function paintWhenAns(){   /* the full calculator's answer is the section's head
   var w=whenAge(S2),P=LAST2||project(S2),d,h,sub;
   var hy=$('#c2-hyp');if(hy) hy.textContent='Hypothetical, not a prediction. It assumes '+S2.rate+'% a year and '+S2.inflation+'% yearly inflation, keeps the monthly contribution the same every month, and ignores taxes and fees. Actual results will differ and are not guaranteed.';
   if(w.k==='covered'){h='Other income could already cover it.';sub='In this illustration, other income would already cover the spending, so no savings goal would be needed.'}
-  else if(w.k==='empty'){h='When can I retire?';sub='Add what you have saved so far and what you save each month, and you\'ll see about what age your savings could reach your FI number.'}
+  else if(w.k==='empty'){h='When can I retire?';sub='Add what you have invested so far and what you add each month, and you\'ll see about what age your savings could reach your FI number.'}
   else if(w.k==='never'){h='At this pace, the illustration does not reach your FI number by age 100.';sub='A bigger monthly amount, or more time, could change that picture.'}
-  else if(w.age<=S2.age){h='You could already be there.';sub='In this illustration, what you have saved so far could already reach your FI number.'}
+  else if(w.age<=S2.age){h='You could already be there.';sub='In this illustration, what you have invested so far could already reach your FI number.'}
   else{
     d=w.age-S2.retire;h='You could get there around <em>age '+w.age+'</em>.';
     sub=d===0?'That is the age you picked.':(d<0?'That is '+(-d)+(d===-1?' year':' years')+' before the age you picked.'
@@ -2433,7 +2433,7 @@ var TOPIC_ASK={
   plan:   {h:"Let's talk about your plan",h2:"Tell me a little about where you are and I'll reach out to go over it with you.",q:"What would you like help with most?",ph:"For example: I want to know if I'm on track."},
   fi:     {h:"Let's talk about your FI number",h2:"We can go over when you might stop working, what could still pay you after that, and what your number could take to reach.",q:"When would you like to stop working, and does your FI number feel reachable?",ph:"For example: I'd like to retire around 62, my number came out around $1.5 million and I'm not sure how to get there."},
   budget: {h:"Let's build your budget",h2:"We can put together a simple monthly plan that could point more of what you earn toward your goals.",q:"Where does most of your money go each month?",ph:"For example: rent, a car payment and about $600 on food."},
-  invest: {h:"Let's talk about your savings",h2:"We can look at what you have put away so far and what you might add each month.",q:"What have you saved so far, and what are you adding each month?",ph:"For example: about $40,000 in a 401(k) and $300 a month."},
+  invest: {h:"Let's talk about your savings",h2:"We can look at what you have put away so far and what you might add each month.",q:"What do you have invested so far, and what are you adding each month?",ph:"For example: about $40,000 in a 401(k) and $300 a month."},
   debt:   {h:"Let's talk about paying off debt",h2:"We can look at how clearing debt could free up monthly cash.",q:"What debts are you working on?",ph:"For example: a mortgage, a car loan and two credit cards."},
   protect:{h:"Let's talk about protecting your income",h2:"We can look at what your household might need if a paycheck stopped.",q:"Who counts on your income today?",ph:"For example: my spouse and two kids."},
   tax:    {h:"Let's talk about taxes",h2:"We can look at how account types could change what you keep, in a hypothetical example.",q:"Which accounts are you saving in now?",ph:"For example: a 401(k) at work and a Roth IRA."}
