@@ -1463,7 +1463,7 @@ S.rate=CALC1_RATE;
 Object.keys(S).forEach(function(k){S2[k]=S[k]});
 /* Chad 11-15 night ("these numbers start factory at zero as well" / "Start at 0%"): the full calculator's interest rate starts at 0% like its dollar inputs; the FIRST calculator stays at 9% */
 /* Chad 11-27 ("assumed interest rate is 10% ... locked in there and then they can move it"): the full calculator now starts at 10%, replacing the 11-15 start at 0%. The first chart stays at 9% (his call). */
-S2.rate=10;
+S2.rate=9;   /* Chad 11-28: "do 9% everywhere", so the full calculator starts at 9% like the first one. It was 10%. */
 var CTX1={S:S,p:'',go:function(){render()}};
 var CTX2={S:S2,p:'c2-',go:function(){render2()}};
 function syncField(k,skipNum,c){
