@@ -906,6 +906,15 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
 .gate-alt p{margin:0}
 .gate-alt-h{font:700 15.5px/1.3 var(--sans);letter-spacing:-.01em;color:var(--white)}
 .gate-alt .fine a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+/* 8. The locked part before sign-in is a blurred teaser (Chad 11-28: "get the sign in wall or at least blurred out"): about one screen of the next
+   sections shows behind and below the sign-in card, blurred, capped in height and fading into the page. It is dead: the script also sets inert and
+   aria-hidden on it and swaps every digit in it for a placeholder, so no locked number is on the page before sign-in. unlock takes all of it off. */
+#tool.pre-reveal #locked{display:none!important}
+#tool.is-locked .gate{position:relative;z-index:2}
+#locked.teaser{position:relative;z-index:1;max-height:1100px;margin-top:-200px;overflow:hidden;filter:blur(12px) brightness(1.3);pointer-events:none;-webkit-user-select:none;user-select:none;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 58%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 58%,transparent 100%)}
+#locked.teaser *{pointer-events:none!important}
+@media (max-width:820px){#locked.teaser{max-height:660px;margin-top:-60px}}
 </style>
 
 <div class="wrap" id="app">
@@ -1062,7 +1071,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
         <svg class="wm" viewBox="0 0 48 48" aria-hidden="true"><use href="#brand"/></svg>
       </section>
       <form id="gateForm" class="gate-form" novalidate>
-        <h2>See how you could get there</h2>
+        <h2>Sign in to see how you could get there.</h2>
         <p class="lead">Enter your first name and email to open the rest of the calculator.</p>
         <div class="fld">
           <label for="g-name">First name</label>
@@ -1101,7 +1110,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
     </div>
   </section>
 
-    <div id="locked" hidden>
+    <div id="locked" class="teaser" inert aria-hidden="true">
     <div class="steps2">
       <div class="step2-head">
         <p class="step-k">Step 2 · How much do I need to save each month?</p>
@@ -1917,7 +1926,7 @@ function render(){   /* calculator 1: Step 1 gives the FI number, Step 2 the til
   var d=describeProgress(P.pct);
   clearTimeout(srTimer);
   srTimer=setTimeout(function(){
-    $('#srSum').textContent='Hypothetical savings at age '+S.retire+': '+money(P.fv)+'. '+d.label+'.';
+    $('#srSum').textContent=ACCESS?'Hypothetical savings at age '+S.retire+': '+money(P.fv)+'. '+d.label+'.':'';   /* nothing past the FI number is read out before sign-in */
   },500);
   updateBar();
 }
@@ -2334,10 +2343,44 @@ function termsText(){return $('#termsLabel').textContent.replace(/\s+/g,' ').tri
 function setErr(id,msg){$('#'+id).textContent=msg||'';return !!msg}
 function firstName(n){n=String(n||'').trim().split(/\s+/)[0]||'';n=n.slice(0,24);return n.charAt(0).toUpperCase()+n.slice(1)}   /* the first word of the name they signed in with, for the greeting */
 function paintHi(n){var f=firstName(n);$('#lpHi').textContent=f?f+', when':'When';var h=$('#helloH'),e=document.createElement('em');h.textContent=f?f+', you just did what most people ':'You just did what most people ';e.textContent='never do.';h.appendChild(e)}   /* the same sentence as before, with its last two words as the gold word */
+/* ===== the locked part as a blurred teaser (Chad 11-28). While nobody is signed in, #locked is shown blurred behind the sign-in card (the look is
+   in match-css) and is dead: inert, hidden from screen readers, and every digit in its text is swapped for a placeholder, so the monthly amount and
+   the age are not on the page at all. A watcher re-swaps whatever the calculator writes into it meanwhile. teaseSet(false) takes everything off and
+   puts the original text back; the sign-in then paints the real numbers. ===== */
+var TEASE={on:false,map:null,mo:null};
+function teaseScrub(){
+  var L=$('#locked');if(!L||!TEASE.on||!TEASE.map) return;
+  var w=document.createTreeWalker(L,NodeFilter.SHOW_TEXT,null),n;
+  while((n=w.nextNode())){
+    var v=n.nodeValue;if(!/\d/.test(v)) continue;
+    var e=TEASE.map.get(n);if(e&&e.s===v) continue;   /* already a placeholder */
+    var sv=v.replace(/\d/g,'8');TEASE.map.set(n,{o:v,s:sv});n.nodeValue=sv;
+  }
+}
+function teaseSet(on){
+  var L=$('#locked');if(!L) return;
+  L.hidden=false;L.classList.toggle('teaser',on);
+  if(on){
+    TEASE.on=true;L.setAttribute('inert','');L.setAttribute('aria-hidden','true');
+    if(!TEASE.map) TEASE.map=new WeakMap();
+    if(!TEASE.mo&&window.MutationObserver) TEASE.mo=new MutationObserver(teaseScrub);
+    if(TEASE.mo) TEASE.mo.observe(L,{subtree:true,childList:true,characterData:true});
+    teaseScrub();
+  }else{
+    TEASE.on=false;if(TEASE.mo) TEASE.mo.disconnect();
+    L.removeAttribute('inert');L.removeAttribute('aria-hidden');
+    if(TEASE.map){var w=document.createTreeWalker(L,NodeFilter.SHOW_TEXT,null),n;
+      while((n=w.nextNode())){var e=TEASE.map.get(n);if(e&&n.nodeValue===e.s) n.nodeValue=e.o}}
+    TEASE.map=null;
+  }
+}
+document.addEventListener('focusin',function(ev){   /* for a browser without inert: focus can never rest inside the teaser */
+  var L=$('#locked');if(TEASE.on&&L&&ev.target&&L.contains(ev.target)&&ev.target.blur) ev.target.blur();
+});
 function enterTool(a,fromGate){
   a.terms=CONFIG.termsVersion;   /* only reached after the terms were agreed to (a saved session older than these terms goes back to the gate) */
   ACCESS=a;
-  $('#gate').hidden=true;$('#locked').hidden=false;$('#tool').classList.remove('is-locked');CH1.place();CH2.place();
+  $('#gate').hidden=true;teaseSet(false);$('#tool').classList.remove('is-locked');CH1.place();CH2.place();   /* blur, cap, fade, inert and placeholders all come off here */
   $('#whoName').textContent=a.email;
   $('#brandSub').textContent='Hello, '+a.name;paintHi(a.name);
   updateOpt();
@@ -2347,9 +2390,9 @@ function enterTool(a,fromGate){
 }
 function showGate(){
   paintHi('');
-  ACCESS=null;$('#locked').hidden=true;$('#tool').classList.add('is-locked');$('#gate').hidden=false;
+  ACCESS=null;teaseSet(true);$('#tool').classList.add('is-locked');$('#gate').hidden=false;
   $('#brandSub').textContent='A hypothetical retirement picture';
-  render();   /* Step 1 (the FI number) works before sign-in */
+  render();render2();   /* Step 1 (the FI number) works before sign-in; the rest is painted for the blurred teaser, with placeholder figures */
 }
 function updateOpt(){
   var line=$('#optLine');
@@ -2691,7 +2734,7 @@ function lpStep(n,fromReveal){   /* the click-through: 1 age, 2 retirement age, 
     if(i+1===n) b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
   if(n===4){
     LP_REVEALED=true;var t4=$('#lpSteps [data-lp-tab="4"]');if(t4) t4.disabled=false;paintPin();
-    $('#tool').classList.remove('pre-reveal');CH1.place();CH2.place();
+    $('#tool').classList.remove('pre-reveal');if(!ACCESS){render();render2()}CH1.place();CH2.place();   /* the teaser behind the sign-in card is drawn now that it has a size */
     if(fromReveal) confetti();   /* the confetti belongs to the Reveal button, not to coming back through the step at the top */
   }
 }
