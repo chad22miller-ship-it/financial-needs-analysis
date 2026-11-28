@@ -1372,7 +1372,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
         <details class="how">
           <summary>How this is calculated</summary>
           <ul>
-            <li>Money is assumed to grow at the yearly rate you pick, compounded monthly, with contributions added at the end of each month.</li>
+            <li>Money is assumed to grow by the yearly rate you pick, once a year, so $1 at 9% could be $1.09 a year later. Contributions are added at the end of each month.</li>
             <li>The monthly spending is in today's dollars. In this illustration it is raised <b id="c2-inflNote">3%</b> a year (the Assumed inflation slider) to the retirement year, so it can be compared with the illustrated savings.</li>
             <li>An FI number is illustrated as that future spending for a year divided by 4%, a common withdrawal rule of thumb.</li>
             <li>Assumed Social Security and pension income would reduce the amount savings might need to cover.</li>
@@ -1822,8 +1822,11 @@ function wireFields(c){
 }
 
 /* ================= the math ================= */
+/* Chad 11-28 ("make them all compound yearly"): a year of growth is exactly the assumed rate, so $1 at 9% is $1.09 after a year and 1.09^30 after
+   thirty, as on Versions 3 and 4. Deposits stay monthly, at each month's end, at the equivalent monthly rate (1 + rate)^(1/12) - 1, never rate/12. */
+function monthlyRate(rate){return Math.pow(1+rate/100,1/12)-1}
 function project(s){
-  var yrs=s.retire-s.age,n=yrs*12,j=s.rate/1200,g=Math.pow(1+j,n);
+  var yrs=s.retire-s.age,n=yrs*12,j=monthlyRate(s.rate),g=Math.pow(1+j,n);
   var fv=j===0?s.savings+s.contribution*n:s.savings*g+s.contribution*(g-1)/j;
   var infl=Math.pow(1+(s.inflation==null?CONFIG.inflation:s.inflation/100),yrs);
   var need=Math.max(0,s.income-s.other);
@@ -2008,7 +2011,7 @@ function fillTableTo(o){
 function whenAge(s){
   var need=Math.max(0,s.income-s.other);if(!(need>0)) return {k:'covered'};
   if(!(s.savings>0)&&!(s.contribution>0)) return {k:'empty'};
-  var j=s.rate/1200,inf=1+(s.inflation==null?CONFIG.inflation:s.inflation/100),a,m,g,bal;
+  var j=monthlyRate(s.rate),inf=1+(s.inflation==null?CONFIG.inflation:s.inflation/100),a,m,g,bal;   /* yearly growth, as project() */
   for(a=s.age;a<=100;a++){m=(a-s.age)*12;g=Math.pow(1+j,m);bal=j===0?s.savings+s.contribution*m:s.savings*g+s.contribution*(g-1)/j;
     if(bal>=need*12*Math.pow(inf,a-s.age)/CONFIG.withdrawal) return {k:'age',age:a}}
   return {k:'never'};
