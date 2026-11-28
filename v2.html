@@ -957,7 +957,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
     <div id="locked" hidden>
     <div class="steps2">
       <div class="step2-head">
-        <p class="step-k">Step 2 · What do I need to do to get there?</p>
+        <p class="step-k">Step 2 · How much do I need to save each month?</p>
         <h3 class="step-h" id="howH">How you could get there</h3>
         <p class="step-p">What it could take to reach that illustrated amount. From here on the FI number is shown in future dollars, raised for inflation to your retirement age, so it can be compared with what your savings could grow to.</p>
         <div class="ans" id="getAns" aria-live="polite"></div>
@@ -1706,7 +1706,7 @@ function whenAge(s){
 }
 function paintGetAns(P){   /* Step 2's answer: one monthly amount, from the first calculator (it starts from zero at its fixed rate) */
   var el=$('#getAns');if(!el) return;
-  el.innerHTML=P.goal>0&&P.needed>0&&P.yrs>0?'<p class="ans-q">What do I need to do to get there?</p><p class="ans-a">In this illustration, putting away about <b>'+money(P.needed)+' a month</b> from now to age '+S.retire+' could reach your FI number.</p><p class="ans-n">Hypothetical, not a prediction. It starts from zero and assumes '+S.rate+'% a year, and it ignores taxes and fees. The full calculator below lets you add what you already have. Actual results will differ and are not guaranteed.</p>':'';
+  el.innerHTML=P.goal>0&&P.needed>0&&P.yrs>0?'<p class="ans-q">How much do I need to save each month?</p><p class="ans-a">In this illustration, putting away about <b>'+money(P.needed)+' a month</b> from now to age '+S.retire+' could reach your FI number.</p><p class="ans-n">Hypothetical, not a prediction. It starts from zero and assumes '+S.rate+'% a year, and it ignores taxes and fees. The full calculator below lets you add what you already have. Actual results will differ and are not guaranteed.</p>':'';
 }
 function paintWhenAns(){   /* the full calculator's answer: about what age the savings could reach the number */
   var el=$('#whenAns');if(!el) return;

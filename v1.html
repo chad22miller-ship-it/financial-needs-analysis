@@ -724,7 +724,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
       <p>If you've ever wondered whether you'll have enough, you're not alone, because most people are saving without knowing what they're saving toward. It really comes down to two questions, and in a few minutes you could have a clearer picture of both.</p>
       <ol class="twoq">
         <li><b>When can I retire?</b><span>First you'll find your <strong>FI number</strong>, which means the amount that, if you have it saved and invested, could pay for the life you want without you having to work. Then you'll see about what age your savings could reach it.</span></li>
-        <li><b>What do I need to do to get there?</b><span>You'll see one monthly amount that might help close the gap, so you know your next step.</span></li>
+        <li><b>How much do I need to save each month?</b><span>You'll see one monthly amount that might help close the gap, so you know your next step.</span></li>
       </ol>
       <p>Picture the day work becomes optional and your time is yours. That's the day we're working back from. It's all hypothetical, so think of it as a starting point and not a promise.</p>
     </section>
@@ -774,7 +774,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
 
     <div class="steps2">
       <div class="step2-head">
-        <p class="step-k">Step 2 · What do I need to do to get there?</p>
+        <p class="step-k">Step 2 · How much do I need to save each month?</p>
         <h3 class="step-h" id="howH">How you could get there</h3>
         <p class="step-p">What it could take to reach that illustrated amount.</p>
         <div class="ans" id="getAns" aria-live="polite"></div>
@@ -1497,7 +1497,7 @@ function whenAge(s){
 }
 function paintGetAns(P){   /* Step 2's answer: one monthly amount, from the first calculator (it starts from zero at its fixed rate) */
   var el=$('#getAns');if(!el) return;
-  el.innerHTML=P.goal>0&&P.needed>0&&P.yrs>0?'<p class="ans-q">What do I need to do to get there?</p><p class="ans-a">In this illustration, putting away about <b>'+money(P.needed)+' a month</b> from now to age '+S.retire+' could reach your FI number.</p><p class="ans-n">Hypothetical, not a prediction. It starts from zero and assumes '+S.rate+'% a year, and it ignores taxes and fees. The full calculator below lets you add what you already have. Actual results will differ and are not guaranteed.</p>':'';
+  el.innerHTML=P.goal>0&&P.needed>0&&P.yrs>0?'<p class="ans-q">How much do I need to save each month?</p><p class="ans-a">In this illustration, putting away about <b>'+money(P.needed)+' a month</b> from now to age '+S.retire+' could reach your FI number.</p><p class="ans-n">Hypothetical, not a prediction. It starts from zero and assumes '+S.rate+'% a year, and it ignores taxes and fees. The full calculator below lets you add what you already have. Actual results will differ and are not guaranteed.</p>':'';
 }
 function paintWhenAns(){   /* the full calculator's answer: about what age the savings could reach the number */
   var el=$('#whenAns');if(!el) return;
