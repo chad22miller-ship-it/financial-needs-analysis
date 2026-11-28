@@ -637,6 +637,20 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
 .lp-faq summary::after{content:"+";font:500 24px/1 var(--sans);color:var(--gold-bright);transition:transform .3s var(--ease-spring)}
 .lp-faq details[open] summary::after{transform:rotate(45deg)}
 .lp-faq details p{margin:0;padding:0 0 17px;color:var(--ink-2);max-width:66ch}
+/* The top section's look (Chad 11-27, "better square more premium less ai feel", his pick of three: "B Dial"): one flat panel,
+   the choices joined into a single selector strip, the pick in gold, square-cornered button */
+.lp .lp-q{background:#111112;border:1px solid var(--line-2);border-radius:6px;box-shadow:none;padding:30px;gap:14px}
+.lp .lp-q h2{font:600 15.5px/1.4 var(--sans);color:var(--ink-2)}
+.lp .lp-q h2 + .lp-opts{margin-bottom:12px}
+.lp .lp-opts{gap:1px;background:var(--line-2);border:1px solid var(--line-2);border-radius:4px;overflow:hidden}
+.lp .lp-opt{border:0;border-radius:0;background:#1A1A1C;padding:17px 4px;transition:background .2s ease}
+.lp .lp-opt:hover{transform:none;background:#242427}
+.lp .lp-opt b{font:800 clamp(18px,2.1vw,23px)/1 var(--sans)}
+.lp .lp-opt[aria-pressed=true]{background:var(--metal);background-size:160% 100%}
+.lp .lp-opt[aria-pressed=true] b{color:#14100A}
+.lp .lp-opt[aria-pressed=true] span{color:#3D2E07}
+.lp .lp-out .btn{border-radius:4px;background:var(--burgundy);color:var(--white);border:1px solid var(--gold);box-shadow:none;padding:16px 28px}
+@media (max-width:620px){.lp .lp-opts.a7 .lp-opt:last-child{grid-column:span 2}.lp .lp-q{padding:18px}}
 /* intro: the question first, then the three stops in the order the page shows them */
 .intro .intro-lead{font-size:clamp(17px,1.5vw,19px);line-height:1.55;color:var(--ink);max-width:60ch}
 .path{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
