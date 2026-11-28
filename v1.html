@@ -387,15 +387,6 @@ tbody td{border-top:1px solid var(--line)}
 .tool-d{margin:0;color:var(--ink-2);max-width:50ch;line-height:1.55}
 a.toollink{text-decoration:none}
 .toolrow + .toolrow{margin-top:16px}
-/* taxes on the illustrated income (Chad 11-15: "build that into the calculator as well"): the full calculator's own income, taxed three ways */
-.taxcard{border-top:1px solid var(--line-2);padding-top:26px;display:grid;gap:16px}
-.taxcard .calc2-head .step-p{max-width:70ch}
-.tiles3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.tiles3 .tile{border-top:3px solid var(--k,var(--line-2))}
-.tiles3 .tile .eg{display:block;font-size:12px;color:var(--ink-3);margin:-2px 0 4px;font-weight:500}
-@media (max-width:760px){.tiles3{grid-template-columns:minmax(0,1fr)}}
-.taxcard .fine{max-width:78ch}
-.taxrow{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
 @media (max-width:760px){.toolrow{grid-template-columns:auto minmax(0,1fr);padding:22px;gap:18px}.toolrow .toollink{grid-column:1/-1;justify-self:start}.toolmark{width:64px;height:64px}.toolmark svg{width:30px;height:30px}}
 
 /* "what would you like to learn more about" box (Chad 11-15: a place on the page to type what they need and where they are) */
@@ -675,18 +666,10 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
 .lm-book{margin:0;text-align:center}
 .lm-book a{color:var(--gold-bright)}
 @media (max-width:760px){.next ol{grid-template-columns:minmax(0,1fr)}}
-.recap + .taxcard{margin-top:34px;padding-bottom:10px}
 /* each of the four cards has a button that opens the questionnaire on that topic (Chad 11-27) */
 .step{display:flex;flex-direction:column;align-items:flex-start}
 .step .step-cta{margin-top:auto}
 .step span:not(.no){margin-bottom:14px}
-/* the tax card is one explainer box, then the button to the full tax tool (Chad 11-27) */
-.tx-explain{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px;display:grid;gap:14px;max-width:820px}
-.tx-explain p{margin:0;color:var(--ink-2);font-size:15.5px;line-height:1.55}
-.tx-explain ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
-.tx-explain li{color:var(--ink-2);font-size:15.5px;line-height:1.55;padding-left:16px;border-left:2px solid var(--gold)}
-.tx-explain li b{color:var(--white);font-weight:700}
-.tx-explain .fine{font-size:12.5px;color:var(--ink-3)}
 /* "See the math" and the progress arc (Chad 11-27: "make it have more functions like this see the math button on my 2 split versions") */
 .s1-out #seeMath{margin:4px auto 8px}
 .need-calc.flash{animation:moflash 1.5s ease}
@@ -1022,7 +1005,6 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
                   <span><i style="background:var(--c-contrib)"></i>What you have and are saving</span>
                   <span id="c2-lgLack"><i style="background:var(--c-growth)"></i>Still lacking</span>
                   <span id="c2-lgNeed"><i class="dash need"></i>Path to the FI number</span>
-                  <button class="zoomtog" id="c2-zoomTog" type="button" hidden></button>
                 </div>
               </div>
               <div id="c2-pane-chart" role="tabpanel" aria-labelledby="c2-tab-chart">
@@ -1075,23 +1057,6 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
         <li class="step"><b>Taxes</b><span>See how account types and tax brackets could change what you keep, in a hypothetical example.</span><button class="btn btn-ghost btn-sm step-cta" type="button" data-open="lm" data-topic="tax">Talk about taxes →</button></li>
       </ul>
     </section>
-    <section class="taxcard" id="taxCard" aria-labelledby="tx-h">
-      <div class="calc2-head">
-        <p class="step-k">Taxes</p>
-        <h3 class="step-h" id="tx-h">How that income could be taxed</h3>
-        <p class="step-p" id="tx-lead"></p>
-      </div>
-      <div class="tx-explain">
-        <p>Here's the part most people miss. The income in this illustration is before taxes, and how much of it you keep could depend on the kind of account the money comes out of.</p>
-        <ul>
-          <li><b>A 401(k) or traditional IRA.</b> The money usually goes in before taxes, so it's taxed as regular income when you take it out.</li>
-          <li><b>A regular brokerage account.</b> You already paid tax on what you put in, so you're mostly taxed on the profit, and profit held over a year is often taxed at lower rates.</li>
-          <li><b>A Roth 401(k) or Roth IRA.</b> You pay the tax up front, so qualified withdrawals may come out tax-free.</li>
-        </ul>
-        <p class="fine">This is general education and not tax advice. Tax rules differ from person to person and change over time, so talk with a tax professional about your own situation.</p>
-      </div>
-      <div class="taxrow"><a class="btn btn-gold" id="tx-link" href="taxes.html">See the full tax estimator →</a></div>
-    </section>
 
 
     <section class="need" aria-labelledby="needH">
@@ -1141,7 +1106,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
             <li><span class="tl-l">Roth</span><span class="tl-bar" aria-hidden="true"><i style="--w:100%"></i></span><span class="tl-w">could come out tax free</span></li>
           </ul>
           <p class="fine">A hypothetical picture. Rules and rates change, and yours could differ.</p>
-          <a class="btn-link" href="taxes.html">See what taxes could take <span class="arw" aria-hidden="true">→</span></a>
+          <a class="btn-link" id="tlTaxLink" href="taxes.html">See what taxes could take <span class="arw" aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -1738,7 +1703,7 @@ function render2(){   /* calculator 2: the full, all-in-one calculator, with its
   if(!$('#tool').hidden) drawChartTo(CH2);
   first2=false;
   paintWhenAns();
-  renderTax(P);
+  paintTaxLink(P);
   updateBar();
   paintToolEye();
 }
@@ -1786,18 +1751,13 @@ function liveBarSolo(){var main=document.getElementById('lbMain');if(main&&!main
 function updateBar(){
   paintPin();liveBarSolo();
 }
-/* taxes on the full calculator's income: its illustrated monthly income (today's dollars) x 12, taken out in one year with no other income,
-   taxed three ways with the 2026 IRS figures (the same engine as the tax picture page). A simplified look, shown on this card only. */
+/* the tool result "When you take it out" carries the full calculator's illustrated income to the tax picture page
+   (the tax card that used to carry it is gone, Chad 11-28) */
 var TXST='single';
-function renderTax(P){   /* the card is an explainer now: only the lead line and the link carry the visitor's income */
-  if(!$('#taxCard')) return;
-  var mo=Math.round(P.income),yr=mo*12;
-  $('#tx-lead').textContent=yr>0
-    ?'The illustrated income above is about '+money(mo)+' a month in today\'s dollars, and that\'s before taxes.'
-    :'The income in this illustration is before taxes.';
-  $('#tx-link').setAttribute('href','taxes.html?amount='+yr+'&status='+TXST);
+function paintTaxLink(P){
+  var a=$('#tlTaxLink');if(!a) return;
+  a.setAttribute('href','taxes.html?amount='+(Math.round(P.income)*12)+'&status='+TXST);
 }
-$$('input[name=txst]').forEach(function(r){r.addEventListener('change',function(){TXST=r.value;if(LAST2) renderTax(LAST2)})});
 
 /* ================= chart (hand-drawn SVG, one scale for marks, ticks and labels) ================= */
 function niceTicks(max,cnt){
@@ -1819,23 +1779,28 @@ function drawChartTo(o){
   var farGoal=P.goal>rows[n].bal*1.6;
   /* default: the scale always reaches the FI number, so the chart reads "what you have today -> what you will have -> what you need".
      The zoom button (shown only when the FI number is far above the projection) goes back to this person's own scale. */
-  var goalIn=P.goal>0&&(o.full||!farGoal);
+  var layers=!!o.layers;
+  /* the full calculator's chart (o.layers) is LOCKED to one look (Chad 11-28: "make this chart stay in version of the second pic no matter what"):
+     its scale always reaches the FI number and comes from the FI number alone, and it has no zoom */
+  var goalIn=P.goal>0&&(layers||o.full||!farGoal);
   var gapIn=goalIn&&P.goal>rows[n].bal;
   var NEED_CURVE=true;   /* Chad 11-15 (final word): the gold dashed needed-pace curve is ON in the first calculator (false takes it, its legend entry and its tooltip row out again) */
   /* Chad 11-15: the gold dashed curve IS the FI line, in both calculators: black above it, burgundy below it, and no solid horizontal line.
      (With no curve to draw, e.g. the savings alone already reach the FI number or the scale is zoomed, the old burgundy-under-a-gold-line picture is the fallback.) */
   /* the full calculator (o.layers, Chad 11-15) shows three layers: black above the gold dotted FI path, burgundy for what is still lacking, white for what you have and are saving;
      the gold path stays even when the plan beats it, and then the white rises above it */
-  var layers=!!o.layers;
   var showNeed=NEED_CURVE&&goalIn&&(layers||gapIn)&&P.needed>0;   /* the dashed line: the pace that would just reach the FI number */
-  var lack=layers&&showNeed&&rows[n].balN>rows[n].bal+0.5;
+  /* locked: the gold path is the needed-pace curve, or the FI number itself when the savings alone could get there. When the savings beat it,
+     the white runs up and off the top of the plot (Chad 11-28: "Let it run off the top"); the scale does not follow it. */
+  var lock=layers&&goalIn;
+  var pathV=lock?rows.map(function(r){return showNeed?r.balN:P.goal}):null;
+  var lack=lock?rows.some(function(r,i){return pathV[i]>r.bal+0.5}):(layers&&showNeed&&rows[n].balN>rows[n].bal+0.5);
   var lgG=$('#'+o.pfx+'lgGap');if(lgG) lgG.hidden=true;   /* the gap and the growth are one burgundy now, so there is no separate key for it */
-  var lgL=$('#'+o.pfx+'lgLack');if(lgL) lgL.hidden=!lack;
-  var lgN=$('#'+o.pfx+'lgNeed');if(lgN) lgN.hidden=!showNeed;
-  var zt=$('#'+o.pfx+'zoomTog');
-  zt.hidden=!(P.goal>0&&farGoal);
-  zt.textContent=o.full?'Zoom to the illustration':'Show the FI number';
-  var tk=niceTicks(Math.max(goalIn?P.goal:0,rows[n].bal,1)*1.06,4),yMax=tk.top;
+  var lgL=$('#'+o.pfx+'lgLack');if(lgL) lgL.hidden=lock?false:!lack;   /* locked: the key is always the same three entries, "Still lacking" included */
+  var lgN=$('#'+o.pfx+'lgNeed');if(lgN) lgN.hidden=lock?false:!showNeed;
+  var zt=$('#'+o.pfx+'zoomTog');   /* the first calculator's chart only: the full calculator has no zoom */
+  if(zt){zt.hidden=!(P.goal>0&&farGoal);zt.textContent=o.full?'Zoom to the illustration':'Show the FI number'}
+  var tk=niceTicks((lock?P.goal:Math.max(goalIn?P.goal:0,rows[n].bal,1))*1.06,4),yMax=tk.top;   /* locked: from the FI number alone, so the gold path always ends at the top right */
   var X=function(i){return m.l+(i/n)*iw},Y=function(v){return m.t+ih-(v/yMax)*ih};
   var pts=function(key){return rows.map(function(r,i){return X(i).toFixed(1)+','+Y(r[key]).toFixed(1)})};
   var cT=pts('contrib'),bT=pts('bal'),y0=Y(0).toFixed(1);
@@ -1847,8 +1812,13 @@ function drawChartTo(o){
   var nT=showNeed?pts('balN'):null;
   if(layers){
     /* white = what you have and are saving (under the current-pace balance); burgundy = what is still lacking, between that balance and the gold path */
-    s+='<path d="M'+X(0).toFixed(1)+','+y0+' L'+bT.join(' L')+' L'+X(n).toFixed(1)+','+y0+' Z" fill="var(--c-contrib)"/>';
-    if(lack) s+='<path d="M'+nT.join(' L')+' L'+bT.slice().reverse().join(' L')+' Z" fill="var(--c-growth)"/>';
+    /* locked: the white is drawn at its true height and cut off by the plot's own edge, so it can run off the top but never over the key, the axis
+       or outside the panel. The burgundy only fills where the balance is under the gold path. */
+    var pT=lock?rows.map(function(r,i){return X(i).toFixed(1)+','+Y(pathV[i]).toFixed(1)}):nT;
+    var lT=lock?rows.map(function(r,i){return X(i).toFixed(1)+','+Y(Math.min(r.bal,pathV[i])).toFixed(1)}):bT;
+    s+='<defs><clipPath id="'+o.pfx+'plot"><rect x="'+m.l+'" y="'+m.t+'" width="'+iw+'" height="'+ih+'"/></clipPath></defs>';
+    s+='<path class="have" clip-path="url(#'+o.pfx+'plot)" d="M'+X(0).toFixed(1)+','+y0+' L'+bT.join(' L')+' L'+X(n).toFixed(1)+','+y0+' Z" fill="var(--c-contrib)"/>';
+    if(lack) s+='<path class="lack" clip-path="url(#'+o.pfx+'plot)" d="M'+pT.join(' L')+' L'+lT.slice().reverse().join(' L')+' Z" fill="var(--c-growth)"/>';
   }else if(showNeed){   /* everything UNDER the gold curve is burgundy, everything above it stays black */
     s+='<path d="M'+X(0).toFixed(1)+','+y0+' L'+nT.join(' L')+' L'+X(n).toFixed(1)+','+y0+' Z" fill="var(--c-growth)"/>';
   }else if(goalIn){
@@ -1882,7 +1852,7 @@ function drawChartTo(o){
    +'<polyline class="pace" points="'+bT.join(' ')+'" fill="none" stroke="var(--c-growth-line)" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>';
   if(showNeed){   /* what it could take: the savings so far plus the needed monthly amount, ending on the FI number */
     if(layers&&rows[n].bal>rows[n].balN) s+='<polyline points="'+nT.join(' ')+'" fill="none" stroke="rgba(0,0,0,.6)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>';   /* a dark rail so the gold stays visible where the white has risen above it */
-    s+='<polyline points="'+nT.join(' ')+'" fill="none" stroke="#E8C562" stroke-width="2.4" stroke-dasharray="7 5" stroke-linecap="round" stroke-linejoin="round"/>';
+    s+='<polyline class="fipath" points="'+nT.join(' ')+'" fill="none" stroke="#E8C562" stroke-width="2.4" stroke-dasharray="7 5" stroke-linecap="round" stroke-linejoin="round"/>';
   }
   if(P.goal>0&&!goalIn){
     s+='<text class="lab" x="'+(W-m.r)+'" y="'+(m.t-12)+'" text-anchor="end">FI number '+compact(P.goal)+' is above this chart</text>';
@@ -1892,7 +1862,7 @@ function drawChartTo(o){
     var gy=Y(P.goal);
     if(layers){   /* the FI number is named above both the gold path and the white, so it always sits on black */
       var ly=Math.max(14,Y(Math.max(P.goal,rows[n].bal))-10);
-      if(!showNeed) s+='<line class="goal gold dots" x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+gy.toFixed(1)+'" y2="'+gy.toFixed(1)+'"/>';
+      if(!showNeed) s+='<line class="goal gold dots fipath" x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+gy.toFixed(1)+'" y2="'+gy.toFixed(1)+'"/>';
       s+='<text class="lab" text-anchor="end" x="'+(W-m.r-6)+'" y="'+ly.toFixed(1)+'">FI number '+compact(P.goal)+'</text>';
     }else if(showNeed){   /* no solid line: the FI number is named where the gold curve ends, in the black above it */
       s+='<text class="lab" text-anchor="end" x="'+(W-m.r-6)+'" y="'+(gy-10).toFixed(1)+'">FI number '+compact(P.goal)+'</text>';
@@ -1947,7 +1917,7 @@ function drawChartTo(o){
     var G=function(c){return svg.querySelector(c)};
     G('.hv').style.display='';
     G('.hvl').setAttribute('x1',x);G('.hvl').setAttribute('x2',x);
-    G('.hvb').setAttribute('cx',x);G('.hvb').setAttribute('cy',Y(row.bal));
+    G('.hvb').setAttribute('cx',x);G('.hvb').setAttribute('cy',Math.max(m.t,Y(row.bal)));   /* the dot stops at the plot's top edge; the words below give the true balance */
     tip.innerHTML='<b>Age '+row.age+' · '+row.year+'</b><div><span>Balance</span>'+money(row.bal)+'</div><div><span>Contributions</span>'+money(row.contrib)+'</div><div><span>Growth</span>'+money(row.growth)+'</div>'
       +(showNeed?'<div><span>At the needed pace</span>'+money(row.balN)+'</div>':'');
     tip.hidden=false;
@@ -1962,10 +1932,10 @@ function drawChartTo(o){
   }
 }
 var CH1={pfx:'',wrap:'chartWrap',tip:'tip',P:function(){return LAST},S:S,full:true,need:true,pace:function(){return !!CTX1.touched},place:function(){}};
-var CH2={pfx:'c2-',wrap:'c2-chartWrap',tip:'c2-tip',P:function(){return LAST2},S:S2,full:true,need:false,layers:true,place:function(){}};
+var CH2={pfx:'c2-',wrap:'c2-chartWrap',tip:'c2-tip',P:function(){return LAST2},S:S2,need:false,layers:true,place:function(){}};
 function drawChart(){drawChartTo(CH1)}
 [CH1,CH2].forEach(function(o){
-  $('#'+o.pfx+'zoomTog').addEventListener('click',function(){o.full=!o.full;drawChartTo(o)});
+  if(!o.layers) $('#'+o.pfx+'zoomTog').addEventListener('click',function(){o.full=!o.full;drawChartTo(o)});   /* the full calculator's chart is locked: no zoom */
   if(window.ResizeObserver) new ResizeObserver(function(){drawChartTo(o);o.place()}).observe($('#'+o.wrap));
 });
 if(window.matchMedia) try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){drawChartTo(CH1);drawChartTo(CH2)})}catch(e){}
