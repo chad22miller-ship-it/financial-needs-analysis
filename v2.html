@@ -682,6 +682,10 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
 </style>
 <div class="bgfx" id="bgfx" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i></div>
 <style id="fn-css">
+/* each of the four cards has a button that opens the questionnaire on that topic (Chad 11-27) */
+.step{display:flex;flex-direction:column;align-items:flex-start}
+.step .step-cta{margin-top:auto}
+.step span:not(.no){margin-bottom:14px}
 /* the tax card is one explainer box, then the button to the full tax tool (Chad 11-27) */
 .tx-explain{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 24px;display:grid;gap:14px;max-width:820px}
 .tx-explain p{margin:0;color:var(--ink-2);font-size:15.5px;line-height:1.55}
@@ -1038,10 +1042,10 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
       <h3 class="steps-h" id="recapH">Where a Financial Needs Analysis comes in</h3>
       <p class="steps-p">Yearly spending is often the hard part to pin down. A Financial Needs Analysis looks at the whole picture together. From there it could illustrate an FI number and a monthly amount that might help reach it.</p>
       <ol class="steps">
-        <li class="step"><span class="no">1</span><b>Your budget</b><span>What you spend each month now, and what you might want to spend later. <button class="linkbtn" type="button" data-open="lm" data-topic="budget">Need a budget?</button></span></li>
-        <li class="step"><span class="no">2</span><b>Your retirement</b><span>When you might stop working, and which income, like Social Security or a pension, could help cover it.</span></li>
-        <li class="step"><span class="no">3</span><b>Your time and savings</b><span>How many years there could be, what you have invested so far, and what you might add each month.</span></li>
-        <li class="step"><span class="no">4</span><b>An FI number</b><span>A number you could aim for, and a monthly amount that might help reach it.</span></li>
+        <li class="step"><span class="no">1</span><b>Your budget</b><span>What you spend each month now, and what you might want to spend later.</span><button class="btn btn-ghost btn-sm step-cta" type="button" data-open="lm" data-topic="budget">Help me build a budget →</button></li>
+        <li class="step"><span class="no">2</span><b>Your retirement</b><span>When you might stop working, and which income, like Social Security or a pension, could help cover it.</span><button class="btn btn-ghost btn-sm step-cta" type="button" data-open="lm" data-topic="plan">Talk through my retirement →</button></li>
+        <li class="step"><span class="no">3</span><b>Your time and savings</b><span>How many years there could be, what you have invested so far, and what you might add each month.</span><button class="btn btn-ghost btn-sm step-cta" type="button" data-open="lm" data-topic="invest">Talk about my savings →</button></li>
+        <li class="step"><span class="no">4</span><b>An FI number</b><span>A number you could aim for, and a monthly amount that might help reach it.</span><button class="btn btn-ghost btn-sm step-cta" type="button" data-open="lm" data-topic="plan">Talk about my FI number →</button></li>
       </ol>
     </section>
 
@@ -2046,7 +2050,6 @@ function consentText(){return $('#consentLabel').textContent.replace(/\s+/g,' ')
 function termsText(){return $('#termsLabel').textContent.replace(/\s+/g,' ').trim()}
 function setErr(id,msg){$('#'+id).textContent=msg||'';return !!msg}
 function enterTool(a,fromGate){
-  if($('#lpFi')) lpStep(4);
   a.terms=CONFIG.termsVersion;   /* only reached after the terms were agreed to (a saved session older than these terms goes back to the gate) */
   ACCESS=a;
   $('#gate').hidden=true;$('#locked').hidden=false;$('#tool').classList.remove('is-locked');CH1.place();CH2.place();
