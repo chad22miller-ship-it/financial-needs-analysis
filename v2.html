@@ -611,7 +611,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
 .lp-q h2{font:700 clamp(19px,2.3vw,24px)/1.25 var(--serif);color:var(--white);margin:0;text-wrap:balance}
 .lp-q h2 + .lp-opts{margin-bottom:8px}
 .lp-opts{display:grid;gap:10px}
-.lp-opts.a5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.lp-opts.a7{grid-template-columns:repeat(7,minmax(0,1fr))}
 .lp-opts.a4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .lp-opt{border:1.5px solid var(--line-2);background:var(--well);border-radius:16px;padding:14px 6px;cursor:pointer;display:grid;gap:4px;justify-items:center;transition:transform .25s var(--ease-spring),border-color .2s ease,background .2s ease}
 .lp-opt:hover{transform:translateY(-3px);border-color:var(--gold)}
@@ -624,7 +624,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
 .lp-s{margin:0;color:var(--ink-2);font-size:15.5px;max-width:50ch}
 .lp-s b{color:var(--white);font-weight:600;font-variant-numeric:tabular-nums}
 .lp-out .btn{margin-top:8px}
-@media (max-width:620px){.lp-q{padding:18px}.lp-opts.a5{grid-template-columns:repeat(3,minmax(0,1fr))}.lp-opts.a4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.lp-q{padding:18px}.lp-opts.a7{grid-template-columns:repeat(4,minmax(0,1fr))}.lp-opts.a4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .lp-faq{padding:48px 0 30px;border-top:1px solid var(--line-2);margin-top:26px}
 .lp-faq .eyebrow{color:var(--accent-text)}
 .lp-faq>h2{font:700 clamp(26px,3.3vw,36px)/1.15 var(--serif);margin:8px 0 8px;text-wrap:balance}
@@ -687,12 +687,14 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
       <h1 id="lpH">What do you want retirement to <em>look like?</em></h1>
       <div class="lp-q">
         <h2 id="lpAgeH">How old are you now?</h2>
-        <div class="lp-opts a5" role="group" aria-labelledby="lpAgeH">
-          <button class="lp-opt" type="button" data-age="25" aria-pressed="false"><b>20s</b><span>about 25</span></button>
-          <button class="lp-opt" type="button" data-age="35" aria-pressed="false"><b>30s</b><span>about 35</span></button>
-          <button class="lp-opt" type="button" data-age="45" aria-pressed="false"><b>40s</b><span>about 45</span></button>
-          <button class="lp-opt" type="button" data-age="55" aria-pressed="false"><b>50s</b><span>about 55</span></button>
-          <button class="lp-opt" type="button" data-age="62" aria-pressed="false"><b>60s</b><span>about 62</span></button>
+        <div class="lp-opts a7" role="group" aria-labelledby="lpAgeH">
+          <button class="lp-opt" type="button" data-age="25" aria-pressed="false"><b>25</b><span>years old</span></button>
+          <button class="lp-opt" type="button" data-age="35" aria-pressed="false"><b>35</b><span>years old</span></button>
+          <button class="lp-opt" type="button" data-age="40" aria-pressed="false"><b>40</b><span>years old</span></button>
+          <button class="lp-opt" type="button" data-age="45" aria-pressed="false"><b>45</b><span>years old</span></button>
+          <button class="lp-opt" type="button" data-age="50" aria-pressed="false"><b>50</b><span>years old</span></button>
+          <button class="lp-opt" type="button" data-age="55" aria-pressed="false"><b>55</b><span>years old</span></button>
+          <button class="lp-opt" type="button" data-age="60" aria-pressed="false"><b>60</b><span>years old</span></button>
         </div>
         <h2 id="lpSpendH">How much would you like to spend each month in retirement?</h2>
         <div class="lp-opts a4" role="group" aria-labelledby="lpSpendH">
