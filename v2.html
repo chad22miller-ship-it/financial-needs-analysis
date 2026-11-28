@@ -682,6 +682,20 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
 </style>
 <div class="bgfx" id="bgfx" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i></div>
 <style id="fn-css">
+/* the two questions the page answers, and the plain answer lines (Chad 11-28) */
+.twoq{list-style:none;margin:18px 0;padding:0;display:grid;gap:14px;max-width:58ch}
+.twoq li{display:grid;gap:3px;padding-left:16px;border-left:2px solid var(--gold);min-width:0}
+.twoq li b{font:700 clamp(18px,1.9vw,21px)/1.25 var(--serif);color:var(--white)}
+.twoq li span{font-size:15.5px;line-height:1.55;color:var(--ink-2)}
+.twoq li strong{color:var(--white);font-weight:600}
+.ans{margin:16px 0 0;padding:14px 18px;border-left:3px solid var(--gold);background:color-mix(in srgb,var(--surface) 88%,transparent);border-radius:4px;max-width:72ch;text-align:left;display:grid;gap:6px}
+.ans:empty{display:none}
+.ans .ans-q{margin:0;font:700 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-text)}
+.ans .ans-a{margin:0;font:700 clamp(18px,2.1vw,23px)/1.35 var(--serif);color:var(--white);max-width:none}
+.ans .ans-a b{color:var(--gold-bright);font-variant-numeric:tabular-nums}
+.ans .ans-n{margin:0;font-size:13.5px;line-height:1.5;color:var(--ink-3);max-width:none}
+.s1-in .ans,.step2-head .ans{margin-left:auto;margin-right:auto}
+.calc2-head + .ans{margin-bottom:18px}
 .lp-lead{margin:0;max-width:58ch;color:var(--ink-2);font-size:clamp(16px,1.4vw,18px);line-height:1.55;text-wrap:pretty}
 .lp-lead b{color:var(--white);font-weight:600}
 .hello{max-width:760px;margin:0 auto 34px;padding-bottom:30px;border-bottom:1px solid var(--line-2);text-align:center;display:grid;gap:12px;justify-items:center}
@@ -780,8 +794,8 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
     </header>
 
     <section class="lp" aria-labelledby="lpH">
-      <h1 id="lpH"><span id="lpHi">What</span> do you want retirement to <em>look like?</em></h1>
-      <p class="lp-lead">Most people save for retirement without ever knowing what they're saving toward. This calculator finds your <b>FI number</b>, the amount that could pay for the life you want without a paycheck. Answer three quick questions and you'll see yours.</p>
+      <h1 id="lpH"><span id="lpHi">When</span> can you <em>retire?</em></h1>
+      <p class="lp-lead">If you've ever wondered whether you'll have enough, you're not alone. This calculator finds your <b>FI number</b>, which means the amount that, if you have it saved and invested, could pay for the life you want without you having to work. Answer three quick questions and you'll see yours.</p>
       <div class="lp-q">
         <ol class="lp-steps" id="lpSteps">
           <li><button class="lp-tab" type="button" data-lp-tab="1"><b>1</b><span>Your age</span></button></li>
@@ -860,9 +874,9 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
       <div class="s1-in">
         <div class="hello">
           <h2 id="helloH">You just did what most people never do.</h2>
-          <p>You put a number on retirement, and now you have something real to aim at and not a guess. Your answers are filled in below so you can fine tune them, and then Step 2 shows a monthly amount that might help you get there. It's all hypothetical, so think of it as a starting point and not a promise.</p>
+          <p>You put a number on the day work becomes optional, so now you have something real to aim at and not a guess. Next you'll see one monthly amount that might help you get there, and about what age your savings could reach it. It's all hypothetical, so think of it as a starting point and not a promise.</p>
         </div>
-        <p class="step-k">Step 1</p>
+        <p class="step-k">Step 1 · How much do I need?</p>
         <h3 class="step-h" id="needH">What you could need</h3>
         <p class="step-p">Start with your age, when you might retire and what you would like to spend each month.</p>
         <div id="fieldsNeed" class="fgrid"></div>
@@ -882,8 +896,8 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
         <h3 id="nextH">Now that you know your FI number</h3>
         <p>Knowing the number is the start, and here's how the rest could go.</p>
         <ol>
-          <li><b>See how you could get there</b><span>Step 2 is right below, and it shows what your savings could grow to and a monthly amount that might close the gap.</span></li>
-          <li><b>Look at what taxes could do</b><span>The kind of account you use could change how much you keep, and the tax estimator shows a hypothetical side by side.</span></li>
+          <li><b>See what it could take</b><span>Step 2 is right below, and it shows one monthly amount that might help you reach your number.</span></li>
+          <li><b>See when you could get there</b><span>The full calculator adds what you already have, and shows about what age your savings could reach it.</span></li>
           <li><b>Talk it through</b><span>Send me your illustration and we can go over it together, by email or a call, whichever you like.</span></li>
         </ol>
         <button class="btn btn-gold" type="button" data-open="lm" data-topic="plan">Talk about my next steps →</button>
@@ -943,9 +957,10 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
     <div id="locked" hidden>
     <div class="steps2">
       <div class="step2-head">
-        <p class="step-k">Step 2</p>
+        <p class="step-k">Step 2 · What do I need to do to get there?</p>
         <h3 class="step-h" id="howH">How you could get there</h3>
         <p class="step-p">What it could take to reach that illustrated amount. From here on the FI number is shown in future dollars, raised for inflation to your retirement age, so it can be compared with what your savings could grow to.</p>
+        <div class="ans" id="getAns" aria-live="polite"></div>
       </div>
 
       <div class="viz">
@@ -987,11 +1002,12 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
 
       <div class="calc2" id="calc2">
         <div class="calc2-head">
-          <p class="step-k">The full calculator</p>
+          <p class="step-k">The full calculator · When can I retire?</p>
           <h3 class="step-h">Current illustration</h3>
           <p class="step-p">Where the numbers could land at your retirement age if you keep saving what you save now, and how the balance could build year by year.</p>
           <p class="step-p" data-phone>You can change the FI assumptions (age, retirement age and monthly spending) above the chart, and what you save, the interest rate and the other assumptions on the left. Everything starts filled in to match the FI number above, and the boxes and the chart update as you change it.</p>
         </div>
+        <div class="ans" id="whenAns" aria-live="polite"></div>
         <div class="tiles">
           <div class="tile"><div class="k">Time horizon</div><div class="v" id="c2-t1v"></div><div class="s" id="c2-t1s"></div></div>
           <div class="tile"><div class="k">Illustrated contributions</div><div class="v" id="c2-t2v"></div><div class="s" id="c2-t2s"></div></div>
@@ -1122,16 +1138,16 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
       <div class="toolrow">
         <span class="toolmark" aria-hidden="true"><svg><use href="#i-tax"/></svg></span>
         <div class="tooltxt">
-          <h2 class="tool-t" id="toolH">Account types: how the same money could grow</h2>
-          <p class="tool-d">A hypothetical side-by-side of taxable, tax-deferred and tax-exempt accounts.</p>
+          <h2 class="tool-t" id="toolH">While you save: which account could grow your money the most</h2>
+          <p class="tool-d">For the years you are putting money in. A hypothetical side by side of the same savings in a taxable, a tax-deferred and a tax-exempt account.</p>
         </div>
         <a class="btn btn-gold toollink" href="accounts.html" aria-describedby="toolH">Open the tool →</a>
       </div>
       <div class="toolrow">
         <span class="toolmark" aria-hidden="true"><svg><use href="#i-steps"/></svg></span>
         <div class="tooltxt">
-          <h2 class="tool-t" id="toolH2">Tax picture: how money you take out could be taxed</h2>
-          <p class="tool-d">A hypothetical look at a 401(k) or IRA, a taxable account and a Roth, with capital gains and required withdrawals explained.</p>
+          <h2 class="tool-t" id="toolH2">When you take it out: what taxes could take</h2>
+          <p class="tool-d">For the years you are living on it. A hypothetical look at how a withdrawal could be taxed from a 401(k) or IRA, a taxable account and a Roth, with capital gains and required withdrawals explained.</p>
         </div>
         <a class="btn btn-gold toollink" href="taxes.html" aria-describedby="toolH2">Open the tool →</a>
       </div>
@@ -1678,10 +1694,36 @@ function fillTableTo(o){
       +(o.need?'<td>'+(P.goal>0&&P.needed>0?money(r.balN):'—')+'</td>':'')+'</tr>';
   }).join('');
 }
+/* "When can I retire?": the first age at which the savings, at the pace entered, would reach the FI number for that age
+   (the spending is raised for inflation each year, the same way project() does it for the retirement age). */
+function whenAge(s){
+  var need=Math.max(0,s.income-s.other);if(!(need>0)) return {k:'covered'};
+  if(!(s.savings>0)&&!(s.contribution>0)) return {k:'empty'};
+  var j=s.rate/1200,inf=1+(s.inflation==null?CONFIG.inflation:s.inflation/100),a,m,g,bal;
+  for(a=s.age;a<=100;a++){m=(a-s.age)*12;g=Math.pow(1+j,m);bal=j===0?s.savings+s.contribution*m:s.savings*g+s.contribution*(g-1)/j;
+    if(bal>=need*12*Math.pow(inf,a-s.age)/CONFIG.withdrawal) return {k:'age',age:a}}
+  return {k:'never'};
+}
+function paintGetAns(P){   /* Step 2's answer: one monthly amount, from the first calculator (it starts from zero at its fixed rate) */
+  var el=$('#getAns');if(!el) return;
+  el.innerHTML=P.goal>0&&P.needed>0&&P.yrs>0?'<p class="ans-q">What do I need to do to get there?</p><p class="ans-a">In this illustration, putting away about <b>'+money(P.needed)+' a month</b> from now to age '+S.retire+' could reach your FI number.</p><p class="ans-n">Hypothetical, not a prediction. It starts from zero and assumes '+S.rate+'% a year, and it ignores taxes and fees. The full calculator below lets you add what you already have. Actual results will differ and are not guaranteed.</p>':'';
+}
+function paintWhenAns(){   /* the full calculator's answer: about what age the savings could reach the number */
+  var el=$('#whenAns');if(!el) return;
+  var w=whenAge(S2),a,d,note='<p class="ans-n">Hypothetical, not a prediction. It assumes '+S2.rate+'% a year and '+S2.inflation+'% inflation, and it ignores taxes and fees. Actual results will differ and are not guaranteed.</p>';
+  if(w.k==='covered'){el.innerHTML='<p class="ans-q">When can I retire?</p><p class="ans-a">In this illustration, other income would already cover the spending, so no savings goal would be needed.</p>';return}
+  if(w.k==='empty'){el.innerHTML='<p class="ans-q">When can I retire?</p><p class="ans-a">Add what you save each month and what you have invested so far, and you\'ll see about what age your savings could reach your FI number.</p>';return}
+  if(w.k==='never'){el.innerHTML='<p class="ans-q">When can I retire?</p><p class="ans-a">At this pace, your savings might not reach your FI number by age 100. A bigger monthly amount, more time or a lower spending target could change that, so try moving the sliders.</p>'+note;return}
+  d=w.age-S2.retire;
+  a=w.age<=S2.age?'In this illustration, what you have invested so far could already reach your FI number.'
+    :'At this pace, your savings could reach your FI number around <b>age '+w.age+'</b>.'+(d===0?' That is the age you picked.':(d<0?' That is '+(-d)+(d===-1?' year':' years')+' before the age you picked.':' That is '+d+(d===1?' year':' years')+' after the age you picked, and a bigger monthly amount could move it closer.'));
+  el.innerHTML='<p class="ans-q">When can I retire?</p><p class="ans-a">'+a+'</p>'+note;
+}
 function render(){   /* calculator 1: Step 1 gives the FI number, Step 2 the tiles and the chart */
   var P=project(S);LAST=P;
   var inflF=Math.pow(1+S.inflation/100,P.yrs),goalNow=P.goal/inflF;   /* the same FI number before inflation is added: it does not change with the retirement age */
   $('#needNum').textContent=money(goalNow);
+  paintGetAns(P);
   paintHero(goalNow,P);
   paintFn(goalNow,P,true);
   $('#needFut').innerHTML=P.goal>0&&P.yrs>0&&S.inflation>0?'Prices tend to rise. At about '+S.inflation+'% a year, that same FI number could be about <b>'+money(P.goal)+'</b> in future dollars by age '+S.retire+'.':'';
@@ -1731,6 +1773,7 @@ function render2(){   /* calculator 2: the full, all-in-one calculator, with its
   if(!$('#c2-pane-table').hidden) fillTableTo(CH2);
   if(!$('#tool').hidden) drawChartTo(CH2);
   first2=false;
+  paintWhenAns();
   renderTax(P);
   updateBar();
 }
@@ -2120,7 +2163,7 @@ function consentText(){return $('#consentLabel').textContent.replace(/\s+/g,' ')
 function termsText(){return $('#termsLabel').textContent.replace(/\s+/g,' ').trim()}
 function setErr(id,msg){$('#'+id).textContent=msg||'';return !!msg}
 function firstName(n){n=String(n||'').trim().split(/\s+/)[0]||'';n=n.slice(0,24);return n.charAt(0).toUpperCase()+n.slice(1)}   /* the first word of the name they signed in with, for the greeting */
-function paintHi(n){var f=firstName(n);$('#lpHi').textContent=f?f+', what':'What';$('#helloH').textContent=f?f+', you just did what most people never do.':'You just did what most people never do.'}
+function paintHi(n){var f=firstName(n);$('#lpHi').textContent=f?f+', when':'When';$('#helloH').textContent=f?f+', you just did what most people never do.':'You just did what most people never do.'}
 function enterTool(a,fromGate){
   a.terms=CONFIG.termsVersion;   /* only reached after the terms were agreed to (a saved session older than these terms goes back to the gate) */
   ACCESS=a;
