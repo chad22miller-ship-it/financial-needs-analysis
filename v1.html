@@ -601,6 +601,31 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
 @media (max-width:700px){.intro{padding:28px 0 26px;margin-bottom:18px}.intro h1{font-size:34px}}
 </style>
 <style id="fn-css">
+/* pinned numbers under the header, and the scroll progress bar across the top (Chad 11-28) */
+.spro{position:fixed;left:0;right:0;top:0;height:3px;z-index:40;pointer-events:none}
+.spro i{display:block;height:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#9A7621,#FFF0B0 55%,#D6B052)}
+.pin{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--top-h,64px));z-index:19;display:flex;align-items:stretch;margin:0;background:var(--bg-glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);border-bottom:1px solid var(--line-2)}
+.pin[hidden]{display:none}
+.pin-i{flex:1 1 0;min-width:0;display:flex;align-items:baseline;gap:10px;padding:11px 16px;border:0;border-left:1px solid var(--line);border-radius:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pin-i:first-child{border-left:0;padding-left:2px}
+.pin-i small{flex:none;font:600 11.5px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
+.pin-i b{min-width:0;font:800 17px/1.2 var(--sans);color:var(--white);font-variant-numeric:tabular-nums}
+.pin-i[data-pin="fi"] b{color:var(--gold-bright)}
+.pin-i:hover b{text-decoration:underline;text-underline-offset:3px}
+.pin-i:focus-visible{outline:2px solid var(--gold-bright);outline-offset:-2px}
+.pin-tag{align-self:center;flex:none;margin-left:12px;padding:4px 9px;border:1px solid var(--line-2);border-radius:999px;font:600 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+@media (max-width:900px){.pin-i{flex-direction:column;align-items:flex-start;gap:2px;padding:8px 12px}.pin-i b{font-size:16px}}
+@media (max-width:700px){
+  .pin{margin:0 -16px;padding:0 8px;flex-wrap:wrap}
+  .pin-i{padding:7px 8px}
+  .pin-i:first-child{padding-left:8px}
+  .pin-i small{font-size:9.5px;letter-spacing:.06em}
+  .pin-i b{font-size:14px;line-height:1.15}
+  .pin-tag{flex:1 0 100%;align-self:auto;margin:-3px 0 0;padding:0 8px 5px;border:0;border-radius:0;text-align:right;font-size:9px}   /* a small line inside the strip, so it never sits on the page text */
+}
+@media (prefers-reduced-motion:no-preference){.pin{animation:pinIn .3s ease both}}
+@keyframes pinIn{from{opacity:0}to{opacity:1}}
+.lb-cap.lb-solo{font:600 14px/1.3 var(--sans);letter-spacing:0;color:var(--ink-2)}
 /* three cards a row, and the second row for what the calculator cannot see (Chad 11-28) */
 .steps.steps3{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:820px){.steps.steps3{grid-template-columns:minmax(0,1fr)}}
@@ -732,6 +757,12 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.28)}
       <div class="who"><span id="whoName"></span><button class="linkbtn" id="notYou" type="button">Not you?</button></div>
       <button class="btn btn-primary btn-sm" type="button" data-open="lm">Learn More</button>
     </header>
+    <div class="pin" id="pin" role="group" aria-label="Your numbers so far" hidden>
+      <button class="pin-i" type="button" data-pin="fi"><small>FI number</small><b id="pinFi"></b></button>
+      <button class="pin-i" type="button" data-pin="mo"><small>Monthly amount</small><b id="pinMo"></b></button>
+      <button class="pin-i" type="button" data-pin="age"><small>Could get there</small><b id="pinAge"></b></button>
+      <span class="pin-tag">Hypothetical</span>
+    </div>
 
     <section class="intro">
       <svg class="intro-curves" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g id="introCurves"></g></svg>
@@ -1601,9 +1632,45 @@ function render2(){   /* calculator 2: the full, all-in-one calculator, with its
   updateBar();
 }
 /* the phone's live bar (hidden on a wide screen): the FI number from the first calculator, savings and income from the full one */
+/* ===== the pinned numbers and the scroll progress bar (Chad 11-28) =====
+   The strip sits under the header once there is an FI number to show: the FI number as the page headlines it, the monthly amount from
+   Step 2 and the age from the full calculator. Before sign-in (Version 2, after the reveal) only the FI number shows; the other two say
+   "Sign in to see" and lead to the sign-in, so nothing the visitor has not opened leaks out. Each value jumps to the section that explains it. */
+function pinOpen(){return !!ACCESS}
+function pinMeasure(){var t=$('.top'),tool=$('#tool');if(t&&tool) tool.style.setProperty('--top-h',t.offsetHeight+'px')}
+function pinOff(){var t=$('.top'),p=$('#pin');return (t?t.offsetHeight:0)+(p&&!p.hidden?p.offsetHeight:0)+18}   /* how far below the top an anchored scroll must land */
+window.__fnaOff=pinOff;
+function paintPin(){
+  var el=$('#pin');if(!el||!LAST) return;   /* the first calculator is enough: before sign-in on Version 2 the full one has not been drawn yet */
+  var show=pinOpen();el.hidden=!show;pinMeasure();
+  if(!show) return;
+  var P=LAST,fi=P.goal,locked=!ACCESS,w=whenAge(S2);
+  $('#pinFi').textContent=money(fi);
+  $('#pinMo').textContent=locked?'Sign in to see':(!(P.goal>0)?'Covered':(!(P.yrs>0)?'Now':money(P.needed)+'/mo'));
+  $('#pinAge').textContent=locked?'Sign in to see':(w.k==='covered'?'Covered':(w.k==='empty'?'Add your savings':(w.k==='never'?'Not by 100':(w.age<=S2.age?'Already there':'Around age '+w.age))));
+}
+function pinGo(sel){
+  var el=$(sel);if(!el) return;
+  window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+window.scrollY-pinOff()),behavior:REDUCED?'auto':'smooth'});
+}
+function wirePin(){
+  $$('#pin [data-pin]').forEach(function(b){b.addEventListener('click',function(){
+    var k=b.getAttribute('data-pin');
+    pinGo(!ACCESS?(k==='fi'?'.step1':'#gate'):(k==='fi'?'.step1':(k==='mo'?'.steps2':'#calc2')));
+  })});
+  var bar=document.createElement('div');bar.className='spro';bar.setAttribute('aria-hidden','true');bar.innerHTML='<i></i>';document.body.appendChild(bar);
+  var fill=bar.firstChild,tk=false;
+  function prog(){tk=false;var d=document.documentElement,max=d.scrollHeight-window.innerHeight;fill.style.transform='scaleX('+(max>0?Math.min(1,Math.max(0,window.scrollY/max)):0).toFixed(4)+')'}
+  function ask(){if(!tk){tk=true;requestAnimationFrame(prog)}}
+  window.addEventListener('scroll',ask,{passive:true});
+  window.addEventListener('resize',function(){pinMeasure();ask()});
+  if(window.ResizeObserver){var ro=new ResizeObserver(function(){pinMeasure();ask()});ro.observe(document.body);var t=$('.top');if(t) ro.observe(t)}
+  pinMeasure();prog();paintPin();
+}
+/* the phone's bottom bar keeps its Learn More button; its three numbers moved to the strip at the top so they are not shown twice */
+function liveBarSolo(){var main=document.getElementById('lbMain');if(main&&!main.firstChild){var s=document.createElement('span');s.className='lb-cap lb-solo';s.textContent='Want to talk it through?';main.appendChild(s)}}
 function updateBar(){
-  if(!LAST||!LAST2) return;
-  liveBar('Your illustration',[{l:'FI number',v:lbMoney(LAST.goal),k:'#F2C84B'},{l:'Savings at '+S2.retire,v:lbMoney(LAST2.fv),k:'#EDEBE6'},{l:'Income',v:lbMoney(LAST2.income)+'/mo',k:'#D8405C'}]);
+  paintPin();liveBarSolo();
 }
 /* taxes on the full calculator's income: its illustrated monthly income (today's dollars) x 12, taken out in one year with no other income,
    taxed three ways with the 2026 IRS figures (the same engine as the tax picture page). A simplified look, shown on this card only. */
@@ -2215,10 +2282,10 @@ function paintFn(shown,P,today){   /* "See the math" shows only while there is a
   var sb=$('#seeMath');if(sb) sb.hidden=!(P.goal>0);
 }
 function wireFn(){
-  function showMath(){var m=$('#needCalc');if(!m||m.hidden||!m.getBoundingClientRect().height) return;window.scrollTo(0,Math.max(0,m.getBoundingClientRect().top+window.scrollY-110));m.classList.remove('flash');void m.offsetWidth;m.classList.add('flash')}
+  function showMath(){var m=$('#needCalc');if(!m||m.hidden||!m.getBoundingClientRect().height) return;window.scrollTo(0,Math.max(0,m.getBoundingClientRect().top+window.scrollY-pinOff()-10));m.classList.remove('flash');void m.offsetWidth;m.classList.add('flash')}
   ['seeMath','lpMath'].forEach(function(id){var b=$('#'+id);if(b) b.addEventListener('click',showMath)});
 }
-wireFn();buildFields();wireFields(CTX1);wireFields(CTX2);buildTopics();wireTabs(CH1);wireTabs(CH2);wireReveal(CH1);wireReveal(CH2);wireGate();wireLearnMore();wireNeed();wireReport();wireFx();renderFootContact();wireBooking();
+wireFn();buildFields();wireFields(CTX1);wireFields(CTX2);buildTopics();wireTabs(CH1);wireTabs(CH2);wireReveal(CH1);wireReveal(CH2);wireGate();wireLearnMore();wireNeed();wireReport();wireFx();renderFootContact();wireBooking();wirePin();
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){CH1.place();CH2.place()});
 var sr=document.createElement('p');sr.id='srSum';sr.className='sr';sr.setAttribute('aria-live','polite');document.body.appendChild(sr);
 var saved=null;
@@ -2349,7 +2416,7 @@ html[data-jl="1"] .jr-stop[data-k="end"] .jr-cap b,html[data-jl="1"] .jr-stop[da
   }
   ol.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[data-go]');if(!b) return;
     var el=document.querySelector(b.getAttribute('data-go'));if(!el) return;
-    window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+window.scrollY-90),behavior:REDUCED?'auto':'smooth'})});
+    window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+window.scrollY-(window.__fnaOff?window.__fnaOff():90)),behavior:REDUCED?'auto':'smooth'})});
   document.documentElement.setAttribute('data-jl','1');draw(true);
   if(window.ResizeObserver) new ResizeObserver(function(){draw(false)}).observe(box.parentNode);else window.addEventListener('resize',function(){draw(false)});
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){lastKey='';draw(false)});   /* the labels are measured, so place them again once the real fonts are in */
