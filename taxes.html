@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>
-/* Tax Picture: a third tool on the same setup as the Financial Needs Analysis calculator and the Account Types tool (same gate, header, sheets, motion).
+/* Tax Picture: a third tool on the same setup as the FI Number Calculator and the Account Types tool (same gate, header, sheets, motion).
    Matte black, hairline rules, one card (the controls). The outputs are plain: a sentence, a chart, a table. */
 :root{
   color-scheme:dark;
@@ -449,6 +449,69 @@ table.ref{margin-top:2px}
 
 <noscript><p style="padding:24px;font:16px system-ui">This tool needs JavaScript turned on.</p></noscript>
 
+<style id="bgfx-css">
+/* Scroll-reactive ground (Chad 11-27: "not boring black", "background change as you scroll"): one fixed layer behind the page.
+   --sp runs 0 to 1 as the page scrolls and --mid peaks half way down: burgundy at the top, gold through the middle, deep burgundy at the bottom. */
+.bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--bg);--sp:0;--mid:0}
+.bgfx i{position:absolute;inset:-12%;display:block;will-change:transform,opacity}
+.bgfx .a{background:radial-gradient(46% 42% at 16% 14%,rgba(132,34,62,.66),transparent 72%);transform:translate3d(calc(var(--sp)*34vw),calc(var(--sp)*26vh),0);opacity:calc(1 - var(--sp)*.5)}
+.bgfx .b{background:radial-gradient(40% 38% at 86% 56%,rgba(196,152,52,.36),transparent 70%);transform:translate3d(0,calc((.5 - var(--sp))*44vh),0);opacity:calc(.12 + var(--mid)*.88)}
+.bgfx .c{background:radial-gradient(64% 46% at 50% 106%,rgba(110,24,48,.78),transparent 72%);opacity:var(--sp)}
+.card,.tile,.step{background:color-mix(in srgb,var(--surface) 86%,transparent)}
+
+.lic{font-size:12.5px;line-height:1.5;color:var(--ink-3);margin:0;max-width:72ch}
+.pii-note{margin:0 0 6px}
+</style>
+<style id="slider-css">
+/* Sliders (Chad 11-28): a gold fill and a squared gold foil handle on every slider. This sheet comes after the page's own slider rules. */
+input[type=range],.cfields input[type=range],.shell>.scenario input[type=range]{height:34px}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;border:1px solid var(--line-2);background:linear-gradient(to right,#9A7621 0,#F2C84B var(--pct),var(--well) var(--pct))}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;border:1px solid var(--line-2);background:var(--well)}
+input[type=range]::-moz-range-progress{height:8px;border-radius:4px;background:linear-gradient(to right,#9A7621,#F2C84B)}
+input[type=range]::-webkit-slider-thumb{width:22px!important;height:30px!important;margin-top:-12px!important;border-radius:4px;background:var(--metal);background-size:180% 100%;border:2px solid var(--on-gold);box-shadow:0 0 0 1px var(--gold-bright),0 6px 14px rgba(0,0,0,.6)}
+input[type=range]::-moz-range-thumb{width:18px!important;height:26px!important;border-radius:4px;background:var(--metal);border:2px solid var(--on-gold);box-shadow:0 0 0 1px var(--gold-bright),0 6px 14px rgba(0,0,0,.6)}
+input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 1px var(--gold-bright),0 0 0 5px var(--focus-ring)}
+input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 1px var(--gold-bright),0 0 0 5px var(--focus-ring)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.06)}
+input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
+.ticks{left:11px;right:11px;top:27px}
+.tick.on{background:#C99A2E}
+</style>
+<style id="tap-css">
+/* phones: every tap target is at least 44px tall (the independent phone check, 11-28). Only hit areas grow; text and the sliders' track keep their size. */
+@media (max-width:760px){
+  .btn,.pin-i,.tab,.seg button{min-height:44px}
+  .x{width:44px;height:44px}
+  input[type=range],.cfields input[type=range],.shell>.scenario input[type=range]{height:44px!important}   /* a taller hit area; the track and handle are drawn the same size */
+  .zoomtog{display:inline-flex;align-items:center;min-height:44px}
+  details summary{padding-block:12px}
+  .consent label{min-height:44px}
+  .check{min-height:44px}
+  .foot .links a,.foot .links .linkbtn,a.back{display:inline-flex;align-items:center;min-height:44px}
+  .saved-money input{align-self:stretch}
+  .num input{min-height:44px}   /* the number boxes beside the sliders */
+}
+</style>
+<style id="pair-css">
+/* One primary, one text link (Chad 11-28): wherever two actions sit side by side, exactly one is the filled button and it is on the left.
+   The other action is a plain text link with an arrow. Booking, when it is in the pair, is the filled one. */
+.pair{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
+.btn-link{appearance:none;-webkit-appearance:none;background:none;border:0;border-radius:4px;margin:0;padding:10px 2px;min-height:44px;
+  display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:16px;line-height:1.2;color:var(--ink);
+  text-decoration:none;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn-link .arw{display:inline-block;transition:transform .18s ease}
+.btn-link:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.btn-link:hover .arw{transform:translateX(3px)}
+.btn-link.is-back:hover .arw{transform:translateX(-3px)}   /* a way back points back */
+.btn-link:focus-visible{outline:2px solid var(--focus,#C9A44C);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.btn-link .arw{transition:none}}
+/* a pair that cannot share one line (set by the small script at the end of the page): the filled button goes full width on top, the link sits under it on the left */
+.pair.stacked{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:4px}
+.pair.stacked>.btn{width:100%}
+.pair.stacked>.btn-link{align-self:flex-start}
+</style>
+
+<div class="bgfx" id="bgfx" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i></div>
 <div class="wrap" id="app">
   <div class="ribbon" id="ribbon" hidden>Preview mode: sign-ups and requests are not being saved yet.</div>
 
@@ -483,21 +546,22 @@ table.ref{margin-top:2px}
         <div class="hp" aria-hidden="true"><label for="g-hp">Leave this empty</label><input id="g-hp" name="website" type="text" tabindex="-1" autocomplete="off"></div>
         <div>
           <div class="consent">
-            <input type="checkbox" id="g-consent" aria-describedby="e-consent">
-            <label for="g-consent" id="consentLabel"></label>
-          </div>
-          <p class="err" id="e-consent" role="alert"></p>
-        </div>
-        <div>
-          <div class="consent">
             <input type="checkbox" id="g-terms" aria-describedby="e-terms">
             <label for="g-terms" id="termsLabel">I have read and agree to the <a href="terms.html" target="_blank" rel="noopener">Terms and Conditions and Privacy Policy</a> (<a href="terms.pdf" download>download a copy</a>).</label>
           </div>
           <p class="err" id="e-terms" role="alert"></p>
         </div>
+        <div>
+          <div class="consent">
+            <input type="checkbox" id="g-consent" aria-describedby="e-consent">
+            <label for="g-consent" id="consentLabel"></label>
+          </div>
+          <p class="err" id="e-consent" role="alert"></p>
+        </div>
         <p class="err" id="e-form" role="alert"></p>
         <button class="btn btn-primary" id="gateBtn" type="submit">Open the tool →</button>
-        <p class="fine">We save your name, your email and the time you agreed, so you receive what you asked for. You can opt out at any time. This tool is an educational illustration, not financial, tax, legal or investment advice.</p>
+        <p class="fine">We save your name, your email, the time you agreed and which boxes you ticked. You get the report you ask for whether or not the optional email box is ticked, and you can opt out at any time. This tool is an educational illustration, not financial, tax, legal or investment advice. <a href="terms.html#privacy" target="_blank" rel="noopener">Privacy</a></p>
+        <p class="fine lic" data-license>Chad Miller is a licensed Florida insurance agent. He is not a registered investment adviser or broker, and this site does not give investment, tax or legal advice.</p>
       </form>
     </div>
   </main>
@@ -507,7 +571,7 @@ table.ref{margin-top:2px}
     <header class="top">
       <div class="brand">
         <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#brand"/></svg>
-        <div><b>Financial Needs Analysis</b><small id="brandSub">Tax picture</small></div>
+        <div><b>FI Number Calculator</b><small id="brandSub">Tax picture</small></div>
       </div>
       <div class="sp"></div>
       <div class="who"><span id="whoName"></span><button class="linkbtn" id="notYou" type="button">Not you?</button></div>
@@ -515,7 +579,7 @@ table.ref{margin-top:2px}
     </header>
 
     <section class="intro">
-      <a class="back" href="index.html">← Financial Needs Analysis calculator</a>
+      <a class="back" href="index.html">← FI Number Calculator</a>
       <p class="eyebrow">Tax picture</p>
       <h1>How money you take out could be taxed</h1>
       <p>This hypothetical illustration shows how taking money out of a 401(k) or IRA, a taxable account and a Roth account could be taxed in 2026, using the federal figures the IRS published. Change the amount, your other income and your filing status to see how the picture might move. It is a teaching tool, not tax advice.</p>
@@ -580,6 +644,7 @@ table.ref{margin-top:2px}
           <p class="eyebrow" id="verdictEy">In this illustration</p>
           <p class="v-line" id="verdict"></p>
           <p class="v-sub" id="verdictSub"></p>
+          <p class="fine lic" data-license>Chad Miller is a licensed Florida insurance agent. He is not a registered investment adviser or broker, and this site does not give investment, tax or legal advice.</p>
         </section>
 
         <section class="osec" aria-labelledby="picksH">
@@ -691,8 +756,10 @@ table.ref{margin-top:2px}
 
     <footer class="foot">
       <p>For education and illustration only. This is not financial, tax, legal or investment advice, and it does not recommend any product. Results are hypothetical and use the assumptions listed under "How this is calculated". Actual taxes depend on your whole situation and the law in the year you file.</p>
+      <p class="lic" data-license>Chad Miller is a licensed Florida insurance agent. He is not a registered investment adviser or broker, and this site does not give investment, tax or legal advice.</p>
+      <p>This site is for adults 18 and over.</p>
       <p class="contactline" id="footContact" hidden></p>
-      <div class="links"><a href="index.html">← Financial Needs Analysis calculator</a><a href="accounts.html">Account types</a><span id="optLine"><button class="linkbtn" id="optOpen" type="button">Opt out of emails</button></span><a href="terms.html" target="_blank" rel="noopener">Terms and Privacy Policy</a><a href="terms.pdf" download>Download (PDF)</a></div>
+      <div class="links"><a href="index.html">← FI Number Calculator</a><a href="accounts.html">Account types</a><span id="optLine"><button class="linkbtn" id="optOpen" type="button">Opt out of emails</button></span><a href="terms.html" target="_blank" rel="noopener">Terms and Privacy Policy</a><a href="terms.html#privacy" target="_blank" rel="noopener">Privacy</a><a href="terms.pdf" download>Download (PDF)</a></div>
     </footer>
 
     <button class="btn btn-primary fab" type="button" data-open="lm">Learn More →</button>
@@ -719,7 +786,7 @@ table.ref{margin-top:2px}
           <p class="fine">Adding a number means you're OK with a call about this request.</p>
           <p class="err" id="lm-phone-e" role="alert"></p>
         </div>
-        <div class="fld"><label for="lm-msg">Anything else? (optional)</label><textarea class="inp" id="lm-msg" maxlength="600"></textarea></div>
+        <div class="fld"><label for="lm-msg">Anything else? (optional)</label><p class="fine pii-note" id="lm-msg-pii">Please do not enter Social Security numbers, account numbers or health details.</p><textarea class="inp" id="lm-msg" maxlength="600" aria-describedby="lm-msg-pii"></textarea></div>
         <label hidden><input type="checkbox" id="lm-report"><span>Also email me a copy of my report</span></label><!-- hidden on this page: this tool never emails a report, and sendReport is always false -->
         <p class="err" id="lm-err" role="alert"></p>
         <button class="btn btn-primary" id="lmBtn" type="submit">Send my request</button>
@@ -741,9 +808,9 @@ table.ref{margin-top:2px}
         <h2 id="ooTitle">Stop emails?</h2>
         <p class="lead">We'll stop emailing <b id="ooEmail"></b>. You can keep using the calculator.</p>
         <p class="err" id="ooErr" role="alert"></p>
-        <div class="row">
+        <div class="row pair">
           <button class="btn btn-primary" id="ooYes" type="button">Yes, opt me out</button>
-          <button class="btn btn-ghost" type="button" data-close="oo">Keep emails</button>
+          <button class="btn-link" type="button" data-close="oo">Keep emails <span class="arw" aria-hidden="true">→</span></button>
         </div>
       </div>
       <div id="ooDone" hidden style="display:grid;gap:14px">
@@ -760,11 +827,12 @@ table.ref{margin-top:2px}
 
 /* ================= SETTINGS: the only part you edit (the same block, with the same values, as the calculator) ================= */
 var CONFIG={
-  senderName:"",            /* your name, used in the consent line. Empty = "the person who shared this tool" */
-  contact:{name:"Chad Miller",phone:"(385) 520-3988",email:"the1moneymanager@gmail.com",bookingUrl:""},   /* shown after someone taps Learn More, and in the page footer */
+  senderName:"Chad Miller",            /* your name, used in the consent line. Empty = "the person who shared this tool" */
+  contact:{name:"Chad Miller",phone:"(385) 520-3988",email:"the1moneymanager@gmail.com",bookingUrl:"https://tidycal.com/chad-miller/60-minute-meeting-1jxz4je"},   /* shown after someone taps Learn More, and in the page footer */
+  license:{name:"Chad Miller",state:"Florida",type:"insurance agent",number:""},   /* LICENSED AGENT LINE (Fla. Stat. 626.9541(1)(ff)): type the license number between the quotes and it appears in every disclosure line. Empty = no number shown */
   leadEndpoint:"https://script.google.com/macros/s/AKfycbwQCv3kMhZSdTBq3SF8Bge2Q9Np03jN3n7Qu3M2srtiFE48VpR8FkIbbStouUiCybrsTg/exec",          /* where sign-ups, requests and opt-outs are POSTed. Empty = preview mode (nothing saved) */
-  consentVersion:"2026-11-14",
-  termsVersion:"2026-11-16.1",   /* the Terms and Conditions and Privacy Policy in terms.html: bump this when they change, and everyone agrees again */
+  consentVersion:"2026-11-28",
+  termsVersion:"2026-11-28",   /* the Terms and Conditions and Privacy Policy in terms.html: bump this when they change, and everyone agrees again */
   inflation:0.03,           /* not used by this tool; kept so both pages share one settings block */
   withdrawal:0.04           /* not used by this tool; kept so both pages share one settings block */
 };
@@ -789,8 +857,20 @@ var store={
 };
 var KEY='fna.access.v1';   /* the same key as the calculator, so a visitor who signed in there is not asked again on the same site */
 function getSource(){
-  try{var q=new URLSearchParams(location.search);var v=q.get('ref')||q.get('src')||q.get('k')||'';return v.replace(/[^\w\-]/g,'').slice(0,40)}catch(e){return ''}
+  /* split test (Chad 11-27): every sign-up and request carries the page version the visitor was given, after any ref code: "ig-abv2", or "abv1" alone */
+  var ab='';try{var st=localStorage.getItem('fna.ab');if(!ab&&(st==='1'||st==='2')) ab=st}catch(e){}
+  var tag=ab?'abv'+ab:'';
+  try{var q=new URLSearchParams(location.search);var v=(q.get('ref')||q.get('src')||q.get('k')||'').replace(/[^\w\-]/g,'').slice(0,34);return v&&tag?v+'-'+tag:(v||tag)}catch(e){return tag}
 }
+
+/* ================= the licensed agent line (Fla. Stat. 626.9541(1)(ff); Rule 69B-215.235): built from CONFIG.license, shown wherever a [data-license] element sits ================= */
+function licenseText(){
+  var L=CONFIG.license||{},n=String(L.number||'').trim();
+  return (L.name||'Chad Miller')+' is a licensed '+(L.state||'Florida')+' '+(L.type||'insurance agent')+(n?', license #'+n:'')
+    +'. He is not a registered investment adviser or broker, and this site does not give investment, tax or legal advice.';
+}
+function paintLicense(root){$$('[data-license]',root).forEach(function(p){p.textContent=licenseText()})}
+function licenseNode(){var p=document.createElement('p');p.className='fine lic';p.setAttribute('data-license','');p.textContent=licenseText();return p}
 
 /* ================= sending: the one place data leaves the page ================= */
 function sendLead(payload){
@@ -1069,15 +1149,15 @@ function fillTable(){
   function row(label,fn,cls){return '<tr'+(cls?' class="'+cls+'"':'')+'><th scope="row">'+label+'</th>'+cells(fn)+'</tr>'}
   var h=row('Money taken out',function(a){return money(R[a].amount)})
    +row('Counted as taxable income',function(a){return money(R[a].counted)})
-   +row('Covered by the standard deduction',function(a){return R[a].counted>0?money(R[a].coveredByStd):'—'})
+   +row('Covered by the standard deduction',function(a){return R[a].counted>0?money(R[a].coveredByStd):'$0'})
    +row('Federal income tax',function(a){return money(R.v[a].fed)})
    +row('Extra 3.8% on investment income',function(a){return money(R.v[a].niit)});
   if(AGEBAND==='early') h+=row('Extra 10% for taking it out early',function(a){return money(R.v[a].early)});
   if(S.state>0) h+=row('State tax (rough)',function(a){return money(R.v[a].state)});
   h+=row('Total tax',function(a){return money(R.v[a].total)},'em')
    +row('You could keep',function(a){return money(R.v[a].keep)})
-   +row('Tax as a share of what comes out',function(a){return R[a].amount>0?pct(R.v[a].eff):'—'})
-   +row('Tax on the next dollar (about)',function(a){return R[a].next!=null&&R[a].amount>=0?pct(R[a].next,0):'—'});
+   +row('Tax as a share of what comes out',function(a){return R[a].amount>0?pct(R.v[a].eff):'n/a'})
+   +row('Tax on the next dollar (about)',function(a){return R[a].next!=null&&R[a].amount>=0?pct(R[a].next,0):'n/a'});
   $('#tbody').innerHTML=h;
   $('#tblCap').textContent='Hypothetical 2026 federal figures for '+taxFacts(STATUS).label.toLowerCase()+', with '+money(S.other)+' of other income';
 }
@@ -1343,7 +1423,7 @@ function updateOpt(){
 }
 function wireGate(){
   var who=CONFIG.senderName?CONFIG.senderName:'the person who shared this tool';
-  $('#consentLabel').textContent='I consent to receive emails from '+who+' about my results, including a copy of my report, financial education and next steps. I understand I can opt out at any time.';
+  $('#consentLabel').textContent='Optional: I would also like to receive financial education, helpful resources and occasional updates by email from '+who+'. I can unsubscribe at any time.';
   $('#ribbon').hidden=!!CONFIG.leadEndpoint;
   $('#gateForm').addEventListener('submit',function(e){
     e.preventDefault();
@@ -1352,7 +1432,7 @@ function wireGate(){
     setErr('e-form','');
     var b1=setErr('e-name',name?'':'Enter your first name.');
     var b2=setErr('e-email',EMAIL_OK.test(email)?'':'Enter a valid email address, like name@example.com.');
-    var b3=setErr('e-consent',ok?'':'Tick the box to continue. We need your OK before we email you.');
+    var b3=false;   /* the email box is optional (2026-11-28): only the terms box is required */
     var b4=setErr('e-terms',tk?'':'Tick the box to continue. You need to agree to the Terms and Privacy Policy to use this.');
     if(b1){$('#g-name').focus();return}
     if(b2){$('#g-email').focus();return}
@@ -1366,7 +1446,7 @@ function wireGate(){
       enterTool(a);
     }
     if(hp){done();return}   /* a bot filled the hidden field: let it in, send nothing */
-    sendLead({type:'signup',name:name,email:email,consent:true,consentText:consentText(),consentVersion:CONFIG.consentVersion,terms:true,termsText:termsText(),termsVersion:CONFIG.termsVersion,source:getSource(),at:new Date().toISOString()})
+    sendLead({type:'signup',name:name,email:email,consent:ok,consentText:consentText(),consentVersion:CONFIG.consentVersion,terms:true,termsText:termsText(),termsVersion:CONFIG.termsVersion,formVersion:'taxes / terms '+CONFIG.termsVersion,source:getSource(),at:new Date().toISOString()})
       .then(function(r){
         if(!r.ok){btn.disabled=false;btn.textContent='Open the tool →';setErr('e-form',gateProblem(r));return}
         done();
@@ -1408,7 +1488,7 @@ function renderContact(){
   });
   if(c.bookingUrl){
     var a=document.createElement('a');a.href=c.bookingUrl;a.target='_blank';a.rel='noopener noreferrer';a.className='btn btn-gold';a.textContent='Pick a time →';
-    box.appendChild(a);
+    box.appendChild(a);box.appendChild(licenseNode());
   }
   box.hidden=!box.childNodes.length;
 }
@@ -1540,7 +1620,7 @@ function wireReveal(){
 }
 /* ================= start ================= */
 var PREFILLED=applyQuery();
-buildFields();wireFields();wireToggles();wireReveal();wireGate();wireLearnMore();wireFx();renderFootContact();
+buildFields();wireFields();wireToggles();wireReveal();wireGate();wireLearnMore();wireFx();renderFootContact();paintLicense();
 if(PREFILLED){
   chooseStatus(STATUS,true);chooseTerm(TERM,true);chooseAge(AGEBAND,true);
   var pn=$('#prefillNote');pn.textContent='Started from the numbers in the link you opened. Change anything you like.';pn.hidden=false;
@@ -1552,6 +1632,40 @@ var saved=null;
 try{saved=JSON.parse(store.get(KEY))}catch(e){}
 if(saved&&typeof saved.name==='string'&&typeof saved.email==='string'&&saved.name&&saved.email&&saved.terms===CONFIG.termsVersion) enterTool({name:saved.name,email:saved.email,optedOut:!!saved.optedOut});
 else{showGate();if(saved&&typeof saved.name==='string'&&typeof saved.email==='string'){$('#g-name').value=saved.name;$('#g-email').value=saved.email}}   /* new or changed terms: back to the gate, name and email filled in, both boxes to tick again */
+})();
+</script>
+<script>
+/* scroll-reactive ground: write --sp (0 to 1) and --mid onto the fixed layer only, so nothing else restyles */
+(function(){
+  var el=document.getElementById('bgfx');if(!el) return;
+  var tick=false;
+  function set(){
+    tick=false;
+    var max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
+    var p=Math.min(1,Math.max(0,window.scrollY/max));
+    el.style.setProperty('--sp',p.toFixed(4));el.style.setProperty('--mid',(1-Math.abs(2*p-1)).toFixed(4));
+  }
+  function ask(){if(!tick){tick=true;requestAnimationFrame(set)}}
+  window.addEventListener('scroll',ask,{passive:true});window.addEventListener('resize',ask);
+  if(window.ResizeObserver) new ResizeObserver(ask).observe(document.body);
+  set();
+})();
+</script>
+<script id="pair-js">
+/* One primary, one text link: when the two cannot share a line (a narrow phone, a long amount in the button), stack them. */
+(function(){
+  var pairs=[].slice.call(document.querySelectorAll('.pair'));if(!pairs.length) return;
+  function fit(g){
+    g.classList.remove('stacked');
+    var kids=[].filter.call(g.children,function(c){return c.getClientRects().length>0});
+    if(kids.length<2) return;
+    if(kids[kids.length-1].offsetTop>=kids[0].offsetTop+kids[0].offsetHeight-2) g.classList.add('stacked');   /* it wrapped: the link starts under the button */
+  }
+  function all(){pairs.forEach(fit)}
+  all();
+  window.addEventListener('resize',all);
+  if(window.ResizeObserver){var ro=new ResizeObserver(all);pairs.forEach(function(g){ro.observe(g);[].forEach.call(g.children,function(c){ro.observe(c)})})}
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(all);
 })();
 </script>
 </body></html>
