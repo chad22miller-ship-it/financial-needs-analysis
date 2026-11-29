@@ -321,6 +321,8 @@ details.how ul{margin:10px 0 0;padding-left:18px;display:grid;gap:6px}
 svg.chart{display:block;width:100%;height:auto;touch-action:pan-y;border-radius:14px}
 .ax{font:500 12px var(--sans);fill:var(--ink-2)}
 .lab{font:700 12.5px var(--sans);fill:url(#gt)}
+.lab.have-lab{fill:#FFFFFF}
+.lab.have-lab.in{fill:#121213}
 .lab.big{font-size:clamp(15px,2.2vw,22px);letter-spacing:-.01em;paint-order:stroke;stroke:var(--c-growth);stroke-width:6px;stroke-linejoin:round}
 .say{font-family:var(--sans);font-weight:600;fill:#F3EBDA;paint-order:stroke;stroke:var(--c-growth);stroke-width:5px;stroke-linejoin:round}
 .gl{stroke:rgba(236,235,232,.24);stroke-width:1}
@@ -2015,6 +2017,12 @@ function drawChartTo(o){
       var ly=Math.max(14,Y(Math.max(P.goal,rows[n].bal))-10);
       if(!showNeed) s+='<line class="goal gold dots fipath" x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+gy.toFixed(1)+'" y2="'+gy.toFixed(1)+'"/>';
       s+='<text class="lab" text-anchor="end" x="'+(W-m.r-6)+'" y="'+ly.toFixed(1)+'">FI number '+compact(P.goal)+'</text>';
+      /* Chad 11-29: the white area names its own projected number at its right end, the way the FI number does. It sits just above the white
+         (white text on the burgundy); when that would crowd the FI number label or run off the top, it goes just inside the white in dark text. */
+      var hv=rows[n].bal,hy=Y(Math.min(hv,yMax)),hyT=hy-9,hin=false;
+      if(hyT<m.t+14||Math.abs(hyT-ly)<18){hyT=Math.min(hy,Y(0))+19;hin=true}
+      if(hin&&hyT>Y(0)-5){hyT=Math.max(m.t+14,Math.min(hy-9,ly-18));hin=false}
+      s+='<text class="lab have-lab'+(hin?' in':'')+'" text-anchor="end" x="'+(W-m.r-6)+'" y="'+hyT.toFixed(1)+'">You could have '+compact(hv)+'</text>';
     }else if(showNeed){   /* no solid line: the FI number is named where the gold curve ends, in the black above it */
       s+='<text class="lab" text-anchor="end" x="'+(W-m.r-6)+'" y="'+(gy-10).toFixed(1)+'">FI number '+compact(P.goal)+'</text>';
     }else{
