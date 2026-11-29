@@ -412,7 +412,7 @@ html.pin-on{scroll-padding-top:calc(var(--pin-h,56px) + 12px)}
 .chartbox svg .path{fill:none;stroke:#E8C562;stroke-width:2.4;stroke-dasharray:7 5;stroke-linecap:round;stroke-linejoin:round}
 .chartbox svg text.lab{fill:#F2C84B;font-weight:800;paint-order:stroke;stroke:#000;stroke-width:4px;stroke-linejoin:round}
 .chartbox svg text.lab.have-lab{fill:#FFFFFF;stroke:none}   /* Chad 11-29: the white area's own number, white on the burgundy */
-.chartbox svg text.lab.have-lab.in{fill:#121213}   /* or dark, just inside the white */
+.chartbox svg text.lab.have-lab.in{fill:#121213;paint-order:stroke;stroke:#F6F4F0;stroke-width:4px;stroke-linejoin:round}   /* or dark, just inside the white */
 
 /* compliance (Chad 11-28): the compact growth rate chooser, the slider label, the agent line, the free text note */
 .rpick{display:grid;gap:8px;margin-top:22px;max-width:520px;min-width:0}
@@ -912,6 +912,7 @@ function drawChart(P){
   var hv=bal[n],hy=Y(Math.min(hv,yMax)),hyT=hy-9,hin=false;
   if(hyT<m.t+14||Math.abs(hyT-ly)<18){hyT=Math.min(hy,Y(0))+19;hin=true}
   if(hin&&hyT>Y(0)-5){hyT=Math.max(m.t+14,Math.min(hy-9,ly-18));hin=false}
+  if(Math.abs(hyT-ly)<18){hyT=ly+18;hin=hyT-10>hy}   /* never on the FI number label: just under it (in the white when the white reaches there) */
   s+='<text class="lab have-lab'+(hin?' in':'')+'" id="chartHave" text-anchor="end" x="'+(W-m.r-6)+'" y="'+hyT.toFixed(1)+'">You could have '+lab(hv)+'</text>';
   svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.innerHTML=s;
   /* the words for screen readers carry the true balance, not the one the plot cuts off */
