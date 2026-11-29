@@ -474,7 +474,7 @@ html.calm .ringw .fill{transition:stroke-dasharray 1.2s cubic-bezier(.2,.7,.2,1)
 .chartbox svg .way{fill:none;stroke:#E8C562;stroke-width:2.4;stroke-dasharray:7 5;stroke-linecap:round;stroke-linejoin:round}
 .chartbox svg text.goal-t{fill:#F2C84B;font-weight:800}
 .chartbox svg text.goal-t.have-lab{fill:#FFFFFF}   /* Chad 11-29: the white area's own number, white on the burgundy */
-.chartbox svg text.goal-t.have-lab.in{fill:#121213}   /* or dark, just inside the white */
+.chartbox svg text.goal-t.have-lab.in{fill:#121213;paint-order:stroke;stroke:#F6F4F0;stroke-width:4px;stroke-linejoin:round}   /* or dark, just inside the white */
 /* the assumptions, always in view, as one joined strip */
 .asm{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line-2);border:1px solid var(--line-2);border-radius:4px;overflow:hidden}
 .asm li{background:var(--panel);padding:clamp(16px,2.2vw,22px);display:grid;gap:8px;align-content:start;min-width:0}
@@ -1341,6 +1341,7 @@ function drawChart(P){
   var hv=bal[n],hy=Y(Math.min(hv,yMax)),hyT=hy-9,hin=false;
   if(hyT<m.t+14||Math.abs(hyT-ly)<18){hyT=Math.min(hy,Y(0))+19;hin=true}
   if(hin&&hyT>Y(0)-5){hyT=Math.max(m.t+14,Math.min(hy-9,ly-18));hin=false}
+  if(Math.abs(hyT-ly)<18){hyT=ly+18;hin=hyT-10>hy}   /* never on the FI number label: just under it (in the white when the white reaches there) */
   s+='<text class="goal-t have-lab'+(hin?' in':'')+'" id="chartHave" text-anchor="end" x="'+(W-m.r-6)+'" y="'+hyT.toFixed(1)+'">You could have '+compact(hv)+'</text>';
   svg.setAttribute('viewBox','0 0 '+W+' '+H);
   svg.setAttribute('aria-label','In this illustration, your invested money could grow from '+money(S.saved)+' at age '+S.age+(S.add>0?', with '+money(S.add)+' a month added,':'')+' to '+money(bal[n])+' at age '+(S.age+n)+'. The FI number is '+money(goal)
