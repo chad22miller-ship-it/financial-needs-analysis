@@ -1347,7 +1347,7 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
         <div class="tiles">
           <div class="tile"><div class="k">Time horizon</div><div class="v" id="c2-t1v"></div><div class="s" id="c2-t1s"></div></div>
           <div class="tile"><div class="k">Illustrated contributions</div><div class="v" id="c2-t2v"></div><div class="s" id="c2-t2s"></div></div>
-          <div class="tile"><div class="k">Illustrated growth</div><div class="v" id="c2-t3v"></div><div class="s" id="c2-t3s"></div></div>
+          <div class="tile"><div class="k">Illustrated total</div><div class="v" id="c2-t3v"></div><div class="s" id="c2-t3s"></div></div>
           <div class="tile"><div class="k">Illustrated income</div><div class="v" id="c2-t4v"></div><div class="s" id="c2-t4s"></div></div>
         </div>
         <div class="c2-chart viz">
@@ -2137,8 +2137,9 @@ function render2(){   /* calculator 2: the full, all-in-one calculator, with its
   $('#c2-t1s').textContent='Age '+S.age+' to '+S.retire;
   $('#c2-t2v').textContent=money(P.contributed);
   $('#c2-t2s').textContent='Includes '+money(S.savings)+' invested so far';
-  $('#c2-t3v').textContent=money(P.growth);
-  $('#c2-t3s').textContent=(P.fv>0?Math.round(P.growth/P.fv*100):0)+'% of the illustrated total';
+  /* Chad 11-29: this tile shows the TOTAL at the retirement age (what the income tile takes 4% of), not the growth alone, which read like the total */
+  $('#c2-t3v').textContent=money(P.fv);
+  $('#c2-t3s').textContent='At age '+S.retire+': '+money(P.contributed)+' put in plus '+money(P.growth)+' of growth';
   /* Chad 11-28: the FI number is shown WITH inflation everywhere, so the income tile is in the same dollars (age S.retire), not today's */
   var inc2=Math.pow(1+S.inflation/100,P.yrs);
   $('#c2-t4v').textContent=money(P.income*inc2)+'/mo';
