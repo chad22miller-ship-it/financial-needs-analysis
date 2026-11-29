@@ -65,6 +65,8 @@ h1,h2,.brand b,.topic .t{font-variant-numeric:lining-nums}
 .inp{width:100%;background:var(--well);border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;font-size:16px;color:var(--ink)}
 .inp:focus{outline:none;border-color:var(--focus);box-shadow:0 0 0 4px var(--focus-ring)}
 textarea.inp{resize:vertical;min-height:92px}
+.req{color:var(--danger);font-weight:700;margin-left:3px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .err{color:var(--danger);font-size:13px;margin:0}
 .err:empty{display:none}
 .consent{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--well);border:1.5px solid var(--line);border-radius:14px;padding:14px}
@@ -918,21 +920,14 @@ input[type=range]:active::-moz-range-thumb{transform:scale(1.06)}
         <div class="hp" aria-hidden="true"><label for="g-hp">Leave this empty</label><input id="g-hp" name="website" type="text" tabindex="-1" autocomplete="off"></div>
         <div>
           <div class="consent">
-            <input type="checkbox" id="g-terms" aria-describedby="e-terms">
-            <label for="g-terms" id="termsLabel">I have read and agree to the <a href="terms.html" target="_blank" rel="noopener">Terms and Conditions and Privacy Policy</a> (<a href="terms.pdf" download>download a copy</a>).</label>
+            <input type="checkbox" id="g-terms" aria-describedby="e-terms" aria-required="true">
+            <label for="g-terms" id="termsLabel">I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms and Conditions and Privacy Policy</a> (<a href="terms.pdf" download>download a copy</a>), and to receive financial education, helpful resources and occasional updates by email from Chad Miller. I can unsubscribe at any time.<span class="req" aria-hidden="true">*</span><span class="sr-only"> (required)</span></label>
           </div>
           <p class="err" id="e-terms" role="alert"></p>
         </div>
-        <div>
-          <div class="consent">
-            <input type="checkbox" id="g-consent" aria-describedby="e-consent">
-            <label for="g-consent" id="consentLabel"></label>
-          </div>
-          <p class="err" id="e-consent" role="alert"></p>
-        </div>
         <p class="err" id="e-form" role="alert"></p>
         <button class="btn btn-primary" id="gateBtn" type="submit">Open my calculator →</button>
-        <p class="fine">We save your name, your email, the time you agreed and which boxes you ticked. You get the report you ask for whether or not the optional email box is ticked, and you can opt out at any time. This tool is an educational illustration with hypothetical results, not financial, tax, legal or investment advice. <a href="terms.html#privacy" target="_blank" rel="noopener">Privacy</a></p>
+        <p class="fine">We save your name, your email, the time you agreed and the wording you agreed to. You can unsubscribe from emails at any time and keep using the tools. This tool is an educational illustration with hypothetical results, not financial, tax, legal or investment advice. <a href="terms.html#privacy" target="_blank" rel="noopener">Privacy</a></p>
         <p class="fine lic" data-license>Chad Miller is a licensed Florida insurance agent. He is not a registered investment adviser or broker, and this site does not give investment, tax or legal advice.</p>
       </form>
     </div>
@@ -1310,8 +1305,8 @@ var CONFIG={
   contact:{name:"Chad Miller",phone:"(385) 520-3988",email:"the1moneymanager@gmail.com",bookingUrl:"https://tidycal.com/chad-miller/60-minute-meeting-1jxz4je"},   /* shown after someone taps Learn More, and in the page footer */
   license:{name:"Chad Miller",state:"Florida",type:"insurance agent",number:""},   /* LICENSED AGENT LINE (Fla. Stat. 626.9541(1)(ff)): type the license number between the quotes and it appears in every disclosure line. Empty = no number shown */
   leadEndpoint:"https://script.google.com/macros/s/AKfycbwQCv3kMhZSdTBq3SF8Bge2Q9Np03jN3n7Qu3M2srtiFE48VpR8FkIbbStouUiCybrsTg/exec",          /* where sign-ups, requests and opt-outs are POSTed. Empty = preview mode (nothing saved) */
-  consentVersion:"2026-11-28",
-  termsVersion:"2026-11-28",   /* the Terms and Conditions and Privacy Policy in terms.html: bump this when they change, and everyone agrees again */
+  consentVersion:"2026-11-29",
+  termsVersion:"2026-11-29",   /* the Terms and Conditions and Privacy Policy in terms.html: bump this when they change, and everyone agrees again */
   inflation:0.03,
   withdrawal:0.04
 };
@@ -2242,7 +2237,7 @@ function requestProblem(r){
   if(c==='server') return "We're busy for a moment. Please try again in a minute.";
   return "We couldn't send that just now"+(r&&r.net?" ("+r.net+")":"")+". Check your connection and try again.";
 }
-function consentText(){return $('#consentLabel').textContent.replace(/\s+/g,' ').trim()}
+function consentText(){return $('#termsLabel').textContent.replace(/\s+/g,' ').trim()}
 function termsText(){return $('#termsLabel').textContent.replace(/\s+/g,' ').trim()}
 function setErr(id,msg){$('#'+id).textContent=msg||'';return !!msg}
 function firstName(n){n=String(n||'').trim().split(/\s+/)[0]||'';n=n.slice(0,24);return n.charAt(0).toUpperCase()+n.slice(1)}   /* the first word of the name they signed in with, for the greeting */
@@ -2267,20 +2262,18 @@ function updateOpt(){
 }
 function wireGate(){
   var who=CONFIG.senderName?CONFIG.senderName:'the person who shared this tool';
-  $('#consentLabel').textContent='Optional: I would also like to receive financial education, helpful resources and occasional updates by email from '+who+'. I can unsubscribe at any time.';
   $('#ribbon').hidden=!!CONFIG.leadEndpoint;
   $('#gateForm').addEventListener('submit',function(e){
     e.preventDefault();
     var name=$('#g-name').value.trim().replace(/\s+/g,' '),email=$('#g-email').value.trim().toLowerCase();
-    var ok=$('#g-consent').checked,tk=$('#g-terms').checked,hp=$('#g-hp').value;
+    var ok=$('#g-terms').checked,tk=$('#g-terms').checked,hp=$('#g-hp').value;
     setErr('e-form','');
     var b1=setErr('e-name',name?'':'Enter your first name.');
     var b2=setErr('e-email',EMAIL_OK.test(email)?'':'Enter a valid email address, like name@example.com.');
-    var b3=false;   /* the email box is optional (2026-11-28): only the terms box is required */
-    var b4=setErr('e-terms',tk?'':'Tick the box to continue. You need to agree to the Terms and Privacy Policy to use this.');
+    var b3=false;   /* one required box (Chad 2026-11-29): the terms and the emails are agreed together, so b4 covers both */
+    var b4=setErr('e-terms',tk?'':'Tick the box to continue. You need to agree to the Terms and Privacy Policy and to emails to use this.');
     if(b1){$('#g-name').focus();return}
     if(b2){$('#g-email').focus();return}
-    if(b3){$('#g-consent').focus();return}
     if(b4){$('#g-terms').focus();return}
     var btn=$('#gateBtn');btn.disabled=true;btn.textContent='Saving…';
     function done(){
@@ -2297,7 +2290,7 @@ function wireGate(){
       });
   });
   $('#notYou').addEventListener('click',function(){
-    store.del(KEY);$('#g-name').value='';$('#g-email').value='';$('#g-consent').checked=false;$('#g-terms').checked=false;showGate();
+    store.del(KEY);$('#g-name').value='';$('#g-email').value='';$('#g-terms').checked=false;showGate();
   });
   $('#ooYes').addEventListener('click',function(){
     var b=$('#ooYes');b.disabled=true;$('#ooErr').textContent='';
