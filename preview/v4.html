@@ -1,0 +1,1931 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>FI Number Calculator, Version 4</title><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><div style="position:absolute;top:0;left:0;right:0;z-index:45;background:linear-gradient(115deg,#5A400E 0%,#9A7621 13%,#D6B052 27%,#FFF0B0 40%,#E3BF5E 50%,#A8832A 64%,#EBCB73 80%,#6A4C12 100%);color:#14100A;font:600 13px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center;padding:8px 14px">Preview mode: sign-ups and requests are not being saved.</div><meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,700&family=Manrope:wght@400;500;600;700;800&display=swap">
+<script>(function(){try{var d=document.documentElement,m=window.matchMedia;if(!m||m('(prefers-reduced-motion: reduce)').matches||!m('(min-height:560px)').matches) return;d.classList.add('mo');if(!m('(min-width:1024px) and (min-height:560px), (min-width:821px) and (min-height:560px) and (pointer:fine)').matches) d.classList.add('ph')}catch(e){}})();</script>
+<style>
+/* Layout: one column that reads like a worked answer. Hero with gold growth curves and no navigation, the same four tap box as Version 2,
+   the two answers (when, with a gold arc for progress, and one monthly amount), then the sign-in that unlocks the chart. Flat squared panels and joined
+   selector strips (the "Dial" look), matte black, burgundy for weight, gold for the pick and the one button to press. */
+:root{
+  color-scheme:dark;
+  --bg:#0B0B0C; --panel:#111112; --cell:#1A1A1C; --well:#1D1D1F; --line:#2B2B2F; --line-2:#3A3A3F;
+  --ink:#ECEBE8; --ink-2:#B6B5B1; --ink-3:#8E8E93; --white:#F6F4F0;
+  --burgundy:#5B1427; --burgundy-hi:#8A2640;
+  --gold:#A8832E; --gold-bright:#F2C84B; --on-gold:#14100A; --danger:#F08A9B;
+  --metal:linear-gradient(115deg,#5A400E 0%,#9A7621 13%,#D6B052 27%,#FFF0B0 40%,#E3BF5E 50%,#A8832A 64%,#EBCB73 80%,#6A4C12 100%);
+  --serif:'Playfair Display','Iowan Old Style',Georgia,serif;
+  --sans:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans)}
+.in{max-width:920px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,p{margin:0}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold-bright);outline-offset:3px;border-radius:4px}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.eyebrow{font:700 12px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-bright)}
+.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:4px;padding:16px 28px;font:700 16px/1 var(--sans);cursor:pointer;text-decoration:none;white-space:nowrap;transition:background-position .7s ease,background .2s ease}
+.btn-gold{background:var(--metal);background-size:220% 100%;color:var(--on-gold);box-shadow:inset 0 1px 0 rgba(255,244,196,.6)}
+.btn-gold:hover{background-position:100% 50%}
+.btn-line{background:transparent;color:var(--ink);border:1px solid var(--line-2)}
+.btn-line:hover{background:var(--cell)}
+/* a pair of actions: one filled button on the left, the other a plain text link with an arrow on the right */
+.btn-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:13px 2px;border:0;border-radius:4px;background:none;color:var(--white);font:700 16px/1 var(--sans);text-decoration:none;white-space:nowrap;cursor:pointer}
+.btn-link .arw{display:inline-block;transition:transform .2s ease}
+.btn-link:hover{text-decoration:underline;text-underline-offset:5px}
+.btn-link:hover .arw{transform:translateX(3px)}
+.btn-link:focus-visible{outline:3px solid var(--gold-bright);outline-offset:3px}
+.acts.duo{gap:8px 22px}
+.mo #top .btn-link{min-height:60px}   /* the opening card starts scaled down, and the link keeps 44px of tap height even then */
+.acts.duo.stack{flex-direction:column;align-items:stretch;gap:4px;width:100%;justify-self:stretch}
+.acts.duo.stack .btn-gold{width:100%}
+.acts.duo.stack .btn-link{align-self:flex-start}
+.linkbtn{background:none;border:0;padding:0;color:var(--gold-bright);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:14.5px}
+
+/* 1. hero: no navigation, gold growth curves behind the words */
+.hero{position:relative;overflow:hidden;margin-top:calc(-1 * env(safe-area-inset-top,0px));border-bottom:1px solid var(--line)}
+.hero svg.curves{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero svg.curves path{fill:none;stroke:#D8B45A;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.hero-card::after{content:"";position:absolute;inset:0;background:radial-gradient(62% 84% at 24% 46%,rgba(11,11,12,.86),rgba(11,11,12,.34) 62%,transparent 100%);pointer-events:none}
+.hero .in{position:relative;z-index:1;padding-block:calc(env(safe-area-inset-top,0px) + clamp(56px,9vw,112px)) clamp(48px,7vw,88px);display:grid;gap:24px;justify-items:start}
+.hero h1{font:700 clamp(36px,6.2vw,70px)/1.06 var(--serif);letter-spacing:-.015em;color:var(--white);max-width:15ch;text-wrap:balance}
+/* the two questions the page answers, as a pair */
+.qs{list-style:none;margin:0;padding:0;width:100%;max-width:860px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;counter-reset:q}
+.qs li{counter-increment:q;background:rgba(17,17,18,.86);border:1px solid var(--line-2);border-radius:6px;padding:20px;display:grid;gap:8px;align-content:start;min-width:0}
+.qs li::before{content:counter(q);width:28px;height:28px;border-radius:3px;display:grid;place-items:center;background:var(--burgundy);border:1px solid var(--burgundy-hi);color:var(--gold-bright);font:800 13.5px/1 var(--sans)}
+.qs li b{font:700 clamp(21px,2.4vw,26px)/1.2 var(--serif);color:var(--white)}
+.qs li span{font-size:15.5px;color:var(--ink-2)}
+.qs li span strong{color:var(--white);font-weight:600}
+@media (max-width:720px){.qs{grid-template-columns:minmax(0,1fr)}}
+.hero-fut{justify-self:center;max-width:60ch;margin:6px auto 0;padding-top:20px;border-top:1px solid var(--gold-bright);text-align:center;text-wrap:balance;color:var(--ink);font-size:clamp(16px,1.4vw,18px);line-height:1.55}   /* centered (Chad 11-28) */
+
+/* sections */
+.sec{padding-block:clamp(44px,6.5vw,80px)}
+.sec + .sec{border-top:1px solid var(--line)}
+.sec-h{display:grid;gap:10px;margin-bottom:26px}
+.sec-h h2{font:700 clamp(26px,3.6vw,40px)/1.14 var(--serif);color:var(--white);text-wrap:balance}
+.sec-h p:last-child{color:var(--ink-2);max-width:60ch}
+.panel{background:var(--panel);border:1px solid var(--line-2);border-radius:6px;padding:clamp(18px,3vw,30px)}
+
+/* 3. the box: the same four steps as Version 2 (age, retirement age, monthly spending, the number), tabs you can click */
+.stepper{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line-2);border:1px solid var(--line-2);border-radius:4px;overflow:hidden}
+.stepper li{background:var(--cell);display:flex;min-width:0}
+.stepper button{flex:1;min-width:0;display:flex;gap:10px;align-items:center;padding:12px 14px;margin:0;border:0;border-radius:0;background:none;text-align:left;font:700 13.5px/1.2 var(--sans);color:var(--ink-3);cursor:pointer;transition:background .2s ease,color .2s ease}
+.stepper button:hover:not(:disabled){background:#242427;color:var(--ink)}
+.stepper button:focus-visible{outline:2px solid var(--gold-bright);outline-offset:-2px}
+.stepper button:disabled{cursor:default;opacity:.62}
+.stepper button b{flex:none;width:24px;height:24px;border-radius:3px;display:grid;place-items:center;background:var(--well);border:1px solid var(--line-2);font:800 12.5px/1 var(--sans)}
+.stepper button[aria-current=step]{color:var(--white)}
+.stepper button[aria-current=step] b{background:var(--metal);color:var(--on-gold);border-color:transparent}
+.stepper li.done button b{background:var(--burgundy);color:var(--gold-bright);border-color:var(--burgundy-hi)}
+.stepper span{min-width:0;overflow-wrap:break-word}
+@media (max-width:620px){.stepper{display:flex}.stepper li{flex:0 0 auto}.stepper li.cur{flex:1 1 auto}.stepper button{justify-content:center;padding:12px 13px}.stepper span{display:none}.stepper button[aria-current=step]{justify-content:flex-start}.stepper button[aria-current=step] span{display:block}}
+.step{text-align:center}
+.step h3{font:600 15.5px/1.4 var(--sans);color:var(--ink-2);margin-bottom:14px}
+.strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:1px;background:var(--line-2);border:1px solid var(--line-2);border-radius:4px;overflow:hidden}
+.strip button{border:0;background:var(--cell);padding:17px 4px;display:grid;gap:4px;justify-items:center;align-content:center;cursor:pointer;min-width:0;transition:background .2s ease}
+.strip button:hover:not(:disabled){background:#242427}
+.strip button:disabled{opacity:.35;cursor:not-allowed}
+.strip b{font:800 clamp(16px,1.7vw,21px)/1 var(--sans);color:var(--white)}
+.strip small{font-size:12.5px;color:var(--ink-3)}
+.strip [aria-pressed=true]{background:var(--metal);background-size:160% 100%}
+.strip [aria-pressed=true] b{color:var(--on-gold)}
+.strip [aria-pressed=true] small{color:#3D2E07}
+@media (max-width:620px){.strip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.step .acts{justify-content:center}
+.out{display:grid;gap:8px;justify-items:center}
+.out .fi-s{margin-top:0}
+/* the pace inputs, beside the answer they change */
+.pace{display:grid;gap:14px;margin-bottom:28px}
+.pace .fine{font-size:13.5px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:620px){.pair{grid-template-columns:minmax(0,1fr)}}
+.fld{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0}
+.fld label{font:600 14px/1.3 var(--sans);color:var(--ink-2)}
+.money{display:flex;align-items:center;gap:6px;background:var(--well);border:1px solid var(--line-2);border-radius:4px;padding:0 14px}
+.money:focus-within{border-color:var(--gold-bright)}
+.money span{color:var(--ink-3);font-weight:700}
+.money input{flex:1;min-width:0;border:0;background:transparent;padding:13px 0;font:700 18px/1 var(--sans);outline:none}
+.inp{width:100%;background:var(--well);border:1px solid var(--line-2);border-radius:4px;padding:13px 14px;font-size:16px}
+.inp:focus{outline:none;border-color:var(--gold-bright)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+.fi{font:800 clamp(44px,8vw,88px)/1.02 var(--sans);letter-spacing:-.035em;color:var(--white);overflow-wrap:anywhere}
+.fi-s{color:var(--ink-2);max-width:56ch;margin-top:8px}
+.fi-s b{color:var(--white);font-weight:600}
+.fi small{font:700 .3em/1 var(--sans);letter-spacing:0;color:var(--ink-2);white-space:nowrap}
+/* the two answers */
+.ans h2{max-width:24ch}
+.arc{margin-top:6px}
+
+/* 4. the small print under the number */
+.note{color:var(--ink-3);font-size:14px;max-width:62ch;margin-top:14px}
+
+/* 5. the arc */
+.arc{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,5vw,56px);align-items:center}
+.arc svg{width:100%;height:auto;display:block}
+.arc .track{fill:none;stroke:#2B2B2F;stroke-width:14}
+.arc .fill{fill:none;stroke:url(#arcg);stroke-width:14;stroke-linecap:butt}
+.arc text.big{font:800 46px var(--sans);fill:var(--white);letter-spacing:-.02em}
+.arc text.cap{font:600 12px var(--sans);fill:var(--ink-3);letter-spacing:.12em}
+.arc h3{font:700 clamp(22px,3vw,32px)/1.2 var(--serif);color:var(--white);text-wrap:balance}
+.arc p{color:var(--ink-2);margin-top:10px;max-width:50ch}
+.arc p b{color:var(--white);font-weight:600}
+@media (max-width:720px){.arc{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.arc svg{max-width:300px}}
+
+/* 6. sign-in that unlocks the chart */
+.unlock{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;align-items:stretch}
+@media (max-width:820px){.unlock{grid-template-columns:minmax(0,1fr)}}
+.gate{display:grid;gap:14px;align-content:start}
+.check{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--cell);border:1px solid var(--line-2);border-radius:4px;padding:12px 14px;font-size:14px;color:var(--ink-2);cursor:pointer}
+.check input{width:20px;height:20px;margin:1px 0 0;accent-color:#9A3049}
+.check a{color:var(--gold-bright)}
+.err{color:var(--danger);font-size:13.5px}
+.check .req{color:var(--danger,#F08A9B);font-weight:700;margin-left:3px}
+.err:empty{display:none}
+.fine{font-size:12.5px;color:var(--ink-3);line-height:1.5}
+.chartbox{position:relative;display:grid;gap:10px;align-content:start;min-width:0;overflow:hidden}
+.chartbox h3{font:700 19px/1.3 var(--serif);color:var(--white)}
+.chartbox svg{width:100%;height:auto;display:block}
+.chartbox svg text{font:600 12px var(--sans);fill:#B6B5B1}
+.chartbox.locked .body{filter:blur(12px) saturate(.8);opacity:.85;user-select:none}
+.chartbox .lock{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;font:700 15px/1.4 var(--sans);color:var(--white);background:radial-gradient(ellipse at center,rgba(11,11,12,.7),rgba(11,11,12,.25) 70%,transparent)}
+.chartbox:not(.locked) .lock{display:none}
+.ok{background:var(--cell);border:1px solid var(--gold);border-radius:4px;padding:12px 14px;font-size:14px;color:var(--ink)}
+
+/* the four cards and the questionnaire they open */
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cards li{background:var(--panel);border:1px solid var(--line-2);border-radius:6px;padding:22px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0}
+.cards li>b{width:30px;height:30px;border-radius:3px;display:grid;place-items:center;background:var(--burgundy);border:1px solid var(--burgundy-hi);color:var(--gold-bright);font:800 14px/1 var(--sans)}
+.cards h3{font:700 21px/1.25 var(--serif);color:var(--white)}
+.cards p{color:var(--ink-2);font-size:15px;margin-bottom:6px}
+.cards .btn{margin-top:auto;padding:12px 18px;font-size:14.5px}
+@media (max-width:860px){.cards{grid-template-columns:minmax(0,1fr)}}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(8,8,9,.74);display:grid;place-items:center;overflow:auto;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.sheet{position:relative;width:100%;max-width:560px;display:grid;gap:14px}
+.sheet h2{font:700 clamp(24px,3vw,30px)/1.15 var(--serif);color:var(--white);margin-right:44px}
+.sheet>p{color:var(--ink-2)}
+.sheet .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:4px;border:0;background:var(--cell);font-size:22px;line-height:1;cursor:pointer}
+.sheet select,.sheet textarea{width:100%;background:var(--well);border:1px solid var(--line-2);border-radius:4px;padding:13px 14px;font:inherit;color:inherit}
+.sheet textarea{min-height:92px;resize:vertical}
+.seg2{display:inline-grid;grid-auto-flow:column;gap:1px;background:var(--line-2);border:1px solid var(--line-2);border-radius:4px;overflow:hidden;justify-self:start}
+.seg2 button{min-height:44px;border:0;background:var(--cell);padding:11px 18px;font:700 14.5px/1 var(--sans);color:var(--ink-2);cursor:pointer}
+.seg2 button[aria-pressed=true]{background:var(--burgundy);color:var(--white)}
+
+/* what comes next, right after the form */
+.nextv ol{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:nx}
+.nextv li{counter-increment:nx;background:var(--panel);border:1px solid var(--line-2);border-radius:6px;padding:20px;display:grid;gap:8px;align-content:start;min-width:0}
+.nextv li::before{content:counter(nx);width:28px;height:28px;border-radius:3px;display:grid;place-items:center;background:var(--burgundy);border:1px solid var(--burgundy-hi);color:var(--gold-bright);font:800 13.5px/1 var(--sans)}
+.nextv li b{font:700 19px/1.25 var(--serif);color:var(--white)}
+.nextv li span{font-size:15px;color:var(--ink-2)}
+@media (max-width:720px){.nextv ol{grid-template-columns:minmax(0,1fr)}}
+
+.hero-lead{margin:0;max-width:54ch;color:var(--ink-2);font-size:clamp(16px,1.4vw,18.5px);line-height:1.55}
+.hero-lead b{color:var(--white);font-weight:600}
+
+/* pinned for the whole scroll (Chad 11-28): a gold progress line, and their numbers once the FI number is revealed. Both sit under the questionnaire and the confetti. */
+.prog{position:fixed;top:0;left:0;right:0;z-index:42;height:3px;background:rgba(242,200,75,.14);pointer-events:none}
+.prog span{display:block;height:100%;background:linear-gradient(90deg,#A8832E,#F2C84B);transform:scaleX(0);transform-origin:0 50%}
+html.pin-on{scroll-padding-top:calc(var(--pin-h,56px) + 12px)}
+.pin{position:fixed;top:0;left:0;right:0;z-index:40;padding-top:calc(3px + env(safe-area-inset-top,0px));background:#0D0D0E;border-bottom:1px solid var(--line-2);box-shadow:0 10px 28px rgba(0,0,0,.45);transform:translateY(-100%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.pin[hidden]{display:none}
+.pin.show{transform:none}
+.pin .in{display:flex;align-items:stretch;min-height:48px}
+.pin a{display:flex;align-items:center;gap:10px;min-width:0;min-height:44px;padding:6px 18px;color:var(--white);text-decoration:none;outline-offset:-3px}
+.pin a:first-child{padding-left:0}
+.pin a + a{border-left:1px solid var(--line-2)}
+.pin a:hover b,.pin a:focus-visible b{color:var(--gold-bright)}
+.pin small{font:700 10.5px/1.15 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
+.pin b{font:800 16.5px/1.15 var(--sans);letter-spacing:-.01em;white-space:nowrap}
+.pin #pinFi{color:var(--gold-bright)}
+.pin .tag{flex:none;align-self:center;margin-left:auto;padding:5px 8px;border-radius:3px;background:var(--burgundy);border:1px solid var(--burgundy-hi);color:var(--gold-bright);font:800 10px/1 var(--sans);letter-spacing:.13em;text-transform:uppercase}
+@media (max-width:720px){
+  .pin .in{flex-wrap:wrap;min-height:0;padding-top:5px;padding-bottom:5px;row-gap:2px}
+  .pin a{display:grid;gap:2px;align-content:center;flex:1 1 0;padding:3px 10px}
+  .pin a:first-child{padding-left:0}
+  .pin small{font-size:9.5px;letter-spacing:.08em}
+  .pin b{font-size:14.5px}
+  .pin .tag{flex:1 0 100%;margin:0;padding:0;border:0;background:none;font-size:9px;text-align:right}
+}
+
+/* ===== Mockup C: one idea per screen. Each main section is about one screen tall and centered, with one headline and then one control group
+   or one answer. Longer explanations fold behind "How this is figured". The hypothetical notes and the stated assumptions always stay in view. ===== */
+[hidden]{display:none!important}
+.hero{display:grid}
+.hero-card{position:relative;overflow:hidden;display:grid;align-items:center;min-width:0;min-height:92vh;min-height:92svh;background:var(--bg)}
+.hero .in{width:100%}
+.hero h1{font-size:clamp(40px,7vw,84px)}
+.hero .acts{margin-top:4px}
+.hero .note{margin-top:0;color:var(--ink-2)}
+.sec{min-height:88vh;min-height:88svh;display:grid;align-content:center;padding-block:clamp(56px,10vh,120px)}
+.sec > .in{width:100%}
+#progress,#todo,#unlock,#figured{padding-block:clamp(48px,7vh,92px)}
+#progress .sec-h,#todo .sec-h,#unlock .sec-h{margin-bottom:22px}
+#progress .pace{margin:22px 0 0}
+#progress .reach{margin-top:14px}
+.sec-h{gap:14px;margin-bottom:30px}
+.sec-h h2{font-size:clamp(30px,4.6vw,52px);line-height:1.1;max-width:20ch}
+.ans .sec-h h2{max-width:20ch}
+.lead{font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:var(--ink-2);max-width:52ch}
+.lead b{color:var(--white);font-weight:600}
+.qs li{padding:clamp(20px,3vw,30px);gap:12px}
+.qs li b{font-size:clamp(22px,2.7vw,30px)}
+.qs li span{font-size:clamp(15.5px,1.4vw,17.5px)}
+
+/* a statement screen: one centered thought with a soft burgundy glow behind it */
+.say{background:radial-gradient(58% 62% at 50% 50%,rgba(91,20,39,.3),rgba(91,20,39,0) 72%)}
+.say > .in{display:grid;justify-items:center;text-align:center;gap:22px}
+.say h2{font:700 clamp(30px,4.8vw,56px)/1.1 var(--serif);color:var(--white);max-width:19ch;text-wrap:balance}
+.say .lead{color:var(--ink);max-width:46ch;text-wrap:balance}
+.say .lead strong{color:var(--white);font-weight:700}
+.say .rule{display:block;width:72px;height:1px;background:var(--gold-bright)}
+.say .acts{margin-top:4px;justify-content:center}
+.say .note{margin-top:0}
+
+/* the answer line under a question headline */
+.answer{font:700 clamp(23px,3.1vw,36px)/1.24 var(--sans);letter-spacing:-.012em;color:var(--white);max-width:31ch;text-wrap:balance;margin-bottom:14px}
+.answer b{color:var(--gold-bright);font-weight:800;white-space:nowrap}
+
+/* inputs within reach of the answers: the pace fields sit under the first answer, and every number is a button that opens the place to change it */
+.reach{display:grid;gap:14px;margin-top:26px;padding:16px;background:var(--panel);border:1px solid var(--line-2);border-radius:6px}
+.reach > div{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;min-width:0}
+.reach-l{flex:none;min-width:158px;font:600 14px/1.3 var(--sans);color:var(--ink-2)}
+.mine button{border:1px solid var(--line-2);background:var(--cell);border-radius:4px;min-height:44px;padding:0 13px;font:600 14px/1.2 var(--sans);color:var(--ink-2);cursor:pointer;transition:background .2s ease,border-color .2s ease}
+.mine button b{color:var(--white);font-weight:800}
+.mine button:hover{background:#242427;border-color:var(--gold)}
+.backto{margin-top:16px}
+a.linkbtn{display:inline-block;padding:6px 0}
+
+/* "How this is figured": a plain details, closed until asked for */
+.how{margin-top:16px;max-width:62ch;border:1px solid var(--line);border-radius:4px}
+.how summary{cursor:pointer;padding:13px 14px;font:700 14.5px/1.3 var(--sans);color:var(--gold-bright);list-style:none;display:flex;gap:11px;align-items:center}
+.how summary::-webkit-details-marker{display:none}
+.how summary::before{content:"";flex:none;width:7px;height:7px;border-right:2px solid var(--gold-bright);border-bottom:2px solid var(--gold-bright);transform:rotate(-45deg);transition:transform .2s ease}
+.how[open] summary::before{transform:rotate(45deg)}
+.how summary:hover{background:var(--panel)}
+.how p{padding:2px 14px 15px;color:var(--ink-2);font-size:15px;max-width:none;margin:0}
+.how p b{color:var(--white);font-weight:600}
+.step .how{margin:18px auto 0;text-align:left}
+.tabs button:focus-visible{outline-offset:-5px}
+.say .how,.arc + .reach + .note + .how{text-align:left}
+
+/* what comes next: two answers, each a link down the page */
+.nextv ol{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:0}
+.nextv li{position:relative;padding:clamp(20px,3vw,30px);gap:12px;transition:border-color .2s ease}
+.nextv li:hover{border-color:var(--gold)}
+.nextv li b{font-size:clamp(20px,2.4vw,26px)}
+.nextv li b a{color:inherit;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1px;text-underline-offset:6px}
+.nextv li b a::after{content:"";position:absolute;inset:0}
+.nextv li span{font-size:clamp(15px,1.4vw,17px)}
+@media (max-width:720px){.nextv ol{grid-template-columns:minmax(0,1fr)}}
+
+/* the arc gets a screen of its own */
+.arc{grid-template-columns:minmax(0,400px) minmax(0,1fr)}
+.arc h2{font:700 clamp(28px,4vw,46px)/1.12 var(--serif);color:var(--white);text-wrap:balance;margin-top:10px}
+.arc p{font-size:clamp(16px,1.4vw,18px)}
+@media (max-width:720px){.arc{grid-template-columns:minmax(0,1fr)}}
+
+/* the parts of the bigger picture, one at a time */
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:1px;background:var(--line-2);border:1px solid var(--line-2);border-radius:4px;overflow:hidden;margin-bottom:14px}
+.tabs button{border:0;background:var(--cell);padding:14px 8px;display:grid;gap:9px;justify-items:center;align-content:start;text-align:center;cursor:pointer;font:700 14.5px/1.25 var(--sans);color:var(--ink-2);min-width:0;transition:background .2s ease}
+.tabs button b{width:26px;height:26px;border-radius:3px;display:grid;place-items:center;background:var(--well);border:1px solid var(--line-2);font:800 13px/1 var(--sans);color:var(--ink)}
+.tabs button:hover{background:#242427}
+.tabs button[aria-selected=true]{background:var(--metal);background-size:160% 100%;color:var(--on-gold)}
+.tabs button[aria-selected=true] b{background:var(--burgundy);border-color:var(--burgundy-hi);color:var(--gold-bright)}
+.tabs button[aria-selected=true]:focus-visible{outline-color:var(--on-gold)}
+@media (max-width:620px){.tabs{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}.tabs button{grid-auto-flow:column;justify-content:start;justify-items:start;align-items:center;gap:12px;padding:12px 14px;text-align:left}}
+.cards.one{grid-template-columns:minmax(0,1fr)}
+.cards.one li{padding:clamp(22px,3.6vw,36px);gap:12px;min-height:232px}
+.cards.one h3{font-size:clamp(24px,3vw,32px)}
+.cards.one p{font-size:clamp(16px,1.5vw,19px);max-width:46ch}
+.cards.one .btn{padding:15px 22px;font-size:15.5px}
+
+/* the side rail: one dot per section, the current one in gold. Desktop only. It follows the scroll and never steers it. */
+.rail{display:none;position:fixed;z-index:20;top:50%;right:max(12px,env(safe-area-inset-right,0px));transform:translateY(-50%)}
+@media (min-width:1000px) and (min-height:520px){.rail{display:block}}
+.rail ol{list-style:none;margin:0;padding:0;display:grid}
+.rail a{position:relative;display:grid;place-items:center;width:30px;height:26px;text-decoration:none}
+.rail a::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid var(--ink-3);background:rgba(11,11,12,.6);transition:transform .2s ease,background .2s ease,border-color .2s ease}
+.rail a:hover::before{border-color:var(--white)}
+.rail a[aria-current]::before{background:var(--gold-bright);border-color:var(--gold-bright);transform:scale(1.4)}
+.rail a span{position:absolute;right:32px;top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--cell);border:1px solid var(--line-2);border-radius:4px;padding:7px 10px;font:600 12.5px/1.2 var(--sans);color:var(--ink);opacity:0;pointer-events:none;transition:opacity .15s ease}
+.rail a:hover span,.rail a:focus-visible span{opacity:1}
+
+@media (max-width:720px){
+  .hero-card{min-height:86vh;min-height:86svh}
+  .hero-card::after{background:linear-gradient(180deg,rgba(11,11,12,.5),rgba(11,11,12,.8) 30%,rgba(11,11,12,.8) 72%,rgba(11,11,12,.35))}
+  .sec{min-height:78vh;min-height:78svh;padding-block:60px}
+  .reach-l{min-width:100%}
+  .mine button{flex:1 1 auto}
+  .cards.one li{min-height:0}
+}
+
+/* ===== Version 4. The page below is complete and readable with no library at all: every section sits in normal flow in its final state.
+   On wide screens with a mouse, and only when GSAP and ScrollTrigger have loaded, html gets the class "mo" and four scroll moves are layered on:
+   the opening card that grows to fill the screen, the fly through the years, the ring that breaks into tiles, and the dark to white flip.
+   Phones, small tablets and people who ask for less motion never get "mo", so nothing pins and nothing is scrubbed for them. ===== */
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.fi.num,.fi .num,#fi{font-variant-numeric:tabular-nums lining-nums}
+
+/* the gold slider under each typed box (same bar as the other versions) */
+.rng{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:4px 0 0;background:transparent;cursor:pointer;--f:.5;touch-action:pan-y}
+.rng::-webkit-slider-runnable-track{height:8px;border-radius:4px;border:1px solid var(--line-2);background:linear-gradient(90deg,#9A7621 0,#F2C84B calc(11px + (100% - 22px) * var(--f)),var(--well) calc(11px + (100% - 22px) * var(--f)))}
+.rng::-moz-range-track{height:8px;border-radius:4px;border:1px solid var(--line-2);background:var(--well)}
+.rng::-moz-range-progress{height:8px;border-radius:4px;background:linear-gradient(90deg,#9A7621,#F2C84B)}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:30px;margin-top:-12px;border-radius:4px;background:var(--metal);background-size:180% 100%;border:2px solid var(--on-gold);box-shadow:0 0 0 1px var(--gold-bright),0 6px 14px rgba(0,0,0,.6)}
+.rng::-moz-range-thumb{width:18px;height:26px;border-radius:4px;background:var(--metal);border:2px solid var(--on-gold);box-shadow:0 0 0 1px var(--gold-bright),0 6px 14px rgba(0,0,0,.6)}
+.rng:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px;border-radius:6px}
+
+/* the two big answer screens: eyebrow, the question, one giant number, one sentence, and a small picture beside it */
+.when{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,64px);align-items:center}
+.when .sec-h{margin-bottom:14px}
+.giant{font-size:clamp(58px,10vw,118px);line-height:.98;text-wrap:balance}
+.giant.long{font-size:clamp(38px,5.4vw,62px);line-height:1.04}
+/* the When screen: the answer is the headline, then the one question, with no box around it */
+.ans-h b{color:var(--gold-bright);white-space:nowrap}
+.ans-h.long{font-size:clamp(26px,3.4vw,40px);max-width:26ch}
+#progress .when-head .when-h{margin-top:4px;max-width:46ch}
+.ask{margin-top:clamp(30px,5vh,48px);display:grid;gap:10px;min-width:0}
+.ask-l{font:700 clamp(19px,2vw,23px)/1.3 var(--sans);color:var(--white)}
+.ask-row{display:grid;grid-template-columns:minmax(170px,1.45fr) minmax(0,5fr);gap:8px;min-width:0}
+.ask-m{min-height:52px}
+.ask-m input{text-align:right;font-size:19px}
+.taps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;min-width:0}
+.tap{min-height:52px;border:1px solid var(--line-2);border-radius:4px;background:var(--cell);color:var(--white);font:800 clamp(14px,1.5vw,16px)/1 var(--sans);font-variant-numeric:tabular-nums lining-nums;cursor:pointer;white-space:nowrap;padding:0 6px;transition:background .2s ease,border-color .2s ease}
+.tap:hover{border-color:var(--gold);background:#242427}
+.tap[aria-pressed=true]{background:var(--metal);background-size:160% 100%;border-color:transparent;color:var(--on-gold)}
+.tap:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px}
+.ask .rng{margin-top:0}
+.ask-q{font-size:14px;color:var(--ink-3)}
+.arc-after{margin-top:clamp(30px,5vh,48px)}
+@media (max-width:620px){
+  .ask-row{grid-template-columns:minmax(0,1fr)}
+  .taps{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .tap:nth-child(-n+3){grid-column:span 2}
+  .tap:nth-child(n+4){grid-column:span 3}
+}
+#todo .when{grid-template-columns:minmax(0,1fr)}   /* the monthly screen is one column now that nothing is added each month on this page */
+.giant small{display:block;margin-top:12px;font:700 clamp(18px,2vw,24px)/1.2 var(--sans);letter-spacing:0;color:var(--ink-2)}
+.when-h{font:600 clamp(18px,1.9vw,21px)/1.45 var(--sans);color:var(--white);max-width:36ch;margin-top:16px;text-wrap:pretty}
+.when-h b{color:var(--gold-bright);font-weight:800}
+.when .arc{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:8px;margin:0}
+.when .arc svg{max-width:330px}
+.when .arc h3{font-size:clamp(19px,2.1vw,24px);margin-top:6px}
+.when .arc p{margin-top:6px;font-size:15px}
+.when .arc p.eyebrow{margin-top:0;font-size:12px;color:var(--gold-bright)}
+#progress .pace,#todo .acts{margin-top:26px}
+.pace .hint{font-size:13.5px;color:var(--ink-3)}
+.pace-t{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between}
+/* beside the monthly amount: what they add now against what it could take */
+.gapv{display:grid;gap:20px;align-content:center;padding:clamp(18px,2.6vw,26px)}
+.gapv div{display:grid;gap:8px}
+.gapv div p{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:600 14px/1.3 var(--sans);color:var(--ink-2)}
+.gapv div p b{font:800 clamp(18px,2vw,22px)/1 var(--sans);color:var(--white);white-space:nowrap}
+.gapv i{display:block;height:14px;background:var(--well);border:1px solid var(--line-2);border-radius:2px;overflow:hidden}
+.gapv i span{display:block;height:100%;transform-origin:0 50%;transform:scaleX(var(--f,0));background:#5A5A60;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.gapv .need i span{background:linear-gradient(90deg,#9A7621,#F2C84B)}
+.gapv .need p b{color:var(--gold-bright)}
+@media (max-width:820px){.when{grid-template-columns:minmax(0,1fr)}.when .arc{margin-top:8px}}
+
+/* the years ahead: milestone cards. With no library this is a plain list. */
+.miles{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.mile{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:clamp(18px,3vw,26px)}
+.mile .fi{font-size:clamp(34px,5vw,54px)}
+.mile-s{color:var(--ink-2);font-size:clamp(15.5px,1.4vw,17.5px);max-width:44ch}
+.mile.goal{border-color:var(--gold)}
+.mile.goal .fi{color:var(--gold-bright)}
+@media (min-width:821px){.mile{grid-template-columns:minmax(0,250px) minmax(0,1fr);align-items:center;column-gap:24px}.mile .eyebrow{grid-column:1 / -1}}
+.fly-age,.fly-floor,.fly-ticks,.portal-bg,.cue,.floats,.skin,.skip{display:none}
+.fly .note{max-width:86ch}
+
+/* your whole picture: the ring in the corner tile, and three tiles beside it */
+.bento{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1fr);gap:14px}
+.tile{position:relative;display:grid;gap:8px;align-content:start;min-width:0;padding:clamp(18px,2.4vw,26px)}
+.t-ring{grid-row:1 / span 2;justify-items:center;text-align:center;align-content:center;gap:14px}
+.t-assume{grid-column:2 / span 2}
+.ringw{position:relative;width:min(100%,220px)}
+.ringw svg{display:block;width:100%;height:auto;overflow:visible}
+.ringw .track{fill:none;stroke:#2B2B2F;stroke-width:13}
+.ringw .fill{fill:none;stroke:url(#ringg);stroke-width:13}
+.ringw text.big{font:800 46px var(--sans);fill:var(--white);letter-spacing:-.02em}
+svg.zero text.big{font-size:17px;letter-spacing:0}svg.zero text.cap{visibility:hidden}   /* nothing invested yet: "Your starting line" */
+.ringw text.cap{font:600 10.5px var(--sans);fill:var(--ink-3);letter-spacing:.12em}
+.tile-t{position:relative;display:grid;gap:8px;justify-items:center}
+.tile-n{font:800 clamp(34px,4.4vw,56px)/1.02 var(--sans);letter-spacing:-.035em;color:var(--white);overflow-wrap:anywhere}
+#tSaved{white-space:nowrap;overflow-wrap:normal;font-size:clamp(28px,2.8vw,40px)}   /* the invested figure never breaks inside itself */
+.tile-n.long{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.02em;line-height:1.1}
+.tile-s{color:var(--ink-2);font-size:15px;max-width:44ch}
+.assume{list-style:none;margin:2px 0 4px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line-2);border:1px solid var(--line-2);border-radius:4px;overflow:hidden}
+.assume li{background:var(--cell);padding:13px 10px;display:grid;gap:5px;align-content:start;font-size:13px;line-height:1.3;color:var(--ink-2);min-width:0}
+.assume b{font:800 21px/1 var(--sans);color:var(--white)}
+@media (max-width:820px){.bento{grid-template-columns:minmax(0,1fr)}.t-ring{grid-row:auto}.t-assume{grid-column:auto}.assume{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html.calm .ringw .fill{transition:stroke-dasharray 1.2s cubic-bezier(.2,.7,.2,1) .15s}
+
+/* the detail: light gold at rest, near black text, burgundy where the dark sections use gold. Same fonts, panels and strips as the rest.
+   With the library on, the script fades these same tokens from the page's black to this resting state as the section scrolls in, and back out. */
+.lite{--bg:#F2E2AE;--panel:#FBF3D9;--cell:#F6EBC4;--well:#FBF3D9;--line:#C9AE62;--line-2:#C9AE62;--ink:#14100A;--ink-2:#4A3F25;--ink-3:#4A3F25;--white:#14100A;--gold-bright:#5B1427;--gold:#5B1427;--danger:#8C1C13;--area:#5B1427;
+  position:relative;padding-block:80px;background:var(--bg);color:var(--ink);color-scheme:light}
+/* the top and bottom 80px feather into the black page, so no hard line shows against the neighbours */
+#figured{min-height:calc(150vh - 160px)}   /* tall enough to rest in light gold between fading in and fading out */
+.lite::before,.lite::after{content:"";position:absolute;left:0;right:0;height:80px;pointer-events:none}
+.lite::before{top:0;background:linear-gradient(180deg,#0B0B0C,rgba(11,11,12,0))}
+.lite::after{bottom:0;background:linear-gradient(0deg,#0B0B0C,rgba(11,11,12,0))}
+.lite .how summary:hover,.lite .btn-line:hover{background:var(--cell)}
+/* the chart keeps its own black panel on every ground, the light gold section included, with fixed colors inside it */
+.chartbox .body{display:grid;gap:12px}
+/* the full calculator: the legend row carries the Chart / Table switch, then two groups of controls under the chart */
+.lg-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.lg-row .lg{flex-wrap:nowrap}
+.vsw button{padding:8px 14px;font-size:13px;min-height:44px}
+.vsw button[aria-pressed=true]{background:var(--metal);background-size:160% 100%;color:var(--on-gold)}
+.tbl-w{max-height:380px;overflow-y:auto;border:1px solid var(--line-2);border-radius:4px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;color:#ECEBE8;font-variant-numeric:tabular-nums lining-nums}
+.tbl th,.tbl td{padding:8px 10px;text-align:right;border-bottom:1px solid #2B2B2F;white-space:nowrap}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl thead th{white-space:normal;vertical-align:bottom;position:sticky;top:0;background:#111112;color:#B6B5B1;font-weight:700;font-size:12px}
+.calc > .in{max-width:1160px}   /* the calculator gets more room on a computer, so two controls sit side by side in each group */
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.grp{display:grid;gap:6px;align-content:start}
+.grp h3{font:700 clamp(21px,2.2vw,26px)/1.2 var(--serif);color:var(--white);margin-bottom:8px}
+.ctl-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px}
+.ctl{display:grid;gap:2px;min-width:0;align-content:space-between}   /* the sliders of one row line up even when a label wraps */
+.ctl-t{display:flex;justify-content:space-between;align-items:baseline;gap:10px;min-width:0}
+.ctl-t label{font:600 14px/1.3 var(--sans);color:var(--ink-2);min-width:0}
+.ctl-t b{font:800 17px/1.2 var(--sans);color:var(--white);white-space:nowrap;flex:none}
+@media (max-width:1100px){.ctl-g{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:820px){.groups{grid-template-columns:minmax(0,1fr)}.lg-row .lg{flex-wrap:wrap}}
+@media (max-width:620px){.tbl{font-size:11.5px}.tbl th,.tbl td{padding:7px 4px}.tbl thead th{font-size:10.5px}}
+.chartbox{background:#000;border-color:var(--line)}
+.plot{background:transparent;padding:0;display:grid;gap:10px;min-width:0}
+.plot .lg{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 20px;font:600 12.5px/1.3 var(--sans);color:#ECEBE8}
+.plot .lg li{display:flex;align-items:center;gap:8px}
+.plot .lg i{flex:none;width:18px;height:10px;border-radius:2px}
+.plot .lg .k1{background:#F6F4F0}
+.plot .lg .k2{background:#7A2039}
+.plot .lg .k3{height:0;border-top:3px dashed #E8C562;border-radius:0}
+.plot-w{min-width:0}
+.chartbox svg .pl{fill:#000}
+.chartbox svg .have{fill:#F6F4F0}
+.chartbox svg .lack{fill:#7A2039}
+.chartbox svg .gl{stroke:rgba(128,128,134,.5);stroke-width:1}
+.chartbox svg .base{stroke:rgba(236,235,232,.55);stroke-width:1}
+.chartbox svg .way-rail{fill:none;stroke:rgba(0,0,0,.62);stroke-width:5.2;stroke-linecap:round;stroke-linejoin:round}
+.chartbox svg .way{fill:none;stroke:#E8C562;stroke-width:2.4;stroke-dasharray:7 5;stroke-linecap:round;stroke-linejoin:round}
+.chartbox svg text.goal-t{fill:#F2C84B;font-weight:800}
+.chartbox svg text.goal-t.have-lab{fill:#FFFFFF}   /* Chad 11-29: the white area's own number, white on the burgundy */
+.chartbox svg text.goal-t.have-lab.in{fill:#121213}   /* or dark, just inside the white */
+/* the assumptions, always in view, as one joined strip */
+.asm{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line-2);border:1px solid var(--line-2);border-radius:4px;overflow:hidden}
+.asm li{background:var(--panel);padding:clamp(16px,2.2vw,22px);display:grid;gap:8px;align-content:start;min-width:0}
+.asm b{font:800 clamp(26px,3.2vw,38px)/1 var(--sans);letter-spacing:-.03em;color:var(--white)}
+.asm strong{font:700 14.5px/1.3 var(--sans);color:var(--white)}
+.asm span{font-size:14.5px;color:var(--ink-2)}
+@media (max-width:820px){.asm{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:460px){.asm{grid-template-columns:minmax(0,1fr)}}
+.math{margin:22px 0 0;display:grid;border-top:1px solid var(--line-2)}
+.math div{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:6px 24px;padding:18px 0;border-bottom:1px solid var(--line-2)}
+.math dt{font:700 12px/1.5 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-bright);padding-top:3px}
+.math dd{margin:0;color:var(--ink-2);font-size:clamp(15.5px,1.4vw,17px);max-width:66ch}
+.math dd b{color:var(--white);font-weight:600}
+@media (max-width:720px){.math div{grid-template-columns:minmax(0,1fr)}}
+.after{position:relative;background:var(--bg)}
+html.st{scroll-behavior:auto}
+#locked > .sec:first-child{border-top:1px solid var(--line)}
+/* before sign-in: the card sits on top, and about one screen of what is waiting shows behind and below it, blurred, capped and faded out.
+   The blurred part is dead (inert, hidden from screen readers, no clicks, no selecting) and it only ever holds sample figures. */
+.wall{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 280px;border-top:1px solid var(--line)}
+.wall > *{min-width:0}
+.wall #signin{grid-area:1 / 1;position:relative;z-index:2;min-height:0;border-top:0;padding-block:clamp(48px,8vh,96px) 28px}
+.tease-w{grid-area:1 / 1 / 3 / 2;position:relative;align-self:end;height:900px;max-height:100%;overflow:hidden}
+.tease-w::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(11,11,12,.5) 0%,rgba(11,11,12,.14) 55%,rgba(11,11,12,.18) 76%,var(--bg) 100%)}
+.tease{flex:none;filter:blur(16px);pointer-events:none;user-select:none;-webkit-user-select:none}
+.tease .sec{min-height:0;padding-block:44px}
+.tease > .sec ~ *:not(#fly){display:none}   /* the teaser is the first locked screen and the top of the next, nothing more */
+@media (max-width:820px){.wall{grid-template-rows:auto 200px}.tease-w{height:600px}.tease{filter:blur(12px)}}
+.wall.open{display:block;border-top:0}
+.wall.open .tease-w{display:block;height:auto;max-height:none;overflow:visible}
+.wall.open .tease-w::after{display:none}
+.nextv .ok{margin-top:18px;max-width:70ch}
+/* the gate: sign in, or the other way forward */
+.orchad{display:grid;gap:12px;align-content:center}
+.orchad h3{font:700 clamp(22px,2.6vw,28px)/1.2 var(--serif);color:var(--white)}
+.orchad > p:not(.eyebrow):not(.fine){color:var(--ink-2)}
+.orchad .acts{margin-top:6px}
+/* a sample result at the top, in the same joined cells as the pinned strip. It is a fixed sample, and it leaves once the visitor has their own number. */
+.sample{width:100%;display:grid;gap:9px;justify-items:start}
+.sample-row{margin:0;width:fit-content;max-width:100%;display:grid;grid-template-columns:repeat(3,auto);gap:1px;background:var(--line-2);border:1px solid var(--line-2);border-radius:4px;overflow:hidden}
+.sample-row div{background:rgba(17,17,18,.94);padding:12px 20px;display:grid;gap:6px;align-content:center;min-width:0}
+.sample-row dt{font:700 10.5px/1.15 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
+.sample-row dd{margin:0;font:800 clamp(17px,1.7vw,21px)/1.15 var(--sans);letter-spacing:-.01em;color:var(--white);white-space:nowrap}
+.sample-row div:first-child dd{color:var(--gold-bright)}
+.sample-n{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13.5px;color:var(--ink-2)}
+.htag{display:inline-block;padding:4px 7px;border-radius:3px;background:var(--burgundy);border:1px solid var(--burgundy-hi);color:#F2C84B;font:800 10px/1 var(--sans);letter-spacing:.13em;text-transform:uppercase;white-space:nowrap;vertical-align:middle}
+.sample-1{display:none}
+/* on a phone the sample is one quiet line, so the first screen keeps its room. Only one of the two forms is ever shown, so it is met once. */
+@media (max-width:700px){
+  .sample-row,.sample-n{display:none}
+  .sample{gap:0;margin-block:-7px}
+  .sample-1{display:block;margin:0;white-space:nowrap;font:600 clamp(11.5px,3.2vw,13px)/1.3 var(--sans);color:var(--ink-2)}
+  .sample-1 b{color:var(--gold-bright);font-weight:800}
+}
+@media (max-width:640px){
+  .hero .in{padding-block:calc(env(safe-area-inset-top,0px) + 30px) 26px;gap:15px}
+  .hero-lead{font-size:15px;line-height:1.5}
+  .hero .note{font-size:13px}
+}
+/* two small results from the other tools: three rows each, a gold bar and a few words. The bars are proportions only, and the words carry the meaning. */
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tool{display:grid;gap:16px;align-content:start;justify-items:start}
+.tool .eyebrow{line-height:1.5}
+.bars{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:14px}
+.bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 12px;align-items:baseline}
+.bars b{font:700 15px/1.3 var(--sans);color:var(--white)}
+.bars em{font:600 14px/1.3 var(--sans);font-style:normal;color:var(--ink-2);text-align:right}
+.bars i{grid-column:1 / -1;display:block;height:12px;background:var(--well);border:1px solid var(--line-2);border-radius:2px;overflow:hidden}
+.bars i span{display:block;height:100%;width:calc(var(--f,1) * 100%);background:var(--metal);background-size:100% 100%}
+.tool-for{margin-top:-8px;color:var(--ink-2);font-size:15.5px}
+/* the tools' own outlined button: clear ground, gold outline, the page's text color, the arrow after the words */
+.btn-out{border-color:var(--gold);background:transparent;color:var(--white);min-height:48px;white-space:normal;text-align:center;line-height:1.2}
+.btn-out:hover{background:rgba(242,200,75,.13);border-color:var(--gold-bright)}
+.btn-out .arw{display:inline-block;transition:transform .2s ease}
+.btn-out:hover .arw{transform:translateX(3px)}
+@media (max-width:820px){.tool .btn-out{width:100%}}
+.sec-h .htag{margin-left:10px}
+@media (max-width:820px){.tools{grid-template-columns:minmax(0,1fr)}}
+
+/* the pinned strip, the progress line and the dot rail change clothes over the white section */
+.pin,.pin a,.pin small,.pin b{transition:transform .45s cubic-bezier(.2,.7,.2,1),background-color .35s ease,color .35s ease,border-color .35s ease}
+html.on-lite .pin{background:#FBF3D9;border-bottom-color:#C9AE62;box-shadow:0 10px 28px rgba(20,16,10,.16)}
+html.on-lite .pin a{color:#14100A}
+html.on-lite .pin a + a{border-left-color:#C9AE62}
+html.on-lite .pin small{color:#4A3F25}
+html.on-lite .pin #pinFi,html.on-lite .pin a:hover b,html.on-lite .pin a:focus-visible b{color:#5B1427}
+html.on-lite .pin :focus-visible{outline-color:#5B1427}
+html.on-lite .prog{background:rgba(91,20,39,.16)}
+html.on-lite .prog span{background:linear-gradient(90deg,#5B1427,#8A2640)}
+html.rail-lite .rail a::before{border-color:#4A3F25;background:rgba(251,243,217,.7)}
+html.rail-lite .rail a:hover::before{border-color:#14100A}
+html.rail-lite .rail a[aria-current]::before{background:#5B1427;border-color:#5B1427}
+html.rail-lite .rail a span{background:#FBF3D9;border-color:#C9AE62;color:#14100A}
+html.rail-lite .rail :focus-visible{outline-color:#5B1427}
+
+/* ---------- the four scroll moves (only with class "mo") ---------- */
+.mo #top .skip,.sc .skip{display:inline-flex;position:absolute;z-index:4;right:max(56px,env(safe-area-inset-right,0px));bottom:20px;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line-2);border-radius:4px;background:rgba(13,13,14,.84);color:var(--ink);font:700 13.5px/1 var(--sans);text-decoration:none}
+.mo #top .skip:hover,.sc .skip:hover{border-color:var(--gold);color:var(--gold-bright)}
+
+/* 1. the opening: the page starts as a framed card floating over a faint gold grid, and grows to fill the screen */
+.mo .hero{min-height:100vh;background:#060607;border-bottom:0}
+.mo .portal-bg{display:block;position:absolute;inset:-8%;pointer-events:none;
+  background:radial-gradient(46% 52% at 50% 50%,rgba(242,200,75,.2),rgba(91,20,39,.26) 46%,transparent 74%),
+    linear-gradient(rgba(242,200,75,.09) 1px,transparent 1px) 50% 50%/64px 64px,
+    linear-gradient(90deg,rgba(242,200,75,.09) 1px,transparent 1px) 50% 50%/64px 64px;
+  -webkit-mask-image:radial-gradient(72% 72% at 50% 50%,#000 34%,transparent 100%);mask-image:radial-gradient(72% 72% at 50% 50%,#000 34%,transparent 100%)}
+.mo .hero-card{min-height:100vh;transform:perspective(1200px) translateY(10px) rotateX(8deg) scale(.74);border-radius:28px;box-shadow:0 0 0 1px rgba(242,200,75,.55),0 50px 130px rgba(0,0,0,.75),0 0 120px rgba(242,200,75,.18);will-change:transform}
+.mo .cue{display:flex;position:absolute;z-index:3;left:50%;bottom:22px;transform:translateX(-50%);align-items:center;gap:10px;font:700 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2);pointer-events:none}
+.mo .cue::before{content:"";width:1px;height:26px;background:linear-gradient(180deg,transparent,var(--gold-bright))}
+
+/* 2. fly through the years: one pinned screen, the cards come toward you along the depth axis */
+.sc .fly{min-height:0;padding:0;display:block;border-top:0}
+.sc .fly-stage{position:relative;height:100vh;overflow:hidden;isolation:isolate;background:radial-gradient(58% 52% at 50% 54%,rgba(91,20,39,.5),rgba(91,20,39,0) 72%),#08080A}
+.sc .fly-stage > .in{height:100%;max-width:1120px;display:flex;flex-direction:column;justify-content:space-between;padding-top:calc(var(--pin-h,0px) + 30px);padding-bottom:24px}
+.sc .fly .sec-h{position:relative;z-index:2;margin:0;gap:10px}
+.sc .fly .note{position:relative;z-index:2;margin:0 220px 0 0;max-width:74ch;font-size:13px;color:var(--ink-2)}
+.sc .miles{position:absolute;inset:0;z-index:1;display:block;pointer-events:none;perspective:1100px;perspective-origin:50% 54%}
+.sc .mile{position:absolute;left:50%;top:54%;width:min(640px,70vw);margin-left:calc(min(640px,70vw) / -2);grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:12px;padding:34px 30px 32px;background:rgba(17,17,18,.94);box-shadow:0 30px 90px rgba(0,0,0,.6);transform:translate3d(0,-50%,0);will-change:transform,opacity}
+.sc .mile .eyebrow{grid-column:auto}
+.sc .mile .fi{font-size:clamp(50px,6.2vw,86px);overflow-wrap:normal;white-space:nowrap}
+.sc .mile .fi.long{font-size:clamp(40px,4.8vw,66px)}
+.sc .mile.goal{box-shadow:0 0 0 1px var(--gold),0 30px 90px rgba(0,0,0,.6),0 0 80px rgba(242,200,75,.14)}
+.sc .fly-age{display:block;position:absolute;z-index:0;left:0;right:0;top:54%;transform:translateY(-50%);text-align:center;font:800 min(52vh,34vw)/1 var(--sans);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px rgba(242,200,75,.16);pointer-events:none;user-select:none}
+.sc .fly-floor{display:block;position:absolute;z-index:0;left:0;right:0;bottom:0;height:46%;overflow:hidden;perspective:520px;perspective-origin:50% 0;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 70%);mask-image:linear-gradient(180deg,transparent,#000 70%)}
+.sc .fly-floor i{position:absolute;left:-60%;right:-60%;top:-64px;height:260%;transform-origin:50% 0;transform:rotateX(76deg);background:linear-gradient(rgba(242,200,75,.2) 1px,transparent 1px) 50% 0/64px 32px,linear-gradient(90deg,rgba(242,200,75,.16) 1px,transparent 1px) 50% 0/48px 64px}
+.sc .fly-ticks{display:flex;position:absolute;z-index:2;left:50%;bottom:92px;transform:translateX(-50%);gap:22px;margin:0;padding:0;list-style:none;font:800 13px/1 var(--sans);color:var(--ink-3)}
+.sc .fly-ticks li{display:grid;justify-items:center;gap:8px;transition:color .2s ease}
+.sc .fly-ticks li::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid var(--ink-3);transition:background .2s ease,border-color .2s ease}
+.sc .fly-ticks li.on{color:var(--gold-bright)}
+.sc .fly-ticks li.on::before{background:var(--gold-bright);border-color:var(--gold-bright)}
+@media (max-height:720px){.sc .fly .sec-h h2,.sc .ringsec .sec-h h2{font-size:30px}.sc .fly-ticks{bottom:84px}}
+
+/* 3. the ring: it starts big in the middle of the screen, then settles into the corner tile while the other tiles slide in and lock */
+.sc .ringsec{min-height:0;padding:0;display:block;border-top:0}
+.sc .ring-stage{position:relative;height:100vh;overflow:hidden;isolation:isolate;display:grid;align-content:center;padding-top:calc(var(--pin-h,0px) + 12px);background:radial-gradient(54% 50% at 50% 54%,rgba(91,20,39,.34),rgba(91,20,39,0) 72%)}
+.sc .ringsec .sec-h{margin-bottom:22px}
+.sc .t-ring{z-index:2;background:none;border-color:transparent}
+.sc .skin{display:block;position:absolute;inset:-1px;border:1px solid var(--line-2);border-radius:6px;background:var(--panel)}
+.sc .floats{display:block}
+.sc .fl{position:absolute;z-index:3;display:inline-flex;gap:8px;align-items:baseline;padding:10px 13px;border:1px solid var(--line-2);border-radius:4px;background:rgba(26,26,28,.92);font:700 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
+.sc .fl b{font:800 15px/1 var(--sans);letter-spacing:0;color:var(--white)}
+.sc .fl:nth-child(1){left:13%;top:30%}
+.sc .fl:nth-child(2){right:12%;top:25%}
+.sc .fl:nth-child(3){left:15%;top:71%}
+.sc .fl:nth-child(4){right:15%;top:76%}
+
+/* 4. the flip is a color fade driven from the script, so it needs no layout of its own */
+
+/* ---------- the same four moves on a phone (class "ph" with "mo"): narrower pieces, shorter pins, and heights taken from the small viewport
+   so nothing jumps when the browser bar hides ---------- */
+.ph .hero{min-height:100vh;min-height:100svh}
+.ph .hero-card{min-height:100vh;min-height:100svh;transform:perspective(1000px) translateY(6px) rotateX(6deg) scale(.82);border-radius:22px}
+.ph #top .btn{min-height:56px}
+.ph #top .skip{top:calc(var(--pin-h,0px) + 8px);bottom:auto;right:10px;min-height:44px;padding:0 12px;font-size:12.5px}
+.ph .cue{bottom:14px}
+.ph.sc .skip{top:calc(var(--pin-h,0px) + 6px);bottom:auto;right:10px;min-height:44px;padding:0 12px;font-size:12.5px}
+.ph.sc .fly-stage{height:100vh;height:100svh}
+.ph.sc .fly-stage > .in{padding-top:calc(var(--pin-h,0px) + 54px);padding-bottom:72px}
+.ph.sc .fly .sec-h h2,.ph.sc .ringsec .sec-h h2{font-size:clamp(23px,6.8vw,30px)}
+.ph.sc .fly .note{margin:0;font-size:12px;line-height:1.45}
+.ph.sc .miles{perspective:900px;perspective-origin:50% 47%}
+.ph.sc .mile{top:47%;width:min(340px,86vw);margin-left:calc(min(340px,86vw) / -2);padding:22px 16px 20px;gap:8px;will-change:transform,opacity}
+.ph.sc .mile .fi{font-size:clamp(38px,12.6vw,56px)}
+.ph.sc .mile .fi.long{font-size:clamp(28px,9vw,40px)}
+.ph.sc .mile-s{font-size:15px}
+.ph.sc .fly-age{top:47%;font-size:min(34vh,46vw)}
+.ph.sc .fly-ticks{bottom:178px;gap:16px;font-size:12px}
+.ph.sc .ring-stage{height:auto;min-height:100vh;min-height:100svh;overflow:visible;overflow-x:clip;align-content:start;padding-top:calc(var(--pin-h,0px) + 54px);padding-bottom:26px}
+.ph.sc .ringsec .sec-h{margin-bottom:14px;gap:8px}
+.ph.sc .bento{gap:10px}
+.ph.sc .tile{padding:14px 16px;gap:6px}
+.ph.sc .t-ring{grid-template-columns:112px minmax(0,1fr);align-items:center;justify-items:start;text-align:left;gap:14px}
+.ph.sc .ringw{width:112px}
+.ph.sc .tile-t{justify-items:start;gap:5px}
+.ph.sc .tile-n{font-size:30px}
+.ph.sc .tile-n.long{font-size:21px}
+.ph.sc #tSaved{font-size:28px}
+.ph.sc .tile-s{font-size:14px}
+.ph.sc .assume li{padding:10px}
+.ph.sc .fl{left:50%;right:auto;top:0;padding:8px 11px;font-size:11px}
+.ph.sc .fl b{font-size:14px}
+
+/* 7. footer */
+.foot{border-top:1px solid var(--line);padding-block:28px 48px;display:grid;gap:10px;color:var(--ink-3);font-size:13px}
+.foot p{max-width:92ch}
+.foot a{color:var(--ink-2);display:inline-block;padding:12px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* compliance (Chad 11-28): the compact growth rate chooser, the slider label, the agent line, the free text note */
+.rpick button[aria-pressed=true]{background:var(--metal);background-size:160% 100%;border-color:transparent;color:var(--on-gold)}
+.rpick button[aria-pressed=true] b{color:inherit}
+.rpick-n{margin:0;color:var(--ink-3);font-size:13.5px;line-height:1.5;text-align:left}
+.rpick-n a,.ratego{color:var(--gold-bright)}
+.ctl-n{margin:2px 0 0;font-size:12.5px;line-height:1.4;color:var(--ink-3)}
+.lic{max-width:72ch}
+.out .lic,.sec .lic{margin-top:10px}
+.pii{margin:0 0 6px}
+</style>
+
+<div class="prog" id="prog" aria-hidden="true"><span id="progFill"></span></div>
+<nav class="pin" id="pin" aria-label="Your numbers so far" hidden>
+  <div class="in">
+    <a href="#form" id="pinFiA"><small>FI number</small><b class="num" id="pinFi">$3,640,894</b></a>
+    <a href="#signin" id="pinNeedA"><small>Each month</small><b class="num" id="pinNeed">Sign in to see</b></a>
+    <a href="#signin" id="pinWhenA"><small>Could get there</small><b class="num" id="pinWhen">Sign in to see</b></a>
+    <span class="tag">Hypothetical</span>
+  </div>
+</nav>
+<header class="hero" id="top">
+  <div class="portal-bg" id="portalBg" aria-hidden="true"></div>
+  <div class="hero-card" id="heroCard">
+  <svg class="curves" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g id="curves"></g></svg>
+  <div class="in" id="heroIn">
+    <p class="eyebrow">FI Number Calculator</p>
+    <h1>When can you retire?</h1>
+    <p class="hero-lead">If you've ever wondered whether you'll have enough, you're not alone, because most people are saving without knowing what they're saving toward. In a few minutes you could have a clearer picture.</p>
+    <div class="sample" id="sample" role="group" aria-label="A hypothetical example, not a real client. FI number $3,640,894, each month $1,749, about 18% of the way by 65. Yours takes three taps.">
+      <dl class="sample-row">
+        <div><dt>FI number</dt><dd class="num" id="smFi">$3,640,894</dd></div>
+        <div><dt>Each month</dt><dd class="num" id="smNeed">$1,749</dd></div>
+        <div><dt>How far along</dt><dd class="num" id="smWhen">18% by 65</dd></div>
+      </dl>
+      <p class="sample-n"><span class="htag">Hypothetical</span><span>A hypothetical example, not a real client. Yours takes three taps.</span></p>
+      <p class="sample-1">Hypothetical example: <b class="num" id="smFi1">$3,640,894</b> · <span class="num" id="smNeed1">$1,749</span>/mo · <span class="num" id="smAge1">18%</span> by 65</p>
+    </div>
+    <div class="acts duo"><a class="btn btn-gold" href="#form">Find my FI number</a><a class="btn-link" href="#two">See the two questions <span class="arw" aria-hidden="true">→</span></a></div>
+    <p class="note">Results are hypothetical illustrations, not predictions.</p>
+  </div>
+  </div>
+  <a class="skip" href="#two">Skip the tour</a>
+  <p class="cue" id="cue" aria-hidden="true">Scroll</p>
+</header>
+
+<main>
+  <section class="sec" id="two">
+    <div class="in">
+      <div class="sec-h"><p class="eyebrow">What this page answers</p><h2>It really comes down to two questions.</h2></div>
+      <ol class="qs">
+        <li><b>When can I retire?</b><span>You'll find your <strong>FI number</strong>, and then about what age your invested money could reach it.</span></li>
+        <li><b>How much do I need to save each month?</b><span>One monthly amount that might help close the gap, so you know your next step.</span></li>
+      </ol>
+      <p class="note">Your FI number takes three quick taps. Both answers open when you sign in, or you can talk it through with Chad.</p>
+    </div>
+  </section>
+
+  <section class="sec say" id="day">
+    <div class="in">
+      <p class="eyebrow">The day we're working back from</p>
+      <h2>Picture the day work becomes optional and your time is yours.</h2>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="lead">Your <strong>FI number</strong> is the amount that, if you have it saved and invested, could pay for the life you want without you having to work.</p>
+      <div class="acts"><a class="btn btn-gold" href="#form">Find my FI number</a></div>
+      <p class="note">It's all hypothetical, so think of it as a starting point and not a promise.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="form">
+    <div class="in">
+      <div class="sec-h"><p class="eyebrow">Three quick taps to your number</p><h2>How much do I need?</h2></div>
+      <div class="panel">
+        <ol class="stepper" id="stepper">
+          <li><button type="button" data-tab="1"><b>1</b><span>Your age</span></button></li>
+          <li><button type="button" data-tab="2"><b>2</b><span>Retirement age</span></button></li>
+          <li><button type="button" data-tab="3"><b>3</b><span>Monthly spending</span></button></li>
+          <li><button type="button" data-tab="4" disabled><b>4</b><span>Your FI number</span></button></li>
+        </ol>
+
+        <div class="step" data-step="1">
+          <h3 id="s1h">How old are you now?</h3>
+          <div class="strip" role="group" aria-labelledby="s1h">
+            <button type="button" data-age="25" aria-pressed="false"><b class="num">25</b><small>years old</small></button>
+            <button type="button" data-age="30" aria-pressed="false"><b class="num">30</b><small>years old</small></button>
+            <button type="button" data-age="35" aria-pressed="false"><b class="num">35</b><small>years old</small></button>
+            <button type="button" data-age="40" aria-pressed="false"><b class="num">40</b><small>years old</small></button>
+            <button type="button" data-age="45" aria-pressed="false"><b class="num">45</b><small>years old</small></button>
+            <button type="button" data-age="50" aria-pressed="false"><b class="num">50</b><small>years old</small></button>
+            <button type="button" data-age="55" aria-pressed="false"><b class="num">55</b><small>years old</small></button>
+            <button type="button" data-age="60" aria-pressed="false"><b class="num">60</b><small>years old</small></button>
+          </div>
+          <div class="acts"><button class="btn btn-gold" type="button" data-go="2">Next</button></div>
+        </div>
+
+        <div class="step" data-step="2" hidden>
+          <h3 id="s2h">When do you want to retire?</h3>
+          <div class="strip" role="group" aria-labelledby="s2h">
+            <button type="button" data-ret="50" aria-pressed="false"><b class="num">50</b><small>years old</small></button>
+            <button type="button" data-ret="55" aria-pressed="false"><b class="num">55</b><small>years old</small></button>
+            <button type="button" data-ret="60" aria-pressed="false"><b class="num">60</b><small>years old</small></button>
+            <button type="button" data-ret="62" aria-pressed="false"><b class="num">62</b><small>years old</small></button>
+            <button type="button" data-ret="65" aria-pressed="false"><b class="num">65</b><small>years old</small></button>
+            <button type="button" data-ret="67" aria-pressed="false"><b class="num">67</b><small>years old</small></button>
+            <button type="button" data-ret="70" aria-pressed="false"><b class="num">70</b><small>years old</small></button>
+            <button type="button" data-ret="75" aria-pressed="false"><b class="num">75</b><small>years old</small></button>
+          </div>
+          <div class="acts duo"><button class="btn btn-gold" type="button" data-go="3">Next</button><button class="btn-link" type="button" data-go="1">Back</button></div>
+        </div>
+
+        <div class="step" data-step="3" hidden>
+          <h3 id="s3h">How much do you want to spend each month in retirement?</h3>
+          <div class="strip" role="group" aria-labelledby="s3h">
+            <button type="button" data-v="2000" aria-pressed="false"><b class="num">$2,000</b><small>a month</small></button>
+            <button type="button" data-v="3000" aria-pressed="false"><b class="num">$3,000</b><small>a month</small></button>
+            <button type="button" data-v="4000" aria-pressed="false"><b class="num">$4,000</b><small>a month</small></button>
+            <button type="button" data-v="5000" aria-pressed="false"><b class="num">$5,000</b><small>a month</small></button>
+            <button type="button" data-v="6000" aria-pressed="false"><b class="num">$6,000</b><small>a month</small></button>
+            <button type="button" data-v="8000" aria-pressed="false"><b class="num">$8,000</b><small>a month</small></button>
+            <button type="button" data-v="10000" aria-pressed="false"><b class="num">$10,000</b><small>a month</small></button>
+            <button type="button" data-v="12000" aria-pressed="false"><b class="num">$12,000</b><small>a month</small></button>
+          </div>
+          <div class="acts duo"><button class="btn btn-gold" type="button" data-go="4">Reveal FI number</button><button class="btn-link" type="button" data-go="2">Back</button></div>
+        </div>
+
+        <div class="step" data-step="4" hidden>
+          <div class="out" aria-live="polite">
+            <p class="eyebrow">An illustrated FI number, with inflation to the age you picked</p>
+            <p class="fi num"><span id="fi" aria-hidden="true">$3,640,894</span><span class="sr" id="fiT">$3,640,894</span></p>
+            <p class="fi-s" id="fiS"></p>
+            <p class="fi-s" id="fiF"></p>
+            <p class="note">4% is a common rule of thumb and not a promise. Actual returns vary and are never guaranteed.</p>
+            <p class="fine lic" data-lic>Chad Miller is a licensed Florida insurance agent. He is not a registered investment adviser or broker, and this site does not give investment, tax or legal advice.</p>
+          </div>
+          <div class="acts duo"><a class="btn btn-gold" href="#signin" id="fiGo">See how to get there</a><button class="btn-link" type="button" data-go="1">Change my numbers <span class="arw" aria-hidden="true">→</span></button></div>
+          <details class="how"><summary>How this is figured</summary><p id="howFi"></p></details>
+        </div>
+      </div>
+      <p class="backto" id="backTo" hidden><a class="linkbtn" id="backToA" href="#progress">Back to my answer</a></p>
+    </div>
+  </section>
+
+  <div class="wall" id="wall" hidden>
+  <section class="sec" id="signin">
+    <div class="in">
+      <div class="sec-h"><p class="eyebrow">One step to both answers</p><h2 id="signinH" tabindex="-1">Sign in to see how you could get there</h2><p class="lead">Sign in and you could see about what age your invested money could reach your FI number, one monthly amount that might help, and a year by year picture.</p></div>
+      <div class="unlock">
+        <form class="panel gate" id="gate" novalidate>
+          <div class="fld"><label for="gName">First name</label><input class="inp" id="gName" type="text" autocomplete="given-name" maxlength="60"></div>
+          <div class="fld"><label for="gEmail">Email</label><input class="inp" id="gEmail" type="email" inputmode="email" autocomplete="email" maxlength="120"></div>
+          <label class="check"><input type="checkbox" id="gTerms" required aria-required="true" aria-describedby="gErr"><span>I agree to the <a href="https://chad22miller-ship-it.github.io/financial-needs-analysis/terms.html" target="_blank" rel="noopener">Terms and Conditions and Privacy Policy</a>, and to receive financial education, helpful resources and occasional updates by email from Chad Miller. I can unsubscribe at any time.<span class="req" aria-hidden="true">*</span></span></label>
+          <p class="err" id="gErr" role="alert"></p>
+          <button class="btn btn-gold" type="submit">Unlock my answers</button>
+          <p class="fine">We save your name, your email, the time you agreed and the wording you agreed to. You can unsubscribe from emails at any time and keep using the tools.</p>
+          <p class="fine">This tool is an educational illustration with hypothetical results, not financial, tax, legal or investment advice. <a href="terms.html#privacy" target="_blank" rel="noopener">Privacy</a></p>
+        </form>
+        <div class="panel orchad">
+          <p class="eyebrow">The other way forward</p>
+          <h3>Or talk it through with Chad</h3>
+          <p>If you'd rather not sign in, we can go over your FI number together on a call, and you can ask anything you like.</p>
+          <div class="acts"><a class="btn btn-line" href="https://tidycal.com/chad-miller/60-minute-meeting-1jxz4je" target="_blank" rel="noopener noreferrer">Book a call with Chad</a></div>
+          <p class="fine">It opens TidyCal, a separate scheduling site.</p>
+          <p class="fine lic" data-lic>Chad Miller is a licensed Florida insurance agent. He is not a registered investment adviser or broker, and this site does not give investment, tax or legal advice.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="tease-w"><div id="locked" class="tease" inert aria-hidden="true">
+  <section class="sec nextv" id="next">
+    <div class="in">
+      <div class="sec-h"><p class="eyebrow">What comes next</p><h2 id="nextH" tabindex="-1">Now that you know your FI number.</h2><p class="lead">The two answers are right below, and they move with your numbers.</p></div>
+      <ol>
+        <li><b><a href="#progress">See when you could get there</a></b><span>About what age your invested money could reach it.</span></li>
+        <li><b><a href="#todo">See what it could take</a></b><span>One monthly amount that might help close the gap.</span></li>
+      </ol>
+      <p class="ok" id="gOk" hidden></p>
+    </div>
+  </section>
+
+  <section class="sec fly" id="fly" aria-labelledby="flyH">
+    <div class="fly-stage">
+      <a class="skip" href="#progress">Skip the tour</a>
+      <div class="fly-floor" aria-hidden="true"><i id="flyFloor"></i></div>
+      <p class="fly-age num" id="flyAge" aria-hidden="true">35</p>
+      <ol class="fly-ticks" id="flyTicks" aria-hidden="true"></ol>
+      <div class="in">
+        <div class="sec-h"><p class="eyebrow">The years ahead, at the pace you're on now</p><h2 id="flyH">Here's how the years could add up.</h2></div>
+        <ol class="miles" id="miles">
+          <li class="mile panel rv"><p class="eyebrow" data-k>Today</p><p class="fi num" data-big>Age 35</p><p class="mile-s" data-s></p></li>
+          <li class="mile panel rv"><p class="eyebrow" data-k></p><p class="fi num" data-big></p><p class="mile-s" data-s></p></li>
+          <li class="mile panel rv"><p class="eyebrow" data-k></p><p class="fi num" data-big></p><p class="mile-s" data-s></p></li>
+          <li class="mile panel rv"><p class="eyebrow" data-k></p><p class="fi num" data-big></p><p class="mile-s" data-s></p></li>
+          <li class="mile panel rv"><p class="eyebrow" data-k></p><p class="fi num" data-big></p><p class="mile-s" data-s></p></li>
+        </ol>
+        <p class="note"><span id="flyNote"></span> <a class="ratego" href="#rateWhen">Change the growth rate</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec ans" id="progress">
+    <div class="in">
+      <div class="when-head rv" aria-live="polite">
+        <div class="sec-h"><p class="eyebrow">At the pace you're on now · When can I retire?</p><h2 class="ans-h" id="whenAns">Your invested money alone could get there around <b class="num" id="whenBig">age 96</b>.</h2></div>
+        <p class="when-h" id="whenH"></p>
+      </div>
+      <div class="ask rv" id="pace">
+        <label class="ask-l" for="savedIn">How much do you have invested right now?</label>
+        <div class="ask-row">
+          <div class="money ask-m"><span aria-hidden="true">$</span><input id="savedIn" class="num" type="text" inputmode="numeric" autocomplete="off" value="50,000"></div>
+          <div class="taps" role="group" aria-label="Quick picks for what you have invested"><button type="button" class="tap" data-saved="0" aria-pressed="false">$0</button><button type="button" class="tap" data-saved="10000" aria-pressed="false">$10,000</button><button type="button" class="tap" data-saved="50000" aria-pressed="false">$50,000</button><button type="button" class="tap" data-saved="100000" aria-pressed="false">$100,000</button><button type="button" class="tap" data-saved="250000" aria-pressed="false">$250,000</button></div>
+        </div>
+        <input class="rng" id="savedR" type="range" min="0" max="500000" step="1000" value="50000" aria-label="Invested so far, slider">
+        <p class="ask-q">It is the one number that moves this answer the most. A rough guess is fine.</p>
+      </div>
+    <div class="arc arc-after rv">
+        <svg viewBox="0 0 300 180" role="img" aria-labelledby="arcT">
+          <title id="arcT">What you have invested could grow to by the age you picked, against your FI number at that age</title>
+          <defs><linearGradient id="arcg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#9A7621"/><stop offset=".5" stop-color="#FFF0B0"/><stop offset="1" stop-color="#D6B052"/></linearGradient></defs>
+          <path class="track" d="M 30 160 A 120 120 0 0 1 270 160"/>
+          <path class="fill" id="arcFill" d="M 30 160 A 120 120 0 0 1 270 160" stroke-dasharray="0 400"/>
+          <text class="big num" id="arcPct" x="150" y="140" text-anchor="middle">3%</text>
+          <text class="cap" id="arcCap" x="150" y="166" text-anchor="middle">OF YOUR FI NUMBER BY 65</text>
+        </svg>
+        <div aria-live="polite">
+          <p class="eyebrow">How far along</p>
+          <h3 id="arcH">You could be 3% of the way there.</h3>
+          <p id="arcP"></p>
+        </div>
+      </div>
+
+      <div class="reach">
+        <div class="mine" role="group" aria-labelledby="mineL1">
+          <span class="reach-l" id="mineL1">Change my numbers</span>
+          <button type="button" data-edit="age">Age <b class="num" data-m="age">35</b></button>
+          <button type="button" data-edit="retire">Retire at <b class="num" data-m="retire">65</b></button>
+          <button type="button" data-edit="spend">Spending <b class="num" data-m="spend">$5,000</b> a month</button>
+        </div>
+        <div class="mine rpick" id="rateWhen" role="group" aria-labelledby="rpWhenL">
+          <span class="reach-l" id="rpWhenL">Assumed growth rate</span>
+          <button type="button" data-rate="4" aria-pressed="false"><b class="num">4%</b></button><button type="button" data-rate="6" aria-pressed="false"><b class="num">6%</b></button><button type="button" data-rate="8" aria-pressed="false"><b class="num">8%</b></button><button type="button" data-rate="9" aria-pressed="true"><b class="num">9%</b></button>
+        </div>
+        <p class="rpick-n">The growth rate is a hypothetical market return, not the return of any insurance or annuity product. <a href="#cGrow">Any rate from 1% to 12% is in the full calculator</a>.</p>
+      </div>
+      <p class="note" id="whenNote"></p>
+      <details class="how"><summary>How this is figured</summary><p id="howWhen"></p><p id="howFar"></p></details>
+      <p class="fine lic" data-lic>Chad Miller is a licensed Florida insurance agent. He is not a registered investment adviser or broker, and this site does not give investment, tax or legal advice.</p>
+    </div>
+  </section>
+
+  <section class="sec ans" id="todo">
+    <div class="in">
+      <div class="when">
+        <div class="rv">
+          <div class="sec-h"><p class="eyebrow">To get there by age <span class="num" data-m="retire">65</span></p><h2>How much do I need to save each month?</h2></div>
+          <p class="fi num giant" aria-hidden="true"><span id="needAmt">$0</span> <small>a month</small></p>
+          <p class="when-h" id="needS" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="acts duo"><a class="btn btn-gold" href="https://tidycal.com/chad-miller/60-minute-meeting-1jxz4je" target="_blank" rel="noopener noreferrer">Book a call with Chad</a><button class="btn-link" type="button" data-talk="plan">Talk about my next steps <span class="arw" aria-hidden="true">→</span></button></div>
+      <p class="fine lic" data-lic>Chad Miller is a licensed Florida insurance agent. He is not a registered investment adviser or broker, and this site does not give investment, tax or legal advice.</p>
+      <div class="reach">
+        <div class="mine" role="group" aria-labelledby="mineL3">
+          <span class="reach-l" id="mineL3">Change my numbers</span>
+          <button type="button" data-edit="age">Age <b class="num" data-m="age">35</b></button>
+          <button type="button" data-edit="retire">Retire at <b class="num" data-m="retire">65</b></button>
+          <button type="button" data-edit="spend">Spending <b class="num" data-m="spend">$5,000</b> a month</button>
+          <button type="button" data-edit="saved">Invested <b class="num" data-m="saved">$50,000</b></button>
+        </div>
+        <div class="mine rpick" id="rateNeed" role="group" aria-labelledby="rpNeedL">
+          <span class="reach-l" id="rpNeedL">Assumed growth rate</span>
+          <button type="button" data-rate="4" aria-pressed="false"><b class="num">4%</b></button><button type="button" data-rate="6" aria-pressed="false"><b class="num">6%</b></button><button type="button" data-rate="8" aria-pressed="false"><b class="num">8%</b></button><button type="button" data-rate="9" aria-pressed="true"><b class="num">9%</b></button>
+        </div>
+        <p class="rpick-n">The growth rate is a hypothetical market return, not the return of any insurance or annuity product. <a href="#cGrow">Any rate from 1% to 12% is in the full calculator</a>.</p>
+      </div>
+      <p class="note" id="needNote"></p>
+      <details class="how"><summary>How this is figured</summary><p id="howNeed"></p></details>
+    </div>
+  </section>
+
+  <section class="sec ringsec" id="ring" aria-labelledby="ringH">
+    <div class="ring-stage">
+      <a class="skip" href="#figured">Skip the tour</a>
+      <div class="in">
+        <div class="sec-h" id="ringHead"><p class="eyebrow">Your whole picture, in one place</p><h2 id="ringH">Where you are, and what it could take.</h2></div>
+        <div class="bento" id="bento">
+          <div class="tile t-ring panel rv" id="tRing">
+            <i class="skin" id="ringSkin" aria-hidden="true"></i>
+            <div class="ringw" id="ringW">
+              <svg viewBox="0 0 220 220" role="img" aria-labelledby="ringT">
+                <title id="ringT">What you have invested could grow to by the age you picked, against your FI number at that age</title>
+                <defs><linearGradient id="ringg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#9A7621"/><stop offset=".5" stop-color="#FFF0B0"/><stop offset="1" stop-color="#D6B052"/></linearGradient></defs>
+                <circle class="track" cx="110" cy="110" r="94"/>
+                <circle class="fill" id="ringFill" cx="110" cy="110" r="94" transform="rotate(-90 110 110)" stroke-dasharray="0 620"/>
+                <text class="big num" id="ringPct" x="110" y="120" text-anchor="middle">3%</text>
+                <text class="cap" id="ringCap" x="110" y="141" text-anchor="middle"><tspan x="110">OF YOUR FI NUMBER </tspan><tspan x="110" dy="14" id="ringCapB">BY 65</tspan></text>
+              </svg>
+            </div>
+            <div class="tile-t" id="ringTxt"><p class="eyebrow">Invested so far</p><p class="tile-n num" id="tSaved">$50,000</p><p class="tile-s" id="tSavedS"></p></div>
+          </div>
+          <div class="tile panel rv" id="tMonth"><p class="eyebrow">Each month</p><p class="tile-n num" id="tNeed">$0</p><p class="tile-s" id="tNeedS"></p></div>
+          <div class="tile panel rv" id="tAge"><p class="eyebrow" id="tWhenK">Around age</p><p class="tile-n num" id="tWhen">65</p><p class="tile-s" id="tWhenS"></p></div>
+          <div class="tile panel t-assume rv" id="tAssume">
+            <p class="eyebrow">What this assumes</p>
+            <ul class="assume">
+              <li><b class="num" id="asG">9%</b>a year growth</li>
+              <li><b class="num" id="asI">3%</b>a year inflation</li>
+              <li><b class="num" id="asR">4%</b>rule of thumb</li>
+              <li><b>No</b>taxes or fees counted</li>
+            </ul>
+            <p class="tile-s">An estimate based on the assumptions above, not a prediction. The growth is a hypothetical market return, not the return of any insurance or annuity product. <a class="ratego" href="#rateWhen">Change the growth rate</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="floats" aria-hidden="true">
+        <span class="fl">Invested so far <b class="num" id="flSaved">$50,000</b></span>
+        <span class="fl">FI number <b class="num" id="flFi">$3,640,894</b></span>
+        <span class="fl"><b class="num" id="flG">9%</b> a year, a hypothetical market return</span>
+        <span class="fl">Hypothetical</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="lite" id="detail">
+  <section class="sec" id="figured">
+    <div class="in">
+      <div class="sec-h rv"><p class="eyebrow">The detail</p><h2>How this is figured</h2><p class="lead">Every number on this page comes from a few plain assumptions, and here they are in one place.</p></div>
+      <ul class="asm rv">
+        <li><b class="num" id="asmG">9%</b><strong>Growth each year</strong><span>An assumed rate for your invested money, a hypothetical market return, not the return of any insurance or annuity product. Actual returns vary and are never guaranteed. <a class="ratego" href="#cGrow">Change it in the full calculator</a></span></li>
+        <li><b class="num" id="asmI">3%</b><strong>Inflation each year</strong><span>Counted in your FI number up to the age you picked, so it is in the dollars of that year.</span></li>
+        <li><b class="num" id="asmR">4%</b><strong>Rule of thumb</strong><span>A common starting point for what someone might take out each year, and not a promise.</span></li>
+        <li><b>None</b><strong>Taxes and fees</strong><span>They are left out to keep the picture simple, and they could lower these numbers.</span></li>
+      </ul>
+      <dl class="math rv">
+        <div><dt>Your FI number</dt><dd id="mathFi"></dd></div>
+        <div><dt>When</dt><dd id="mathWhen"></dd></div>
+        <div><dt>Each month</dt><dd id="mathNeed"></dd></div>
+      </dl>
+      <p class="note" id="figNote"></p>
+    </div>
+  </section>
+
+  </div>
+
+  <div class="after" id="after">
+  <section class="sec calc" id="unlock">
+    <div class="in">
+      <div class="sec-h rv"><p class="eyebrow">The full calculator · When can I retire?</p><h2 class="ans-h" id="calcAns">Your invested money alone could get there around <b class="num">age 96</b>.</h2><p class="when-h" id="calcS"></p><p class="lead" id="unlockH">Here's your full calculator. Move any number and the whole page follows.</p></div>
+      <div class="panel chartbox rv" id="chartBox">
+        <div class="body" id="chartBody">
+          <h3>Savings, year by year</h3>
+          <div class="plot" id="plot">
+            <div class="lg-row">
+              <ul class="lg" aria-label="What the colors on the chart mean">
+                <li><i class="k1" aria-hidden="true"></i>What you have invested</li>
+                <li><i class="k2" aria-hidden="true"></i>Still lacking</li>
+                <li><i class="k3" aria-hidden="true"></i>Path to the FI number</li>
+              </ul>
+              <div class="seg2 vsw" role="group" aria-label="Show the chart or a table"><button type="button" id="vChart" aria-pressed="true">Chart</button><button type="button" id="vTable" aria-pressed="false">Table</button></div>
+            </div>
+            <div class="plot-w" id="plotW"><svg id="chart" viewBox="0 0 560 300" role="img" aria-label="Hypothetical savings by year compared with the illustrated FI number"></svg></div>
+            <div class="tbl-w" id="tblW" hidden><table class="tbl" id="tbl"><caption class="sr">Hypothetical savings by age, the path to the FI number and the FI number in that year's dollars</caption><thead><tr><th scope="col">Age</th><th scope="col">What you have</th><th scope="col">Path would need</th><th scope="col">FI number</th></tr></thead><tbody id="tblB"></tbody></table></div>
+          </div>
+          <p class="fine" id="chartCap"></p>
+        </div>
+      </div>
+      <div class="groups">
+        <div class="panel grp rv">
+          <p class="eyebrow">What you could be saving</p>
+          <h3>Your savings</h3>
+          <div class="ctl-g">
+            <div class="ctl"><div class="ctl-t"><label for="cAdd">Monthly contribution</label><b class="num" id="cAddV">$0</b></div><input class="rng" id="cAdd" type="range" min="0" max="20000" step="50" value="0"></div>
+            <div class="ctl"><div class="ctl-t"><label for="cGrow">Assumed growth rate</label><b class="num" id="cGrowV">9%</b></div><input class="rng" id="cGrow" type="range" min="1" max="12" step="0.5" value="9" aria-describedby="cGrowN"><p class="ctl-n" id="cGrowN">A hypothetical market return, not the return of any insurance or annuity product.</p></div>
+            <div class="ctl"><div class="ctl-t"><label for="cInv">Invested so far</label><b class="num" id="cInvV">$50,000</b></div><input class="rng" id="cInv" type="range" min="0" max="1000000" step="1000" value="50000"></div>
+            <div class="ctl"><div class="ctl-t"><label for="cSS">Assumed Social Security and pension</label><b class="num" id="cSSV">$0</b></div><input class="rng" id="cSS" type="range" min="0" max="6000" step="50" value="0"></div>
+          </div>
+        </div>
+        <div class="panel grp rv">
+          <p class="eyebrow">What it is built from</p>
+          <h3>Your FI number</h3>
+          <div class="ctl-g">
+            <div class="ctl"><div class="ctl-t"><label for="cAge">Current age</label><b class="num" id="cAgeV">35</b></div><input class="rng" id="cAge" type="range" min="18" max="75" step="1" value="35"></div>
+            <div class="ctl"><div class="ctl-t"><label for="cRet">Retirement age</label><b class="num" id="cRetV">65</b></div><input class="rng" id="cRet" type="range" min="40" max="80" step="1" value="65"></div>
+            <div class="ctl"><div class="ctl-t"><label for="cSpend">Monthly spending you want</label><b class="num" id="cSpendV">$5,000</b></div><input class="rng" id="cSpend" type="range" min="1000" max="20000" step="100" value="5000"></div>
+            <div class="ctl"><div class="ctl-t"><label for="cInfl">Assumed inflation</label><b class="num" id="cInflV">3%</b></div><input class="rng" id="cInfl" type="range" min="0" max="6" step="0.5" value="3"></div>
+          </div>
+        </div>
+      </div>
+      <p class="note" id="calcNote"></p>
+      <details class="how"><summary>How this is calculated</summary><p id="howCalc"></p></details>
+      <p class="fine lic" data-lic>Chad Miller is a licensed Florida insurance agent. He is not a registered investment adviser or broker, and this site does not give investment, tax or legal advice.</p>
+    </div>
+  </section>
+  <section class="sec say" id="comes">
+    <div class="in">
+      <p class="eyebrow">The bigger picture</p>
+      <h2>Where a conversation with Chad comes in.</h2>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="lead">Yearly spending is often the hard part to pin down. A conversation with Chad looks at the whole picture, including how life insurance and annuities could fit.</p>
+      <div class="acts"><a class="btn btn-line" href="#parts">See the three parts</a></div>
+    </div>
+  </section>
+
+  <section class="sec" id="parts">
+    <div class="in">
+      <div class="sec-h"><p class="eyebrow">The whole picture, in three parts</p><h2 id="partsH">Each part is something we could talk through.</h2></div>
+      <div class="tabs" id="partTabs" role="tablist" aria-labelledby="partsH" hidden>
+        <button type="button" role="tab" id="pt1" aria-controls="pp1" aria-selected="true"><b>1</b><span>Your budget</span></button>
+        <button type="button" role="tab" id="pt2" aria-controls="pp2" aria-selected="false"><b>2</b><span>Your FI number</span></button>
+        <button type="button" role="tab" id="pt3" aria-controls="pp3" aria-selected="false"><b>3</b><span>Your time and savings</span></button>
+      </div>
+      <ol class="cards" id="partList">
+        <li id="pp1"><b>1</b><h3>Your budget</h3><p>What you spend each month now, and what you might want to spend later.</p><button class="btn btn-line" type="button" data-talk="budget">Help me build a budget</button></li>
+        <li id="pp2"><b>2</b><h3>Your FI number</h3><p>The target that pulls it all together: when you might stop working, what could still pay you, and the amount it could take.</p><button class="btn btn-line" type="button" data-talk="fi">Is my FI number reachable?</button></li>
+        <li id="pp3"><b>3</b><h3>Your time and savings</h3><p>How many years there could be, what you have invested so far, and what you might add each month.</p><button class="btn btn-line" type="button" data-talk="invest">Talk about my savings</button></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="tools">
+    <div class="in">
+      <div class="sec-h rv"><p class="eyebrow">Additional tools<span class="htag">Hypothetical</span></p><h2>Your FI number is before taxes.</h2><p class="lead">These two free tools show how the kind of account you use could change what you keep.</p></div>
+      <div class="tools">
+        <div class="panel tool rv">
+          <p class="eyebrow" id="toolK1">While you save · your $1,500 a month, three ways</p>
+          <p class="tool-for">For the years you're putting money in.</p>
+          <ul class="bars">
+            <li><b>Taxable</b><em>could keep least</em><i aria-hidden="true"><span style="--f:.62"></span></i></li>
+            <li><b>Tax deferred</b><em>could keep more</em><i aria-hidden="true"><span style="--f:.81"></span></i></li>
+            <li><b>Tax exempt</b><em>could keep most</em><i aria-hidden="true"><span style="--f:1"></span></i></li>
+          </ul>
+          <p class="fine">A hypothetical picture at one set of tax rates. Your order could be different.</p>
+          <a class="btn btn-line btn-out" href="accounts.html">See which account could keep more <span class="arw" aria-hidden="true">→</span></a>
+        </div>
+        <div class="panel tool rv">
+          <p class="eyebrow">When you take it out · what taxes could take</p>
+          <p class="tool-for">For the years you're living on it.</p>
+          <ul class="bars">
+            <li><b>401(k) or IRA</b><em>could be taxed as income</em><i aria-hidden="true"><span style="--f:.7"></span></i></li>
+            <li><b>Taxable account</b><em>gains could be taxed</em><i aria-hidden="true"><span style="--f:.85"></span></i></li>
+            <li><b>Roth</b><em>could come out tax free</em><i aria-hidden="true"><span style="--f:1"></span></i></li>
+          </ul>
+          <p class="fine">A hypothetical picture. Rules and rates change, and yours could differ.</p>
+          <a class="btn btn-line btn-out" href="taxes.html">See what taxes could take <span class="arw" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec say" id="talkit">
+    <div class="in">
+      <p class="eyebrow">Whenever you're ready</p>
+      <h2>Talk it through.</h2>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="lead">Send me your illustration and we can go over it together, by email or a call, whichever you like.</p>
+      <div class="acts duo"><a class="btn btn-gold" href="https://tidycal.com/chad-miller/60-minute-meeting-1jxz4je" target="_blank" rel="noopener noreferrer">Book a call with Chad</a><button class="btn-link" type="button" data-talk="plan">Talk about my next steps <span class="arw" aria-hidden="true">→</span></button></div>
+      <p class="fine lic" data-lic>Chad Miller is a licensed Florida insurance agent. He is not a registered investment adviser or broker, and this site does not give investment, tax or legal advice.</p>
+    </div>
+  </section>
+  </div>
+  </div></div>
+  </div>
+</main>
+
+<footer><div class="in foot">
+  <p>For education and illustration only. This is not financial, tax, legal or investment advice, and it does not recommend any product. Results are hypothetical illustrations, not predictions. Actual returns vary and are not guaranteed.</p>
+  <p><a href="https://chad22miller-ship-it.github.io/financial-needs-analysis/terms.html" target="_blank" rel="noopener">Terms and Privacy Policy</a> &middot; <a href="terms.html#privacy" target="_blank" rel="noopener">Privacy</a></p>
+  <p class="lic" data-lic>Chad Miller is a licensed Florida insurance agent. He is not a registered investment adviser or broker, and this site does not give investment, tax or legal advice.</p>
+  <p>This site is for adults 18 and over.</p>
+  <p>Chad Miller · 6750 Harding St, Hollywood, FL 33024 · (385) 520-3988 · the1moneymanager@gmail.com</p>
+  <p>Version 4, one idea per screen with scroll moves. Nothing typed on this page is saved or sent.</p>
+</div></footer>
+
+<nav class="rail" aria-label="Sections of this page">
+  <ol>
+    <li><a href="#top"><span>Start: When can you retire?</span></a></li>
+    <li><a href="#two"><span>The two questions</span></a></li>
+    <li><a href="#day"><span>What an FI number is</span></a></li>
+    <li><a href="#form"><span>Three quick taps to your number</span></a></li>
+    <li data-gate hidden><a href="#signin"><span>Sign in to see how you could get there</span></a></li>
+    <li data-lock hidden><a href="#next"><span>What comes next</span></a></li>
+    <li data-lock hidden><a href="#fly"><span>The years ahead</span></a></li>
+    <li data-lock hidden><a href="#progress"><span>When can I retire?</span></a></li>
+    <li data-lock hidden><a href="#todo"><span>How much do I need to save each month?</span></a></li>
+    <li data-lock hidden><a href="#ring"><span>Your whole picture</span></a></li>
+    <li data-lock hidden><a href="#figured"><span>How this is figured</span></a></li>
+    <li data-lock hidden><a href="#unlock"><span>The full calculator</span></a></li>
+    <li data-lock hidden><a href="#comes"><span>The bigger picture</span></a></li>
+    <li data-lock hidden><a href="#parts"><span>The three parts</span></a></li>
+    <li data-lock hidden><a href="#tools"><span>Additional tools</span></a></li>
+    <li data-lock hidden><a href="#talkit"><span>Talk it through</span></a></li>
+  </ol>
+</nav>
+
+<div class="ov" id="talk" hidden role="dialog" aria-modal="true" aria-labelledby="talkH">
+  <form class="panel sheet" id="talkForm" novalidate>
+    <button class="x" type="button" id="talkX" aria-label="Close">×</button>
+    <h2 id="talkH">Let's talk about your plan</h2>
+    <p id="tkIntro">Tell me a little about where you are and I'll reach out to go over it with you.</p>
+    <div class="fld"><label for="tkTopic">What would you like to talk about?</label>
+      <select id="tkTopic"><option value="plan">My overall plan</option><option value="fi">My FI number</option><option value="debt">Paying off debt</option><option value="protect">Protecting my income</option><option value="budget">Create a budget</option><option value="tax">Taxes</option><option value="invest">Investment strategy</option></select></div>
+    <div class="fld"><span id="tkReachL" style="font:600 14px/1.3 var(--sans);color:var(--ink-2)">How should we reach you?</span>
+      <div class="seg2" role="group" aria-labelledby="tkReachL"><button type="button" data-reach="email" aria-pressed="true">Email me</button><button type="button" data-reach="call" aria-pressed="false">Call me</button></div></div>
+    <div class="fld" id="tkPhoneW" hidden><label for="tkPhone">Phone number</label><input class="inp" id="tkPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24"></div>
+    <div class="fld"><label for="tkMsg" id="tkMsgL">What would you like help with most?</label><p class="fine pii" id="tkPii">Please do not enter Social Security numbers, account numbers or health details.</p><textarea id="tkMsg" aria-describedby="tkPii" maxlength="600" placeholder="For example: I want to know if I'm on track."></textarea></div>
+    <div class="fld"><label for="tkWhere">Where are you? City or state (optional)</label><input class="inp" id="tkWhere" type="text" maxlength="80"></div>
+    <p class="err" id="tkErr" role="alert"></p>
+    <button class="btn btn-gold" type="submit">Send my request</button>
+    <p class="fine" style="text-align:center;margin:0">Rather pick a time yourself? <a href="https://tidycal.com/chad-miller/60-minute-meeting-1jxz4je" target="_blank" rel="noopener noreferrer">Book a call with Chad</a>. It opens TidyCal, a separate scheduling site.</p>
+    <p class="fine lic" style="text-align:center;margin:0" data-lic>Chad Miller is a licensed Florida insurance agent. He is not a registered investment adviser or broker, and this site does not give investment, tax or legal advice.</p>
+    <p class="ok" id="tkOk" hidden>Mockup only: nothing was saved or sent. On the real site this request and the numbers on your screen would go to Chad.</p>
+  </form>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var REDUCED=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var GROW=0.09,INFL=0.03;   /* assumed yearly growth and inflation behind the "years" line and the chart */
+var S={spend:5000,saved:50000,age:35,retire:65,rate:4,step:1,add:0,grow:9,infl:3,ss:0};   /* add, grow, infl, ss: the full calculator's own controls (add starts at $0) */   /* nothing is added each month on this page: every answer grows from what is invested alone */   /* rate: the 4% rule of thumb, fixed */
+function NOTEF(){return 'This is an estimate based on the assumptions above, not a prediction. It assumes '+pc(GROW)+'% a year growth (a hypothetical market return, not the return of any insurance or annuity product) and '+pc(INFL)+'% a year inflation, counted in the FI number up to the age you picked, a monthly amount that stays the same each month, and it ignores taxes and fees. Actual results could differ and are not guaranteed.'}
+/* the licensed agent line (Chad 11-28 compliance list, item 2): one setting builds every copy; the license number shows only once it is filled in */
+var LICENSE={name:"Chad Miller",state:"Florida",type:"insurance agent",number:""};
+function licLine(){var L=LICENSE,n=String(L.number||'').trim();return L.name+' is a licensed '+L.state+' '+L.type+(n?', license #'+n:'')+'. He is not a registered investment adviser or broker, and this site does not give investment, tax or legal advice.'}
+$$('[data-lic]').forEach(function(e){e.textContent=licLine()});
+
+function money(n){return isFinite(n)?'$'+Math.round(n).toLocaleString('en-US'):'n/a'}   /* never NaN or Infinity on the page */
+function num(s){var v=parseFloat(String(s).replace(/[^0-9.]/g,''));return isFinite(v)?v:null}
+function pc(v){return +(v*100).toFixed(1)}   /* a rate as a percent, with a half point when there is one */
+function setRates(){GROW=S.grow/100;INFL=S.infl/100}
+function fiNow(){return Math.max(0,S.spend-S.ss)*12/(S.rate/100)}   /* the spending the FI number has to cover is what Social Security and pensions do not */   /* in today's dollars: shown once, under the reveal, and used for the age test */
+function fi(){return fiNow()*Math.pow(1+INFL,Math.max(0,S.retire-S.age))}   /* THE FI number: with inflation to the age they picked (Chad, every page) */
+function pctText(p){return p>=10?Math.round(p)+'%':(p>=1?(Math.round(p*10)/10)+'%':(p>0?'under 1%':'0%'))}
+
+/* hero curves: nine compound-growth lines, each at a higher yearly rate */
+(function(){var d='';for(var i=0;i<9;i++){var r=0.014+i*0.0042,p='';for(var x=0;x<=100;x+=2){var y=98-(Math.exp(r*x)-1)*(8+i*2.4);p+=(x?'L':'M')+x+' '+y.toFixed(2)+' '}d+='<path d="'+p+'" opacity="'+(0.26+i*0.06).toFixed(2)+'"/>'}$('#curves').innerHTML=d})();
+
+/* years for what is invested to reach the FI number: compared year by year with an FI number that rises with inflation, which is the same test as
+   growth less inflation against today's figure. rows are in each year's own dollars. */
+function path(add){
+  add=add||0;
+  var j=Math.pow(1+GROW,1/12)-1,now=fiNow(),bal=S.saved,rows=[bal],reach=bal>=now?0:null,goal=fi();
+  for(var k=1;S.age+k<=100;k++){
+    for(var m=0;m<12;m++) bal=bal*(1+j)+add;   /* a flat amount at each month's end, at the monthly rate of the yearly growth */
+    rows.push(bal);
+    if(reach===null&&bal>=now*Math.pow(1+INFL,k)) reach=k;   /* the FI number rises with inflation each year */
+  }
+  return {rows:rows,reach:reach,goal:goal,add:add};
+}
+/* "How much do I need to save each month?": the whole monthly amount that would just reach the number by the retirement age they picked,
+   with the same growth, inflation and month-end deposits as path(), so the two answers agree */
+var RET=[50,55,60,62,65,67,70,75];
+function fixRetire(){if(S.retire<=S.age){for(var i=0;i<RET.length;i++){if(RET[i]>S.age){S.retire=RET[i];break}}}}   /* the retirement age is always after the current age */
+function needed(){
+  var j=Math.pow(1+GROW,1/12)-1,n=(S.retire-S.age)*12,g=Math.pow(1+j,n);   /* flat: the same amount each month, in the dollars of the FI number */
+  return n>0?Math.max(0,(fi()-S.saved*g)*j/(g-1)):0;
+}
+var vis=REDUCED?1:0;
+function paintArc(){
+  var p=grown().pct,len=Math.PI*120;
+  $('#arcFill').setAttribute('stroke-dasharray',(len*p/100*vis).toFixed(1)+' '+(len+20));
+}
+/* the percent on the ring, the arc and the tiles: what is already saved could grow to by the retirement age at the assumed growth,
+   divided by the FI number at that same age. Money added each month is left out on purpose (the age and the chart count it). */
+function grown(){
+  var n=Math.max(0,S.retire-S.age),gv=S.saved*Math.pow(1+GROW,n),fa=fi();
+  return {n:n,grown:gv,fiAt:fa,pct:fa>0?Math.min(100,gv/fa*100):0};
+}
+function growWords(G){
+  if(!(S.saved>0)) return 'Add what you have invested to see how far along you could be.';
+  return 'Your <b>'+money(S.saved)+'</b> invested could grow to about <b>'+money(G.grown)+'</b> by '+S.retire+'. With '+pc(INFL)+'% inflation, your FI number at '+S.retire+' is about <b>'+money(G.fiAt)+'</b>, so '
+    +(G.pct>=100?'it could cover your FI number by then.':'that is about '+pctText(G.pct)+' of the way.');
+}
+var PAINTED=false;
+function paint(){
+  setRates();
+  var goal=fi(),P=path(0),C=path(S.add),G=grown(),p=G.pct;
+  setT('#fiT',money(goal));if(fiSeen&&S.step===4) fiTo(goal,520);else if(!fiRaf){fiShown=goal;fiSet(goal)}
+  var yr=S.retire-S.age;
+  $('#fiS').innerHTML='In this illustration, that amount at age '+S.retire+' could support what <b>'+money(S.spend)+' a month</b> buys today, with '+pc(INFL)+'% a year of inflation counted.';
+  $('#fiF').textContent='About '+money(fiNow())+' in today\'s dollars.';
+  $('#fiGo').textContent='See how to get to '+money(goal);   /* the button names the number they just saw */
+  var yrs=P.reach?Math.ceil(P.reach):0,ta=S.retire,need=needed(),nd=Math.round(need),d=S.age+yrs-ta;
+  /* the pinned strip: before sign-in it shows the FI number only */
+  $('#pinFi').textContent=money(goal);
+  $('#pinNeed').textContent=!UNLOCKED?'Sign in to see':(P.reach===0?'$0':money(need));
+  var cy=C.reach?Math.ceil(C.reach):0;
+  $('#pinWhen').textContent=!UNLOCKED?'Sign in to see':(C.reach===0?'Already covered':(C.reach?'Around age '+(S.age+cy):'Not by age 100'));   /* the strip follows the full calculator */
+  syncCalc();
+  $$('.strip button[data-age]').forEach(function(b){b.setAttribute('aria-pressed',String(+b.getAttribute('data-age')===S.age))});
+  $$('.strip button[data-v]').forEach(function(b){b.setAttribute('aria-pressed',String(+b.getAttribute('data-v')===S.spend))});
+  $$('.tap[data-saved]').forEach(function(b){b.setAttribute('aria-pressed',String(+b.getAttribute('data-saved')===S.saved))});
+  $$('.strip button[data-ret]').forEach(function(b){var v=+b.getAttribute('data-ret');b.disabled=v<=S.age;b.setAttribute('aria-pressed',String(v===S.retire))});   /* a retirement age at or under the current age cannot be picked */
+  setH('#howFi',howFiText(goal));
+  /* everything below belongs to the part behind the sign-in. Until then it keeps the sample figures from the first paint (the starting examples),
+     so none of the visitor's own answers sit in the blurred teaser. */
+  if(!UNLOCKED&&PAINTED){fitPairs();return}
+  PAINTED=true;
+  var zero=!(S.saved>0);$('#arcPct').closest('svg').classList.toggle('zero',zero);
+  $('#arcPct').textContent=zero?'Your starting line':(p>0&&p<1?'<1%':Math.round(p)+'%');
+  $('#arcH').textContent=zero?'This is your starting line.':(p>=100?'What you have invested could cover your FI number by '+S.retire+'.':'What you have invested could reach about '+pctText(p)+' of your FI number by '+S.retire+'.');
+  $('#arcP').innerHTML=growWords(G);setT('#arcCap','OF YOUR FI NUMBER BY '+S.retire);
+  /* answer 1: about what age the savings could reach the number at the pace they are on */
+  var ah=$('#whenAns'),head,sent;
+  if(P.reach===0){head='In this illustration, you could <b class="num" id="whenBig">already be there</b>.';sent='What you have invested already covers your FI number.'}
+  else if(P.reach){head='Your invested money alone could get there around <b class="num" id="whenBig">age '+(S.age+yrs)+'</b>.';
+    sent=d===0?'That is the age you picked.':(d<0?'That is '+(-d)+(d===-1?' year':' years')+' before the age you picked.'
+      :'That is '+d+(d===1?' year':' years')+' after the age you picked, and about <b>'+money(need)+' a month</b> could bring it back to '+ta+'.')}
+  else{head='Your invested money alone does not reach your FI number <b class="num" id="whenBig">by age 100</b>.';sent='About <b>'+money(need)+' a month</b> could get you there by '+ta+'.'}
+  setH('#whenAns',head);ah.classList.toggle('long',!P.reach);setH('#whenH',sent);
+  $('#whenNote').textContent=NOTEF();
+  /* answer 2: one monthly amount, aimed at the retirement age they picked */
+  $('#needAmt').textContent=money(need);
+  $('#needS').innerHTML=P.reach===0?'In this illustration there is no gap to close, because what you have invested already covers your FI number.'
+    :(nd===0?'In this illustration, what you have invested could grow to your FI number by age '+ta+' without adding more.'
+    :'Putting away about <b>'+money(need)+' a month</b> could get you there by age '+ta+', which is about <b>'+(ta-S.age)+((ta-S.age)===1?' year':' years')+'</b> from now. '
+      +(nd>S.spend?' That is a lot to put away in '+(ta-S.age)+((ta-S.age)===1?' year':' years')+', so a later retirement age or a lower spending target could bring it down.':''));
+  $('#needNote').textContent=NOTEF();
+  paintCalc(C,need);paintExtra(goal,p,ta);paintArc();drawChart(C);paintV4(P,need,goal,p,yrs);fitPairs();
+}
+/* the year by year chart, one fixed look: a black plot, white for what you have and are saving, burgundy for what is still lacking, and a gold
+   dashed path to the FI number. The scale comes from the FI number alone (one nice tick above it), so the path always ends at the top right and
+   the axis does not jump as savings change. When the savings run ahead, the white is simply cut off by the top edge of the plot. */
+function niceTicks(max,cnt){
+  var raw=max/cnt,mag=Math.pow(10,Math.floor(Math.log(raw)/Math.LN10)),nm=raw/mag;
+  var st=(nm<=1?1:nm<=2?2:nm<=2.5?2.5:nm<=5?5:10)*mag;
+  var top=Math.ceil(max/st-1e-9)*st,ticks=[];
+  for(var v=0;v<=top+st/2;v+=st) ticks.push(+v.toFixed(6));
+  return {ticks:ticks,top:top};
+}
+function compact(v){return v>=1e6?'$'+(+(v/1e6).toFixed(2))+'M':(v>=1e3?'$'+Math.round(v/1e3)+'K':'$'+Math.round(v))}
+function drawChart(P){
+  $('#chartCap').textContent='Hypothetical: '+money(S.saved)+' invested now'+(S.add>0?' plus '+money(S.add)+' a month':', nothing added')+', at an assumed '+pc(GROW)+'% yearly growth (a hypothetical market return, not the return of any insurance or annuity product), with '+pc(INFL)+'% a year inflation counted, in the dollars of each year. Not a forecast. Actual returns vary.';
+  var svg=$('#chart'),W=Math.floor(svg.parentNode.clientWidth),tableOn=!$('#tblW').hidden;
+  if(W<120&&!tableOn) return;   /* not on the page yet (behind the sign-in) */
+  if(W<120) W=Math.floor($('#plot').clientWidth)||560;
+  var H=Math.round(Math.min(380,Math.max(250,W*0.52))),m={l:W<460?48:58,r:16,t:30,b:38},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  var n=Math.max(1,S.retire-S.age),goal=P.goal,need=needed(),j=Math.pow(1+GROW,1/12)-1,bal=[],way=[],k,g;
+  /* the gold path: what is invested plus the monthly amount it could take, so it ends on the FI number at the age they picked. If nothing more is needed,
+     it is a steady climb from what is saved to the FI number (or level at the FI number when that is already covered). */
+  for(k=0;k<=n;k++){
+    g=Math.pow(1+j,12*k);bal.push(P.rows[k]);
+    way.push(need>0?S.saved*g+need*(g-1)/j:(S.saved>0&&S.saved<goal?S.saved*Math.pow(goal/S.saved,k/n):goal));
+  }
+  way[n]=goal;
+  var tk=niceTicks((goal>0?goal:Math.max(bal[n],1))*1.06,4),yMax=tk.top;   /* the scale is the FI number's; with no FI number to cover, the balance's */
+  var X=function(i){return m.l+(i/n)*iw},Y=function(v){return m.t+ih-(v/yMax)*ih};
+  var pts=function(a){return a.map(function(v,i){return X(i).toFixed(1)+','+Y(v).toFixed(1)})};
+  var bT=pts(bal),nT=pts(way),uT=pts(bal.map(function(v,i){return Math.max(v,way[i])})),y0=Y(0).toFixed(1);
+  var lack=bal.some(function(v,i){return way[i]-v>goal*.001}),gapEnd=goal-bal[n];
+  var s='<defs><clipPath id="chartClip"><rect x="'+m.l+'" y="'+m.t+'" width="'+iw+'" height="'+ih+'"/></clipPath></defs>';
+  s+='<rect class="pl" x="0" y="0" width="'+W+'" height="'+H+'"/>';
+  s+='<g clip-path="url(#chartClip)"><path class="have" d="M'+X(0).toFixed(1)+','+y0+' L'+bT.join(' L')+' L'+X(n).toFixed(1)+','+y0+' Z"/>';
+  if(lack) s+='<path class="lack" d="M'+uT.join(' L')+' L'+bT.slice().reverse().join(' L')+' Z"/>';
+  s+='</g>';
+  tk.ticks.forEach(function(v){
+    var y=Y(v);
+    s+='<line class="'+(v===0?'base':'gl')+'" x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'"/><text class="ax ay" x="'+(m.l-8)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end">'+compact(v)+'</text>';
+  });
+  var step=1,last=-99;
+  [1,2,5,10,20].some(function(st){step=st;return iw/(Math.floor(n/st)+1)>=44});
+  for(k=0;k<=n;k++){
+    if(k%step===0||k===n){
+      if(k===n&&k%step!==0&&n-last<step*0.6) continue;
+      s+='<text class="ax" x="'+X(k).toFixed(1)+'" y="'+(m.t+ih+20)+'" text-anchor="middle">'+(S.age+k)+'</text>';last=k;
+    }
+  }
+  s+='<text class="ax" x="'+(W-m.r)+'" y="'+(H-4)+'" text-anchor="end">Age</text>';
+  s+='<polyline class="way-rail" points="'+nT.join(' ')+'"/><polyline class="way" id="chartWay" points="'+nT.join(' ')+'"/>';
+  var ly=Math.max(14,Y(Math.max(goal,bal[n]))-10);
+  s+='<text class="goal-t" id="chartLab" text-anchor="end" x="'+(W-m.r-6)+'" y="'+ly.toFixed(1)+'">FI number '+compact(goal)+'</text>';
+  /* Chad 11-29: the white area names its own projected number at its right end, the way the FI number does. It sits just above the white
+     (white text on the burgundy); when that would crowd the FI number label or run off the top, it goes just inside the white in dark text. */
+  var hv=bal[n],hy=Y(Math.min(hv,yMax)),hyT=hy-9,hin=false;
+  if(hyT<m.t+14||Math.abs(hyT-ly)<18){hyT=Math.min(hy,Y(0))+19;hin=true}
+  if(hin&&hyT>Y(0)-5){hyT=Math.max(m.t+14,Math.min(hy-9,ly-18));hin=false}
+  s+='<text class="goal-t have-lab'+(hin?' in':'')+'" id="chartHave" text-anchor="end" x="'+(W-m.r-6)+'" y="'+hyT.toFixed(1)+'">You could have '+compact(hv)+'</text>';
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  svg.setAttribute('aria-label','In this illustration, your invested money could grow from '+money(S.saved)+' at age '+S.age+(S.add>0?', with '+money(S.add)+' a month added,':'')+' to '+money(bal[n])+' at age '+(S.age+n)+'. The FI number is '+money(goal)
+    +(gapEnd>goal*.001&&need>0?', which could leave a gap of '+money(gapEnd)+', and reaching it could take about '+money(need)+' a month':'')+'. Hypothetical, not a forecast.');
+  svg.innerHTML=s;
+  var tb='';for(k=0;k<=n;k++) tb+='<tr><td>'+(S.age+k)+'</td><td>'+money(bal[k])+'</td><td>'+money(way[k])+'</td><td>'+money(fiNow()*Math.pow(1+INFL,k))+'</td></tr>';
+  var tbb=$('#tblB');if(tbb._h!==tb){tbb._h=tb;tbb.innerHTML=tb}
+}
+window.addEventListener('resize',function(){setRates();drawChart(path(S.add))});
+
+/* the three tap questions */
+$$('.strip button[data-age]').forEach(function(b){b.addEventListener('click',function(){S.age=+b.getAttribute('data-age');fixRetire();paint()})});
+$$('.strip button[data-ret]').forEach(function(b){b.addEventListener('click',function(){S.retire=+b.getAttribute('data-ret');paint()})});
+$$('.strip button[data-v]').forEach(function(b){b.addEventListener('click',function(){S.spend=+b.getAttribute('data-v');paint()})});
+/* the pace inputs, in the "When can I retire?" section */
+[['savedIn','saved',5e7,'savedR']].forEach(function(a){var el=$('#'+a[0]),r=$('#'+a[3]);
+  function syncR(){var mx=+r.max,v=Math.min(mx,S[a[1]]);r.value=v;r.style.setProperty('--f',mx?v/mx:0);r.setAttribute('aria-valuetext','$'+S[a[1]].toLocaleString('en-US'))}
+  el.addEventListener('input',function(){var v=num(el.value);S[a[1]]=v===null?0:Math.min(a[2],Math.round(v));syncR();paint()});
+  el.addEventListener('blur',function(){el.value=S[a[1]].toLocaleString('en-US')});
+  r.addEventListener('input',function(){S[a[1]]=+r.value;el.value=S[a[1]].toLocaleString('en-US');syncR();paint()});
+  syncR()});
+$$('.tap[data-saved]').forEach(function(b){b.addEventListener('click',function(){
+  var r=$('#savedR');r.value=b.getAttribute('data-saved');r.dispatchEvent(new Event('input',{bubbles:true}));
+})});
+/* ===== gold shimmer confetti over the whole screen when the FI number is revealed (Chad 11-28). Foil pieces turn as they fall and
+   flash light on the face, dark on the back. It sits above the page, takes no clicks, cleans itself up, and is skipped for people who ask for less motion. ===== */
+function confetti(){
+  if(REDUCED||!window.requestAnimationFrame) return;
+  var old=document.getElementById('cfx');if(old&&old.parentNode) old.parentNode.removeChild(old);
+  var c=document.createElement('canvas');c.id='cfx';c.setAttribute('aria-hidden','true');
+  c.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2147483000';
+  var x=c.getContext&&c.getContext('2d');if(!x) return;
+  document.body.appendChild(c);
+  var dpr=Math.min(2,window.devicePixelRatio||1),W=0,H=0;
+  function size(){W=window.innerWidth;H=window.innerHeight;c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);x.setTransform(dpr,0,0,dpr,0,0)}
+  size();window.addEventListener('resize',size);
+  /* [face catching the light, face, back] : mostly gold and champagne foil, a few burgundy */
+  var FOIL=[['#FFF6CF','#E2BC55','#8A6A1C'],['#FFF6CF','#E2BC55','#8A6A1C'],['#FFF0B0','#C99A2E','#7A5A12'],['#FFFFFF','#F1E0AE','#A88A4A'],['#FFFFFF','#F1E0AE','#A88A4A'],['#E08A9C','#8E2740','#4A0F1E']];
+  var N=Math.round(Math.max(110,Math.min(260,W/5))),P=[],i,r=Math.random;
+  for(i=0;i<N;i++) P.push({x:r()*W,y:-20-r()*H*1.15,vx:(r()-.5)*1.4,vy:2.6+r()*3.6,w:6+r()*7,h:9+r()*9,rot:r()*6.28,vr:(r()-.5)*.22,ph:r()*6.28,vf:.09+r()*.16,sw:r()*6.28,f:FOIL[(r()*FOIL.length)|0],dot:r()<.14});
+  var T=4600,FADE=900,t0=0,last=0;
+  function done(){window.removeEventListener('resize',size);if(c.parentNode) c.parentNode.removeChild(c)}
+  function frame(now){
+    if(!c.parentNode) return;   /* a newer burst replaced this one */
+    if(!t0){t0=now;last=now}
+    var el=now-t0,k=Math.min(3,(now-last)/16.67),live=0,p,fl,a;last=now;
+    x.clearRect(0,0,W,H);
+    x.globalAlpha=el>T-FADE?Math.max(0,(T-el)/FADE):1;
+    for(i=0;i<N;i++){
+      p=P[i];p.sw+=.035*k;p.x+=(p.vx+Math.sin(p.sw)*.9)*k;p.y+=p.vy*k;p.rot+=p.vr*k;p.ph+=p.vf*k;
+      if(p.y>H+24) continue;
+      live++;if(p.y<-24) continue;
+      fl=Math.cos(p.ph);a=Math.abs(fl);
+      x.save();x.translate(p.x,p.y);x.rotate(p.rot);x.scale(1,Math.max(.08,a));
+      x.fillStyle=a>.86&&fl>0?p.f[0]:(fl>0?p.f[1]:p.f[2]);
+      if(p.dot){x.beginPath();x.arc(0,0,p.w*.5,0,6.2832);x.fill()}else x.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+      x.restore();
+      if(a>.965&&fl>0){   /* the glint: a small four-point star as the foil faces the light */
+        x.save();x.translate(p.x,p.y);x.globalAlpha*=.9;x.fillStyle='#FFFFFF';var g=p.w*.95;
+        x.beginPath();x.moveTo(0,-g);x.lineTo(g*.16,-g*.16);x.lineTo(g,0);x.lineTo(g*.16,g*.16);x.lineTo(0,g);x.lineTo(-g*.16,g*.16);x.lineTo(-g,0);x.lineTo(-g*.16,-g*.16);x.closePath();x.fill();
+        x.restore();
+      }
+    }
+    if(el<T&&live) requestAnimationFrame(frame);else done();
+  }
+  requestAnimationFrame(frame);
+}
+/* the pinned strip appears at the first reveal and stays; anchored scrolls land clear of it (scroll-padding-top follows its height) */
+var pin=$('#pin'),pinOn=false;
+function sizePin(){if(pinOn) document.documentElement.style.setProperty('--pin-h',pin.offsetHeight+'px')}
+function showPin(){
+  if(pinOn) return;
+  pinOn=true;pin.hidden=false;document.documentElement.classList.add('pin-on');sizePin();
+  void pin.offsetHeight;pin.classList.add('show');   /* slides in from above (no slide for people who ask for less motion) */
+}
+/* the click-through, the same as Version 2: 1 age, 2 retirement age, 3 spending, 4 the number. Tabs 1 to 3 always jump, tab 4 only after the first reveal. */
+var REVEALED=false;
+function go(n,fromReveal){
+  if(n===4&&!fromReveal&&!REVEALED) return;
+  S.step=n;
+  $$('.step').forEach(function(st){st.hidden=+st.getAttribute('data-step')!==n});
+  $$('#stepper li').forEach(function(li,i){var b=li.querySelector('button');li.classList.toggle('done',i+1<n);li.classList.toggle('cur',i+1===n);
+    if(i+1===n) b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+  if(n===4){
+    REVEALED=true;$('#stepper [data-tab="4"]').disabled=false;showPin();showWall();
+    if(fromReveal){confetti();fiReveal()}   /* the confetti and the count up belong to the Reveal button, not to coming back through the tab */
+    else{fiTo(fi(),0)}
+  }
+}
+$$('[data-go]').forEach(function(b){b.addEventListener('click',function(){var n=+b.getAttribute('data-go');go(n,n===4);fitPairs();var t=$('#stepper');if(t.getBoundingClientRect().top<0) t.scrollIntoView()})});
+$$('#stepper [data-tab]').forEach(function(b){b.addEventListener('click',function(){go(+b.getAttribute('data-tab'),false);fitPairs()})});
+go(1);
+
+/* the arc fills as it scrolls into view */
+var tick=false;
+function onScroll(){tick=false;var mx=document.documentElement.scrollHeight-window.innerHeight;$('#progFill').style.transform='scaleX('+(mx>0?Math.min(1,Math.max(0,window.scrollY/mx)):0).toFixed(4)+')';sizePin();if(REDUCED){vis=1}else if(UNLOCKED){var r=$('#progress .arc').getBoundingClientRect(),h=window.innerHeight;vis=Math.max(vis,Math.min(1,Math.max(0,(h-r.top-60)/(h*0.55))))}paintArc();if(UNLOCKED) theme();remeasure()}
+window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+window.addEventListener('resize',onScroll);
+if(window.ResizeObserver) new ResizeObserver(function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}}).observe(document.body);   /* the page gets taller and shorter as steps open */
+
+/* the four cards open the questionnaire on their topic. In this mockup the questionnaire saves nothing. */
+var talk=$('#talk'),lastFocus=null,reach='email';
+/* each topic has its own questionnaire: heading, one line under it, the question, and an example answer */
+var TALK={
+  plan:   ["Let's talk about your plan","Tell me a little about where you are and I'll reach out to go over it with you.","What would you like help with most?","For example: I want to know if I'm on track."],
+  fi:     ["Let's talk about your FI number","We can go over when you might stop working, what could still pay you after that, and what your number could take to reach.","When would you like to stop working, and does your FI number feel reachable?","For example: I'd like to retire around 62, my number came out around $1.5 million and I'm not sure how to get there."],
+  budget: ["Let's build your budget","We can put together a simple monthly plan that could point more of what you earn toward your goals.","Where does most of your money go each month?","For example: rent, a car payment and about $600 on food."],
+  invest: ["Let's talk about your savings","We can look at what you have put away so far and what you might add each month.","What do you have invested so far, and what are you adding each month?","For example: about $40,000 in a 401(k) and $300 a month."],
+  debt:   ["Let's talk about paying off debt","We can look at how clearing debt could free up monthly cash.","What debts are you working on?","For example: a mortgage, a car loan and two credit cards."],
+  protect:["Let's talk about protecting your income","We can look at what your household might need if a paycheck stopped.","Who counts on your income today?","For example: my spouse and two kids."],
+  tax:    ["Let's talk about taxes","We can look at how account types could change what you keep, in a hypothetical example.","Which accounts are you saving in now?","For example: a 401(k) at work and a Roth IRA."]
+};
+function paintTalk(){var t=TALK[$('#tkTopic').value]||TALK.plan;$('#talkH').textContent=t[0];$('#tkIntro').textContent=t[1];$('#tkMsgL').textContent=t[2];$('#tkMsg').setAttribute('placeholder',t[3])}
+function openTalk(topic){lastFocus=document.activeElement;$('#tkTopic').value=topic||'plan';paintTalk();$('#tkOk').hidden=true;$('#tkErr').textContent='';talk.hidden=false;document.body.style.overflow='hidden';$('#tkTopic').focus()}
+function closeTalk(){talk.hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus) lastFocus.focus()}
+$$('[data-talk]').forEach(function(b){b.addEventListener('click',function(){openTalk(b.getAttribute('data-talk'))})});
+$('#tkTopic').addEventListener('change',paintTalk);
+$('#talkX').addEventListener('click',closeTalk);
+talk.addEventListener('click',function(e){if(e.target===talk) closeTalk()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!talk.hidden) closeTalk()});
+$$('[data-reach]').forEach(function(b){b.addEventListener('click',function(){reach=b.getAttribute('data-reach');$$('[data-reach]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});$('#tkPhoneW').hidden=reach!=='call';if(reach==='call') $('#tkPhone').focus()})});
+$('#talkForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  if(reach==='call'&&$('#tkPhone').value.replace(/\D/g,'').length<7){$('#tkErr').textContent='Add a phone number, or choose Email me.';$('#tkPhone').focus();return}
+  $('#tkErr').textContent='';$('#tkOk').hidden=false;
+});
+
+/* ===== Mockup C additions: the numbers within reach of each answer, the folded explanations, the four parts one at a time, and the side rail ===== */
+function setH(sel,html){var el=$(sel);if(el&&el._h!==html){el._h=html;el.innerHTML=html}}
+function howFiText(goal){return 'I take the <b>'+money(S.spend)+' a month</b> you picked'+(S.ss>0?', less the <b>'+money(S.ss)+' a month</b> from Social Security and pensions,':'')+' and turn it into a year of spending, which is <b>'+money(Math.max(0,S.spend-S.ss)*12)+'</b>. Then I divide that by '+S.rate+'%, which is the same as multiplying by '+(100/S.rate)+'. Then I add '+pc(INFL)+'% a year of inflation for the '+Math.max(0,S.retire-S.age)+' years to age '+S.retire+', and that gives <b>'+money(goal)+'</b>. The '+S.rate+'% is a common rule of thumb for what someone might take out each year, so think of it as a starting point.'}
+function paintExtra(goal,p,ta){
+  /* every copy of the visitor's numbers on the "Change my numbers" buttons */
+  $$('[data-m]').forEach(function(el){var k=el.getAttribute('data-m'),t=(k==='age'||k==='retire')?String(S[k]):money(S[k]);if(el.textContent!==t) el.textContent=t});
+  /* "How this is figured", kept in step with the numbers and with the assumed growth and inflation */
+  var g=pc(GROW),f=pc(INFL);
+  $$('[data-rate]').forEach(function(b){b.setAttribute('aria-pressed',String(+b.getAttribute('data-rate')===S.grow))});   /* the rate choosers follow the calculator's slider */
+  setH('#howFi',howFiText(goal));
+  setH('#howWhen','I start with the <b>'+money(S.saved)+'</b> you have invested and grow it at '+g+'% a year (a hypothetical market return, not the return of any insurance or annuity product). Each year I compare it with your FI number, which rises with '+f+'% a year of inflation. The age you see is the first year that money alone could reach it, and taxes and fees are left out. The monthly amount is the one that could get you there by the age you picked.');
+  var G=grown();
+  setH('#howFar','For the percent, I grow the <b>'+money(S.saved)+'</b> you have invested at '+g+'% a year (a hypothetical market return, not the return of any insurance or annuity product) to age '+ta+', which could make about <b>'+money(G.grown)+'</b>. Then I compare it with your FI number at that age, about <b>'+money(G.fiAt)+'</b>, which counts '+f+'% a year of inflation. That is about '+(G.pct>=100?'all of it':pctText(G.pct))+'. It leaves out any money you might add each month.');
+  setH('#howNeed','I work backward from the retirement age you picked, which is <b>age '+ta+'</b>. The monthly amount stays the same every month and goes in at the end of each month, growing at '+g+'% a year (a hypothetical market return, not the return of any insurance or annuity product), so that together with what you have invested it could just reach your FI number of <b>'+money(goal)+'</b> by then. That FI number already counts '+f+'% a year of inflation.');
+}
+/* "Change my numbers": age, retirement age and spending open their tab in the box and leave a link back to the answer. Saved and added go to the two fields under the first answer. */
+var EDIT={
+  age:function(){go(1);return $('.strip button[data-age][aria-pressed=true]')||$('.strip button[data-age]')},
+  retire:function(){go(2);return $('.strip button[data-ret][aria-pressed=true]')||$('.strip button[data-ret]:not(:disabled)')},
+  spend:function(){go(3);return $('.strip button[data-v][aria-pressed=true]')||$('.strip button[data-v]')},
+  saved:function(){return $('#savedIn')}
+};
+$$('[data-edit]').forEach(function(b){b.addEventListener('click',function(){
+  var k=b.getAttribute('data-edit'),from=b.closest('section'),box=k==='age'||k==='retire'||k==='spend',t=EDIT[k]();
+  if(box){
+    if(from&&from.id){$('#backToA').setAttribute('href','#'+from.id);$('#backTo').hidden=false}
+    $('#form').scrollIntoView();
+  }else $('#pace').scrollIntoView({block:'center'});
+  if(t&&t.focus) t.focus({preventScroll:true});
+})});
+/* the four parts as tabs: one part in view at a time, arrow keys move between them. Without this script all four cards simply show. */
+(function(){
+  var bar=$('#partTabs'),list=$('#partList');if(!bar||!list) return;
+  var tabs=$$('[role=tab]',bar),panels=$$('li',list);if(tabs.length!==panels.length) return;
+  function pick(i,focus){
+    tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;panels[k].hidden=!on});
+    if(focus) tabs[i].focus();
+  }
+  list.setAttribute('role','presentation');list.classList.add('one');
+  panels.forEach(function(pn,k){pn.setAttribute('role','tabpanel');pn.setAttribute('aria-labelledby',tabs[k].id)});
+  tabs.forEach(function(t,k){
+    t.addEventListener('click',function(){pick(k)});
+    t.addEventListener('keydown',function(e){
+      var n=tabs.length,to=(e.key==='ArrowRight'||e.key==='ArrowDown')?(k+1)%n:(e.key==='ArrowLeft'||e.key==='ArrowUp')?(k+n-1)%n:e.key==='Home'?0:e.key==='End'?n-1:-1;
+      if(to>=0){e.preventDefault();pick(to,true)}
+    });
+  });
+  bar.hidden=false;pick(0);
+})();
+/* the side rail: the dot of the section crossing the middle of the screen turns gold. It only watches the scroll, it never moves it. */
+(function(){
+  var links=$$('.rail a'),cur=null;if(!links.length) return;
+  function mark(id){
+    if(id===cur) return;cur=id;
+    links.forEach(function(a){if(a.getAttribute('href')==='#'+id) a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+  }
+  mark('top');
+  if(!('IntersectionObserver' in window)) return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){var l=e.isIntersecting&&$('.rail a[href="#'+e.target.id+'"]');if(l&&!l.parentNode.hidden) mark(e.target.id)})},{rootMargin:'-46% 0px -53% 0px',threshold:0});
+  links.forEach(function(a){var el=document.getElementById(a.getAttribute('href').slice(1));if(el) io.observe(el)});
+})();
+
+/* ===== Version 4 additions: the milestone cards, the tiles, the detail lines, the count up, and the four scroll moves ===== */
+var root=document.documentElement,UNLOCKED=false;
+function NOTE4F(){return 'This is an estimate based on the assumptions above, not a prediction. It assumes '+pc(GROW)+'% a year growth (a hypothetical market return, not the return of any insurance or annuity product) and '+pc(INFL)+'% a year inflation, counted in the FI number and shown in the dollars of each year, uses the '+S.rate+'% rule of thumb, and ignores taxes and fees. Actual returns vary and are not guaranteed.'}
+function about(v){if(!isFinite(v)) return 'n/a';var u=v>=1e6?1e4:(v>=1e5?1e3:100);return money(Math.round(v/u)*u)}   /* a rounded figure, always said with "about" */
+function setT(sel,t){var el=$(sel);if(el&&el.textContent!==t) el.textContent=t}
+
+/* the FI number counts up from 0 at the first Reveal, and eases between values after that.
+   #fi (aria-hidden) is the only thing that animates. #fiT always holds the true value for screen readers. */
+var fiShown=null,fiRaf=0,fiSeen=false;
+function fiSet(v){$('#fi').textContent=money(v)}
+function fiTo(target,dur){
+  if(fiRaf&&window.cancelAnimationFrame) cancelAnimationFrame(fiRaf);
+  fiRaf=0;
+  if(REDUCED||!window.requestAnimationFrame||fiShown===null||Math.round(fiShown)===Math.round(target)){fiShown=target;fiSet(target);return}
+  var from=fiShown,t0=0,unit=Math.pow(10,Math.max(0,Math.floor(Math.log(Math.max(1,target))/Math.LN10)-3));   /* in between, round to a calm step */
+  function f(now){
+    if(!t0) t0=now;
+    var k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);
+    fiShown=k<1?from+(target-from)*e:target;
+    fiSet(k<1?Math.round(fiShown/unit)*unit:target);
+    fiRaf=k<1?requestAnimationFrame(f):0;
+  }
+  fiRaf=requestAnimationFrame(f);
+}
+function fiReveal(){
+  if(!fiSeen){fiSeen=true;if(!REDUCED&&window.requestAnimationFrame){fiShown=0;fiSet(0)}fiTo(fi(),1100)}
+  else fiTo(fi(),520);
+}
+
+/* the ring: what is saved against the FI number. ringVis runs 0 to 1 while it sweeps in. */
+var ringVis=1,RING_C=2*Math.PI*94;
+function paintRing(){
+  var p=grown().pct;if(p>0&&p<.8) p=.8;
+  $('#ringFill').setAttribute('stroke-dasharray',(RING_C*p/100*ringVis).toFixed(1)+' '+(RING_C+20).toFixed(1));
+}
+
+/* the milestone cards: today, up to three ages on the way, and the age the savings could reach the FI number. Every figure comes from path(). */
+var FLY=[],flyRender=null;
+function paintMiles(P){
+  var cs=$$('#miles .mile'),yrs=P.reach?Math.ceil(P.reach):0,list=[],seen={};
+  list.push({k:'Today',big:'Age '+S.age,s:money(S.saved)+' invested so far.',age:S.age,tick:'Today'});
+  if(P.reach!==0){
+    (P.reach?[Math.round(yrs/4),Math.round(yrs/2),Math.round(yrs*3/4)]:[10,20,30]).forEach(function(k){
+      if(k>0&&S.age+k<100&&isFinite(P.rows[k])&&(!P.reach||k<yrs)&&!seen[k]){seen[k]=1;list.push({k:'In about '+k+(k===1?' year':' years'),big:'Age '+(S.age+k),s:'Your invested money could be about '+about(P.rows[k])+'.',age:S.age+k,tick:String(S.age+k)})}
+    });
+  }
+  list.push(P.reach===0?{k:'Your FI number',big:money(P.goal),s:'In this illustration, what you have invested already covers it.',age:S.age,goal:1,tick:'FI number'}
+    :(P.reach?{k:'Around age '+(S.age+yrs),big:money(P.goal),s:'Your invested money alone could reach your FI number about here, with inflation counted to that year.',age:S.age+yrs,goal:1,tick:String(S.age+yrs)}
+    :{k:'Your FI number',big:money(P.goal),s:'Your invested money alone does not get there by age 100, and about '+money(needed())+' a month could get you there by '+S.retire+'.',age:S.age+30,goal:1,tick:'FI number'}));
+  cs.forEach(function(c,i){
+    var m=list[i];c.hidden=!m;if(!m) return;
+    c.classList.toggle('goal',!!m.goal);
+    var a=c.querySelector('[data-k]'),b=c.querySelector('[data-big]'),d=c.querySelector('[data-s]');
+    if(a.textContent!==m.k) a.textContent=m.k;if(b.textContent!==m.big) b.textContent=m.big;b.classList.toggle('long',m.big.length>10);if(d.textContent!==m.s) d.textContent=m.s;
+  });
+  FLY=list.map(function(m){return m.age});
+  var tk=list.map(function(m){return '<li>'+m.tick+'</li>'}).join(''),te=$('#flyTicks');
+  if(te._h!==tk){te._h=tk;te.innerHTML=tk}
+  if(flyRender) flyRender();
+}
+
+/* called at the end of paint(): everything Version 4 adds that shows the visitor's numbers */
+function paintV4(P,need,goal,p,yrs){
+  var g=pc(GROW),f=pc(INFL),nd=Math.round(need),ta=S.retire,covered=P.reach===0;
+  /* the big When screen */
+  setT('#flyNote',NOTE4F());setT('#figNote',NOTE4F());
+  paintMiles(P);
+  /* the tiles */
+  var zeroR=!(S.saved>0);$('#ringPct').closest('svg').classList.toggle('zero',zeroR);
+  setT('#ringPct',zeroR?'Your starting line':(p>0&&p<1?'<1%':Math.round(p)+'%'));
+  setT('#tSaved',money(S.saved));setT('#tSavedS',zeroR?'Your starting line. Add what you have invested to see how far along you could be.':growWords(grown()).replace(/<\/?b>/g,''));setT('#ringCapB','BY '+S.retire);
+  setT('#tNeed',covered?'$0':money(need));
+  setT('#tNeedS',covered?'In this illustration there is no gap to close.':(nd===0?'In this illustration, what you have invested could grow to your FI number by age '+ta+' without adding more.':'About this much a month could get you there by age '+ta+'.'));
+  var tw=$('#tWhen');
+  setT('#tWhenK',P.reach?'Around age':'Could get there');
+  setT('#tWhen',covered?'Already covered':(P.reach?String(S.age+yrs):'Not by age 100'));tw.classList.toggle('long',!P.reach);
+  setT('#tWhenS',covered?'In this illustration, what you have invested already covers your FI number.':(P.reach?'Your invested money alone could reach your FI number about then.':'Your invested money alone does not reach your FI number by age 100, and a monthly amount could change that.'));
+  setT('#flSaved',money(S.saved));setT('#flFi',money(goal));
+  setT('#toolK1','While you save \u00b7 the same savings, three ways');
+  [['#asG',g+'%'],['#asI',f+'%'],['#asR',S.rate+'%'],['#asmG',g+'%'],['#asmI',f+'%'],['#asmR',S.rate+'%'],['#flG',g+'%']].forEach(function(a){setT(a[0],a[1])});
+  /* the detail section says the same three things as the folds, in one place */
+  ['Fi','When','Need'].forEach(function(k){var src=$('#how'+k),dst=$('#math'+k);if(src&&dst&&dst._h!==src.innerHTML){dst._h=src.innerHTML;dst.innerHTML=src.innerHTML}});
+  paintRing();
+}
+
+/* the full calculator's answer: the same as the When answer at $0 a month, and with a monthly contribution counted otherwise */
+function paintCalc(C,need){
+  var a=S.add,cy=C.reach?Math.ceil(C.reach):0,d=S.age+cy-S.retire,head,sent,lead=a>0?'With <b>'+money(a)+' a month</b> on top of what you have invested, you':'Your invested money alone';
+  if(C.reach===0){head='In this illustration, you could <b class="num">already be there</b>.';sent='What you have invested already covers your FI number.'}
+  else if(C.reach){head=(a>0?lead+' could get there around ':lead+' could get there around ')+'<b class="num">age '+(S.age+cy)+'</b>.';
+    sent=d===0?'That is the age you picked.':(d<0?'That is '+(-d)+(d===-1?' year':' years')+' before the age you picked.'
+      :'That is '+d+(d===1?' year':' years')+' after the age you picked, and about <b>'+money(need)+' a month</b> could bring it back to '+S.retire+'.')}
+  else{head=(a>0?'With <b>'+money(a)+' a month</b> on top of what you have invested, the illustration does not reach':'Your invested money alone does not reach')+' your FI number <b class="num">by age 100</b>.';sent='About <b>'+money(need)+' a month</b> could get you there by '+S.retire+'.'}
+  setH('#calcAns',head);$('#calcAns').classList.toggle('long',!C.reach||a>0);setH('#calcS',sent);
+  setT('#calcNote',NOTEF());
+  setH('#howCalc','The FI number is your monthly spending'+(S.ss>0?' less <b>'+money(S.ss)+' a month</b> from Social Security and pensions':'')+', times 12, divided by '+S.rate+'%, with '+pc(INFL)+'% a year of inflation to age '+S.retire+': <b>'+money(fi())+'</b>. The white area is the <b>'+money(S.saved)+'</b> you have invested'+(a>0?' plus <b>'+money(a)+'</b> at the end of each month':'')+', growing at '+pc(GROW)+'% a year (a hypothetical market return, not the return of any insurance or annuity product). The gold path is the same start plus the one monthly amount that could just reach the FI number by '+S.retire+'. Each year the balance is compared with an FI number that rises with inflation. Taxes and fees are left out.');
+}
+var CALC=[['cAdd','add',function(v){return money(v)}],['cGrow','grow',function(v){return v+'%'}],['cInv','saved',function(v){return money(v)}],['cSS','ss',function(v){return money(v)}],
+  ['cAge','age',String],['cRet','retire',String],['cSpend','spend',function(v){return money(v)}],['cInfl','infl',function(v){return v+'%'}]];
+function syncCalc(){
+  CALC.forEach(function(c){var r=$('#'+c[0]);if(!r) return;var v=S[c[1]],mn=+r.min,mx=+r.max;if(document.activeElement!==r) r.value=Math.min(mx,Math.max(mn,v));
+    r.style.setProperty('--f',mx>mn?(Math.min(mx,Math.max(mn,v))-mn)/(mx-mn):0);setT('#'+c[0]+'V',c[2](v))});
+}
+CALC.forEach(function(c){var r=$('#'+c[0]);r.addEventListener('input',function(){
+  var v=+r.value;S[c[1]]=v;
+  if(c[1]==='age'&&S.retire<=v) S.retire=v+1;   /* the retirement age is always after the current age */
+  if(c[1]==='retire'&&v<=S.age){S.retire=S.age+1}
+  if(c[1]==='saved'){var si=$('#savedIn'),sr=$('#savedR');si.value=v.toLocaleString('en-US');sr.value=Math.min(+sr.max,v);sr.style.setProperty('--f',Math.min(+sr.max,v)/+sr.max)}
+  paint();
+})});
+/* the compact rate choosers in the two answers set the same growth rate as the full calculator's slider */
+$$('[data-rate]').forEach(function(b){b.addEventListener('click',function(){S.grow=+b.getAttribute('data-rate');paint();remeasure()})});
+$('#vChart').addEventListener('click',function(){$('#plotW').hidden=false;$('#tblW').hidden=true;this.setAttribute('aria-pressed','true');$('#vTable').setAttribute('aria-pressed','false');drawChart(path(S.add))});
+$('#vTable').addEventListener('click',function(){$('#plotW').hidden=true;$('#tblW').hidden=false;this.setAttribute('aria-pressed','true');$('#vChart').setAttribute('aria-pressed','false');drawChart(path(S.add))});
+/* the strip, the progress line and the rail read dark on white while the white section is behind them */
+var liteEl=$('#detail'),afterEl=$('#after');
+function theme(){
+  var h=window.innerHeight,lt=liteEl.getBoundingClientRect().top,at=afterEl.getBoundingClientRect().top,y1=(pinOn?pin.offsetHeight:0)+2,y2=h*.38,lit=!fadeOn||fadeT>=FX;   /* light gold behind them, and far enough into the fade */
+  root.classList.toggle('on-lite',lit&&lt<=y1&&at>y1);root.classList.toggle('rail-lite',lit&&lt<=y2&&at>y2);
+}
+
+/* ---------- the scroll moves. Built only when GSAP and ScrollTrigger are here, and only on wide screens with a mouse.
+   Everyone else keeps the plain page above (phones get a calm fade and rise, once, when the library is here). ---------- */
+var FULLQ='(min-width:1024px) and (min-height:560px), (min-width:821px) and (min-height:560px) and (pointer:fine)';
+var booted=false,late=false,ST=null,refreshT=0,lastH=0;
+function offTo(el,stop){var x=0,y=0;while(el&&el!==stop){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent}return {x:x,y:y}}
+
+function conds(){return {full:FULLQ,tall:'(min-height:560px)',reduce:'(prefers-reduced-motion: reduce)',any:'(min-width:1px)'}}
+/* three ways to run: "full" on a wide screen with a mouse, "phone" on narrow or touch screens (the same four moves, sized down, shorter pins),
+   and "calm" only for very short screens such as a phone on its side, where a pinned scene would not fit */
+function modeOf(c){return c.reduce?'still':(c.full?'full':(c.tall?'phone':'calm'))}
+function setMode(c){var m=modeOf(c);root.classList.toggle('mo',m==='full'||m==='phone');root.classList.toggle('ph',m==='phone');return m}
+
+/*FADE*/
+/* the detail section: black to light gold as a slow color fade tied to the scroll, and back to black on the way out. No edge sweeps across.
+   The ground runs black, deep bronze, gold, light gold. The words are light while the ground is dark and near black once it is light, and they
+   cross over in the middle, where the ground takes one small step so neither side ever drops under 4.5 to 1. Panels fade through clear. */
+function hex3(h){return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]}
+function mix3(a,b,u){return [a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u]}
+function sm(x){x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)}
+function css3(c,a){var r=Math.round(c[0]),g=Math.round(c[1]),b=Math.round(c[2]);return a===undefined?'rgb('+r+','+g+','+b+')':'rgba('+r+','+g+','+b+','+a.toFixed(3)+')'}
+var FK={black:hex3('#0B0B0C'),bronze:hex3('#3A2C0E'),gold:hex3('#B8932F'),lg:hex3('#F2E2AE'),wh:[255,255,255],nb:hex3('#14100A')},FX=.5;
+function fadeTokens(t){
+  var g,o={},a,s;
+  if(t<.34) g=mix3(FK.black,FK.bronze,t/.34);
+  else if(t<FX) g=mix3(FK.bronze,mix3(FK.bronze,FK.gold,.62),(t-.34)/(FX-.34));
+  else if(t<.7) g=mix3(mix3(FK.bronze,FK.gold,.77),FK.gold,(t-FX)/(.7-FX));
+  else g=mix3(FK.gold,FK.lg,(t-.7)/.3);
+  if(t<FX){
+    s=sm((t-.14)/.18);a=1-sm(t/FX);
+    o['--white']=css3(mix3(hex3('#F6F4F0'),FK.wh,s));o['--ink']=css3(mix3(hex3('#ECEBE8'),FK.wh,s));
+    o['--ink-2']=css3(mix3(hex3('#B6B5B1'),FK.wh,s));o['--ink-3']=css3(mix3(hex3('#8E8E93'),FK.wh,s));
+    o['--gold-bright']=css3(mix3(hex3('#F2C84B'),FK.wh,s));o['--gold']=css3(mix3(hex3('#A8832E'),FK.wh,s));
+    o['--panel']=o['--well']=css3(hex3('#111112'),a);o['--cell']=css3(hex3('#1A1A1C'),a);
+    o['--line']=o['--line-2']=css3(mix3(g,FK.wh,.2),a);
+    o['--area']=css3(mix3(hex3('#7A2039'),hex3('#A8405C'),s));
+  }else{
+    s=sm((t-.74)/.2);a=sm((t-FX)/(1-FX));
+    o['--white']=o['--ink']=css3(FK.nb);
+    o['--ink-2']=o['--ink-3']=css3(mix3(FK.nb,hex3('#4A3F25'),s));
+    o['--gold-bright']=o['--gold']=css3(mix3(FK.nb,hex3('#5B1427'),s));
+    o['--panel']=o['--well']=css3(hex3('#FBF3D9'),a);o['--cell']=css3(hex3('#F6EBC4'),a);
+    o['--line']=o['--line-2']=css3(mix3(mix3(g,FK.nb,.25),hex3('#C9AE62'),a),a);
+    o['--area']=css3(mix3(hex3('#3B0A17'),hex3('#5B1427'),s));
+  }
+  o['--bg']=css3(g);
+  return o;
+}
+/*END FADE*/
+/* how far the fade is, 0 black to 1 light gold: about 60% of a screen of travel on the way in, and the same on the way out.
+   It is fully black again by the time the section's bottom edge reaches the bottom of the screen, so the chart screen after it is always on black. */
+var fadeOn=false,fadeT=1;
+function liteT(){var r=liteEl.getBoundingClientRect(),h=window.innerHeight,k=Math.min(h*.6,r.height*.4);return Math.max(0,Math.min(1,(h-r.top)/k,(r.bottom-h)/k))}
+function applyFade(){
+  var t=Math.round(liteT()*250)/250;if(t===fadeT&&fadeOn===2) return;
+  fadeT=t;fadeOn=2;
+  var o=fadeTokens(t),k;for(k in o) liteEl.style.setProperty(k,o[k]);
+  theme();
+}
+function buildFade(kills){
+  fadeOn=1;applyFade();
+  ST.create({trigger:liteEl,start:'top bottom',end:'bottom top',onUpdate:applyFade,onRefresh:applyFade,onLeave:applyFade,onLeaveBack:applyFade});
+  kills.push(function(){fadeOn=false;fadeT=1;var o=fadeTokens(1),k;for(k in o) liteEl.style.removeProperty(k)});
+}
+
+/* 1. the opening, the one big move before sign-in: the page starts as a tilted, framed card floating over a gold grid,
+   the labels around it drift away at different speeds, and the card grows until it is the whole screen */
+function buildPortal(g,ph){
+  var top=$('#top');
+  g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#top',start:'top top',end:ph?function(){return '+='+Math.round(top.offsetHeight*.8)}:'+=110%',pin:true,scrub:.5,anticipatePin:1,invalidateOnRefresh:true}})
+    .fromTo('#heroCard',{transformPerspective:ph?1000:1200,rotationX:ph?6:8,scale:ph?.82:.74,y:ph?6:10,borderRadius:ph?22:28,boxShadow:'0 0 0 1px rgba(242,200,75,.55), 0 50px 130px rgba(0,0,0,.75), 0 0 120px rgba(242,200,75,.18)'},
+      {rotationX:0,scale:1,y:0,borderRadius:0,boxShadow:'0 0 0 1px rgba(242,200,75,0), 0 50px 130px rgba(0,0,0,0), 0 0 120px rgba(242,200,75,0)',ease:'power2.inOut',duration:.86},0)
+    .fromTo('#portalBg',{scale:1,opacity:1},{scale:1.9,opacity:0,ease:'power2.in',duration:.86},0)
+    .fromTo('#top svg.curves',{scale:1.3,transformOrigin:'0% 100%'},{scale:1,duration:.86,ease:'power1.out'},0)
+    .fromTo('#heroIn',{y:ph?14:26},{y:0,duration:.86,ease:'power2.out'},0)
+    .fromTo('#cue',{opacity:1},{opacity:0,duration:.1},0)
+    .to({},{duration:.14});
+  return function(){};
+}
+
+/* the three moves after sign-in. ph: the phone sizes (narrower cards, no blur, shorter pins) */
+function buildRest(g,ph){
+  var kills=[];
+  root.classList.add('sc');kills.push(function(){root.classList.remove('sc')});
+  /* 2. fly through the years: one number, 0 to 1, places every card along the depth axis */
+  var fs={p:0},floor=$('#flyFloor'),ageEl=$('#flyAge'),flyStage=$('.fly-stage'),lastAge='',lastOn=-1;
+  var FX1=ph?92:250,FX2=ph?230:560,FY1=ph?40:52,FY2=ph?90:110;
+  function renderFly(){
+    var cs=$$('#miles .mile').filter(function(c){return !c.hidden}),n=cs.length,span=n-1,q=0,seg=0,sm2=0;
+    if(span>0){var u=Math.min(1,fs.p/.9)*span;seg=Math.min(span-1,Math.floor(u));var f=u-seg,k=Math.min(1,Math.max(0,(f-.2)/.8));sm2=k*k*(3-2*k);q=seg+sm2}
+    cs.forEach(function(c,i){
+      var d=i-q,sg=i%2?1:-1,x,y,z,o,b;
+      if(ph){   /* on a phone the cards move only in depth, so each one stays inside the screen, and the old one is gone before the next one shows */
+        x=0;b=0;
+        if(d>=0){y=-d*FY1;z=-d*1050;o=d>=.6?0:1-d/.6}
+        else{y=-d*30;z=-d*100;o=Math.max(0,1+d*2.5)}
+      }
+      else if(d>=0){x=sg*d*FX1;y=-d*FY1;z=-d*1050;o=d>2.7?0:Math.max(0,1-d*.6);b=Math.min(7,d*3.4)}
+      else{x=sg*d*FX2;y=-d*FY2;z=-d*1250;o=Math.max(0,1+d*2.5);b=Math.min(16,-d*30)}
+      c.style.transform='translate3d('+x.toFixed(1)+'px,calc(-50% + '+y.toFixed(1)+'px),'+z.toFixed(1)+'px)';
+      c.style.opacity=o.toFixed(3);c.style.filter=!ph&&b>.25?'blur('+b.toFixed(1)+'px)':'none';c.style.visibility=o<.01?'hidden':'visible';
+      c.style.zIndex=String(100-Math.round(Math.abs(d)*10));
+    });
+    var a=FLY.length>1&&span>0?String(Math.round(FLY[seg]+(FLY[seg+1]-FLY[seg])*sm2)):String(FLY[0]||S.age);
+    if(a!==lastAge){lastAge=a;ageEl.textContent=a}
+    var on=Math.round(q);
+    if(on!==lastOn||!$('#flyTicks li.on')){lastOn=on;$$('#flyTicks li').forEach(function(li,i){li.classList.toggle('on',i===on)})}
+    floor.style.transform='rotateX(76deg) translate3d(0,'+((fs.p*2600)%32).toFixed(1)+'px,0)';
+  }
+  g.to(fs,{p:1,ease:'none',onUpdate:renderFly,scrollTrigger:{trigger:'#fly',start:'top top',end:ph?function(){return '+='+Math.round(flyStage.offsetHeight*1.5)}:'+=240%',pin:true,scrub:.6,anticipatePin:1,invalidateOnRefresh:true,onRefresh:renderFly}});
+  flyRender=renderFly;renderFly();
+  kills.push(function(){flyRender=null;$$('#miles .mile').forEach(function(c){c.style.transform=c.style.opacity=c.style.filter=c.style.visibility=c.style.zIndex=''});floor.style.transform=''});
+
+  /* 3. the ring fills the screen, then settles into its tile while the others slide in and lock */
+  var stage=$('.ring-stage'),rw=$('#ringW'),rs={v:0},fl=$$('.floats .fl'),others=[$('#tMonth'),$('#tAge'),$('#tAssume')];
+  function seen(){return Math.min(window.innerHeight,stage.clientHeight)}   /* on a phone the stage is taller than the screen, and the ring is centred in the part that shows */
+  function geo(){
+    var o=offTo(rw,stage),w=rw.offsetWidth||220,sw=stage.clientWidth,sh=seen(),pt=ph?(pinOn?pin.offsetHeight:0):(parseFloat(getComputedStyle(stage).paddingTop)||0);
+    var size=ph?Math.min(sw*.72,(sh-pt)*.44):Math.min((sh-pt)*.7,sw*.5),cy=(sh+pt)/2+6;
+    return {x:sw/2-(o.x+w/2),y:cy-(o.y+w/2),s:size/w,cy:cy,r:size/2};
+  }
+  /* on a phone the four labels stack in two rows above the ring and two below, clear of it and of each other */
+  function placeFloats(){
+    if(!ph) return;
+    var q=geo();fl.forEach(function(el,i){el.style.top=Math.round(i<2?q.cy-q.r-[94,48][i]:q.cy+q.r+[14,60][i-2])+'px'});
+  }
+  placeFloats();
+  ringVis=0;paintRing();
+  var fy0=ph?[0,0,0,0]:[30,70,40,90],fy1=ph?[-46,-30,30,46]:[-70,-190,-110,-250];
+  g.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#ring',start:'top top',end:ph?function(){return '+='+Math.round(seen()*1.2)}:'+=180%',pin:true,scrub:.6,anticipatePin:1,invalidateOnRefresh:true,onRefreshInit:placeFloats}})
+    .fromTo(rs,{v:0},{v:1,duration:.26,ease:'power1.out',onUpdate:function(){ringVis=rs.v;paintRing()}},0)
+    .fromTo(fl,{y:function(i){return fy0[i]},xPercent:ph?-50:0},{y:function(i){return fy1[i]},xPercent:ph?-50:0,duration:.56},0)
+    .fromTo(fl,{opacity:1},{opacity:0,duration:.14,stagger:.025},.26)
+    .fromTo(rw,{x:function(){return geo().x},y:function(){return geo().y},scale:function(){return geo().s}},{x:0,y:0,scale:1,duration:.4,ease:'power2.inOut'},.28)
+    .fromTo('#ringHead',{opacity:0,y:26},{opacity:1,y:0,duration:.2,ease:'power2.out'},.54)
+    .fromTo(['#ringSkin','#ringTxt'],{opacity:0},{opacity:1,duration:.18},.52)
+    .fromTo(others,{opacity:0,x:function(i){return ph?0:[110,170,130][i]},y:function(i){return ph?[46,60,74][i]:[-56,-24,84][i]}},{opacity:1,x:0,y:0,duration:.24,stagger:.07,ease:ph?'power2.out':'back.out(1.5)'},.58)
+    .to({},{duration:.1});
+  kills.push(function(){ringVis=1;paintRing();fl.forEach(function(el){el.style.top=''})});
+
+  /* 4. the flip: black to light gold, a slow color fade tied to the scroll */
+  buildFade(kills);
+
+  /* a calm fade and rise, once, for the blocks outside the pinned scenes */
+  var rest=$$('.rv').filter(function(el){return !el.closest('#fly,#ring')});
+  g.set(rest,{opacity:0,y:26});
+  ST.batch(rest,{start:'top 90%',once:true,onEnter:function(b){g.to(b,{opacity:1,y:0,duration:.8,stagger:.1,ease:'power2.out',overwrite:true})}});
+  return function(){kills.forEach(function(k){k()})};
+}
+
+/* very short screens only (a phone on its side): nothing pins and nothing is scrubbed. The blocks fade and rise once, the ring sweeps once,
+   and the detail section still fades from black to light gold. */
+function buildCalm(g){
+  var els=$$('.rv'),kills=[];buildFade(kills);
+  root.classList.add('calm');
+  g.set(els,{opacity:0,y:22});
+  ST.batch(els,{start:'top 92%',once:true,onEnter:function(b){g.to(b,{opacity:1,y:0,duration:.7,stagger:.09,ease:'power2.out',overwrite:true})}});
+  ringVis=0;paintRing();
+  ST.create({trigger:'#ringW',start:'top 82%',once:true,onEnter:function(){ringVis=1;paintRing()}});
+  return function(){root.classList.remove('calm');ringVis=1;paintRing();kills.forEach(function(k){k()})};
+}
+
+var mm2=null;
+function boot(){
+  if(booted) return;booted=true;
+  var g=window.gsap;ST=window.ScrollTrigger;
+  if(late||REDUCED||!g||!ST||!g.matchMedia){ST=null;root.classList.remove('mo');root.classList.remove('ph');return}
+  g.registerPlugin(ST);
+  ST.config({ignoreMobileResize:true});   /* a phone's browser bar hiding is not a resize worth re-measuring for, so pins do not jump */
+  root.classList.add('st');   /* ScrollTrigger measures by jumping the scroll, so the page's own smooth scrolling is handed to the click handler below */
+  g.matchMedia().add(conds(),function(ctx){
+    var c=ctx.conditions,undo=null,m=setMode(c);
+    if(m==='full'||m==='phone') undo=buildPortal(g,m==='phone');
+    onScroll();
+    return undo;
+  });
+  lastH=document.documentElement.scrollHeight;
+  if(UNLOCKED) mountRest();
+}
+/* the scenes below the sign-in are built at the moment of sign-in, when their sections first take up room on the page */
+function mountRest(){
+  var g=window.gsap;
+  if(!ST||!g||mm2) return;
+  mm2=g.matchMedia();
+  mm2.add(conds(),function(ctx){
+    var c=ctx.conditions,undo=null,m=setMode(c);
+    if(m==='still') return;
+    undo=m==='calm'?buildCalm(g):buildRest(g,m==='phone');
+    onScroll();
+    return undo;
+  });
+  ST.refresh();lastH=document.documentElement.scrollHeight;
+}
+/* the page changes height as steps and folds open, so the pinned scenes are measured again a moment later */
+function remeasure(){
+  if(!ST) return;
+  var h=document.documentElement.scrollHeight;if(Math.abs(h-lastH)<2) return;
+  clearTimeout(refreshT);refreshT=setTimeout(function(){ST.refresh();lastH=document.documentElement.scrollHeight},220);
+}
+/* with the library on, a link to a nearby section glides and a far one jumps, so nobody is dragged through a long pinned scene */
+document.addEventListener('click',function(e){
+  if(!ST||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+  var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a) return;
+  var id=a.getAttribute('href').slice(1),el=id&&document.getElementById(id);if(!el) return;
+  var near=Math.abs(el.getBoundingClientRect().top)<window.innerHeight*2.2;
+  e.preventDefault();
+  el.scrollIntoView({behavior:near?'smooth':'auto',block:'start'});
+  if(!el.hasAttribute('tabindex')) el.setAttribute('tabindex','-1');
+  if(el.focus) el.focus({preventScroll:true});
+});
+/* if the library is slow, the page stops waiting and stays a plain page */
+setTimeout(function(){if(!booted){late=true;boot()}},4000);
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot);else setTimeout(boot,0);
+
+/* sign-in. Before it, a visitor has the opening, the box and the FI number, and nothing after. It opens everything at once.
+   In this mockup nothing is saved or sent. */
+/* a pair sits side by side when both fit on one line. When they do not (narrow phones), the filled one goes full width on top and the link sits under it. */
+function fitPairs(){
+  $$('.acts.duo').forEach(function(w){
+    var a=w.children[0],b=w.children[1];if(!a||!b||!w.offsetParent) return;
+    w.classList.remove('stack');
+    if(b.offsetTop>a.offsetTop+4||w.scrollWidth>w.clientWidth+1) w.classList.add('stack');
+  });
+}
+window.addEventListener('resize',fitPairs);
+/* the sign-in card and the blurred teaser behind it stay off the page until the first Reveal, then they stay */
+function showWall(){
+  var w=$('#wall');if(!w.hidden) return;
+  w.hidden=false;$('#sample').hidden=true;   /* a sample never sits beside their own numbers */
+  if(!UNLOCKED) $$('.rail [data-gate]').forEach(function(li){li.hidden=false});
+  if(ST){ST.refresh();lastH=document.documentElement.scrollHeight}
+  onScroll();
+}
+/* browsers without inert: take everything behind the wall out of the tab order by hand, and put it back at unlock */
+function deadTabs(on){
+  if('inert' in HTMLElement.prototype) return;
+  $$('a,button,input,select,textarea,summary,[tabindex]',$('#locked')).forEach(function(el){
+    if(on){if(el.hasAttribute('tabindex')) el.setAttribute('data-tab0',el.getAttribute('tabindex'));el.setAttribute('tabindex','-1')}
+    else if(el.hasAttribute('data-tab0')){el.setAttribute('tabindex',el.getAttribute('data-tab0'));el.removeAttribute('data-tab0')}
+    else el.removeAttribute('tabindex');
+  });
+}
+deadTabs(true);
+function unlock(name){
+  if(UNLOCKED) return;UNLOCKED=true;
+  var fn=name.split(/\s+/)[0].slice(0,24);fn=fn.charAt(0).toUpperCase()+fn.slice(1);
+  var lk=$('#locked');lk.removeAttribute('inert');lk.removeAttribute('aria-hidden');lk.classList.remove('tease');deadTabs(false);   /* blur, cap, fade and inert all come off here */
+  $('#wall').classList.add('open');$('#signin').hidden=true;
+  $$('.rail [data-lock]').forEach(function(li){li.hidden=false});$$('.rail [data-gate]').forEach(function(li){li.hidden=true});
+  $('#pinNeedA').setAttribute('href','#todo');$('#pinWhenA').setAttribute('href','#progress');$('#fiGo').setAttribute('href','#fly');
+  $('#nextH').textContent=fn+", here's how you could get there.";   /* the greeting uses the first name they just gave */
+  $('#unlockH').textContent=fn+", here's your full calculator. Move any number and the whole page follows.";
+  var ok=$('#gOk');ok.hidden=false;ok.textContent='Mockup only: nothing was saved or sent, '+name+'. On the real site this would open your answers and email your report.';
+  paint();mountRest();onScroll();
+  var h=$('#nextH');$('#next').scrollIntoView();if(h.focus) h.focus({preventScroll:true});
+}
+$('#gate').addEventListener('submit',function(e){
+  e.preventDefault();
+  var name=$('#gName').value.trim(),email=$('#gEmail').value.trim(),err=$('#gErr');
+  if(!name){err.textContent='Enter your first name.';$('#gName').focus();return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){err.textContent='Enter a valid email address, like name@example.com.';$('#gEmail').focus();return}
+  if(!$('#gTerms').checked){err.textContent='Tick the box to continue. You need to agree to the Terms and Privacy Policy and to emails to use this.';$('#gTerms').focus();return}
+  err.textContent='';
+  unlock(name);
+});
+
+(function(){setRates();var P=path(0),G=grown();   /* the fixed sample person: 35, stopping at 65, $5,000 a month, $50,000 invested (the starting examples) */setT('#smFi',money(P.goal));setT('#smNeed',money(needed()));setT('#smWhen',Math.round(G.pct)+'% by '+S.retire);setT('#smFi1',money(P.goal));setT('#smNeed1',money(needed()));setT('#smAge1',Math.round(G.pct)+'%')})();
+paint();onScroll();
+})();
+</script>
+<style>
+.vback{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:70;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:4px;background:#111112;border:1px solid #A8832E;color:#F6F4F0;font:700 13.5px/1 system-ui,-apple-system,'Segoe UI',sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 20px 50px -18px #000}
+.vback:hover,.vback:focus-visible{background:#5B1427;outline:none}
+.vback[hidden]{display:none}
+@media (max-width:700px){.vback{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+</style>
+<a class="vback" id="vback" href="index.html" hidden>&larr; Back to the vote</a>
+<script>(function(){var b=document.getElementById('vback');if(!b) return;if(location.hash!=='#embed') b.hidden=false})();</script>
+</body></html>
