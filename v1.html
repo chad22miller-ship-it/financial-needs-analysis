@@ -2584,15 +2584,17 @@ html[data-jl="1"] .jr-cap{gap:3px;padding:8px 12px;background:#0C0C0E;border:1px
 html[data-jl="1"] .jr-cap b{font:700 17px/1.2 var(--serif);color:#FFFFFF}
 html[data-jl="1"] .jr-cap i{font:500 13.5px/1.35 var(--sans);color:#DDDCD6}
 html[data-jl="1"] .jr-stop[data-k="end"] .jr-cap b,html[data-jl="1"] .jr-stop[data-k="start"] .jr-cap b{color:#FFE9A0}
-/* stacked under the words (tablet and phone): only the two ends are labelled, the numbered stops are listed below */
+/* stacked under the words (tablet and phone): every stop keeps its plate, alternating sides like the wide picture (Chad 11-29: "fix it for mobile viewers").
+   Titles only, so each plate is one line and the stops get their own rows. */
 .jr-legend{display:none}
-.jr.sm .jr-stop[data-k="mid"] .jr-cap{width:1px;height:1px;max-width:none;overflow:hidden;clip-path:inset(50%);padding:0;border:0}
 .jr.sm .jr-cap{max-width:none;white-space:nowrap}
 .jr.sm .jr-cap i{display:none}
+.jr.sm.xs .jr-cap{padding:6px 10px}
+html[data-jl="1"] .jr.sm.xs .jr-cap b{font-size:15px}
 .jr.sm .jr-dot{left:-15px;top:-15px;width:30px;height:30px;font-size:15px}
 .jr.sm .jr-stop[data-k="end"] .jr-dot{left:-20px;top:-20px;width:40px;height:40px}
 .jr.sm .jr-stop[data-k="start"] .jr-dot{left:-8px;top:-8px;width:16px;height:16px}
-.jr.sm .jr-legend{display:grid;gap:10px;margin:16px 0 0;padding:0}
+.jr.sm .jr-legend{display:none}
 .jr-legend>span{display:flex;gap:12px;align-items:flex-start;font:500 15px/1.4 var(--sans);color:#D5D4CE}
 .jr-legend>span>b{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#6B1A2C;border:2px solid #E2BC55;color:#FFF3C4;font:800 13.5px/1 var(--sans)}
 .jr-legend em{font-style:normal;color:#FFFFFF;font-weight:800}
@@ -2621,7 +2623,7 @@ html[data-jl="1"] .jr-stop[data-k="end"] .jr-cap b,html[data-jl="1"] .jr-stop[da
     var wide=intro.clientWidth>=980;intro.classList.toggle('jr-wide',wide);box.classList.toggle('wide',wide);
     var W=box.clientWidth;if(!W) return;
     var n=who(),jl=document.documentElement.getAttribute('data-jl')||'1',key=W+'|'+wide+'|'+n+'|'+jl;if(key===lastKey&&!animate) return;lastKey=key;
-    var sm=!wide,H=W<640?210:260,px=W<640?16:30;
+    var sm=!wide,H=W<640?400:420,px=W<640?16:30;box.classList.toggle('xs',sm&&W<640);
     if(wide){art.style.height='0px';H=Math.max(400,Math.min(540,box.clientHeight));px=22}   /* as tall as the words beside it */
     var w=W-2*px,alt=true,xs=wide&&alt?.78:1;   /* every style alternates now (Chad 11-28, "do plate but alternate") */ //   /* alternating labels: the mountain keeps to the left so the right hand labels fit */
     box.classList.toggle('sm',sm);art.style.height=H+'px';
@@ -2636,24 +2638,40 @@ html[data-jl="1"] .jr-stop[data-k="end"] .jr-cap b,html[data-jl="1"] .jr-stop[da
       +'<path class="jr-ridge dim" d="'+poly(down)+'"/><path class="jr-ridge" d="'+main+'"/></g><path id="jrMain" d="'+main+'" fill="none" stroke="none"/>';
     var m=svg.querySelector('#jrMain'),L=m.getTotalLength();
     ol.innerHTML='';
+    var mids=[],taken=[],gap=12;   /* phones and tablets: the numbered plates are placed after the two ends, each where it touches nothing (Chad 11-29) */
     STOPS.forEach(function(s){
       var pt=m.getPointAtLength(L*s.f),x=Math.round(pt.x),y=Math.round(pt.y),li=document.createElement('li'),inner,side;
       /* which side of the stop the label sits on: beside the words the low stops read to the right (over the slope) and the high ones to the left (in the sky) */
-      side=s.k==='start'?'b':(wide?(alt?(s.k==='end'?'l':(s.n%2?'r':'l')):(x<W*.5?'r':'l')):(s.k==='end'?'l':'a'));   /* styles 4 to 6: stop 1 right, 2 left, 3 right, the flag left */
+      side=s.k==='start'?'b':(wide?(alt?(s.k==='end'?'l':(s.n%2?'r':'l')):(x<W*.5?'r':'l')):(s.k==='end'?'l':(s.n%2?'d':'a')));   /* phones and tablets alternate too: under, over, under */   /* styles 4 to 6: stop 1 right, 2 left, 3 right, the flag left */
       li.className='jr-stop';li.setAttribute('data-k',s.k);li.setAttribute('data-side',side);
       li.style.left=x+'px';li.style.top=y+'px';li.style.animationDelay=(.25+s.f*1.5).toFixed(2)+'s';
       if(s.k==='start') inner='<span class="jr-b"><span class="jr-dot"></span><span class="jr-cap"><b>'+(n?esc(n)+', you are here':'You are here')+'</b><i>Signed in, so the first step is done.</i></span></span>';
       else if(s.k==='end') inner='<span class="jr-b"><span class="jr-dot">'+FLAG+'</span><span class="jr-cap"><b>'+(n?'Future '+esc(n):'Future you')+'</b><i>Your FI number, where work could be optional.</i></span></span>';
       else inner='<button class="jr-b" type="button" data-go="'+s.go+'"><span class="jr-dot">'+s.n+'</span><span class="jr-cap"><b>'+s.t+'</b><i>'+s.s+'</i></span></button>';
       li.innerHTML=inner;ol.appendChild(li);
-      var cap=li.querySelector('.jr-cap'),cw=cap.offsetWidth,ch=cap.offsetHeight,r=s.k==='end'?(sm?20:23):(s.k==='start'?(sm?8:9):(sm?15:17)),gap=12,cx,cy;
-      if(sm&&s.k==='mid') return;
+      var cap=li.querySelector('.jr-cap'),cw=cap.offsetWidth,ch=cap.offsetHeight,r=s.k==='end'?(sm?20:23):(s.k==='start'?(sm?8:9):(sm?15:17)),cx,cy;
+      taken.push([x-r-3,y-r-3,x+r+3,y+r+3]);
+      if(sm&&s.k==='mid'){mids.push({li:li,cap:cap,x:x,y:y,r:r,cw:cw,ch:ch,n:s.n});return}
       if(side==='r'){cx=r+gap;cy=-Math.round(ch*.34)}
       else if(side==='l'){cx=-(cw+r+gap);cy=-Math.round(ch*(s.k==='end'?(sm?.78:.5):.66))}
-      else if(side==='b'){cx=-r-4;cy=r+gap}   /* under the start dot, at the foot of the mountain */
-      else{cx=-r-4;cy=-(ch+r+gap)}
+      else if(side==='b'){cx=-r-4;cy=r+gap}
+      else if(side==='d'){cx=-Math.round(cw/2);cy=r+gap}   /* centred under the stop */   /* under the start dot, at the foot of the mountain */
+      else{cx=sm?-Math.round(cw/2):-r-4;cy=-(ch+r+gap)}
       cx=Math.max(-x,Math.min(W-x-cw,cx));   /* never off the picture */
       cap.style.left=cx+'px';cap.style.top=cy+'px';
+      taken.push([x+cx-4,y+cy-4,x+cx+cw+4,y+cy+ch+4]);
+    });
+    mids.forEach(function(o){
+      var c={r:[o.r+gap,-Math.round(o.ch*.5)],l:[-(o.cw+o.r+gap),-Math.round(o.ch*.5)],d:[-Math.round(o.cw/2),o.r+gap],a:[-Math.round(o.cw/2),-(o.ch+o.r+gap)]};
+      var order=['r','l','a','d'],best=null;
+      order.forEach(function(k){
+        var cx=Math.max(-o.x,Math.min(W-o.x-o.cw,c[k][0])),cy=Math.max(-o.y,Math.min(H-o.y-o.ch,c[k][1]));
+        var R=[o.x+cx,o.y+cy,o.x+cx+o.cw,o.y+cy+o.ch],hit=0;
+        taken.forEach(function(t){var w2=Math.min(R[2],t[2])-Math.max(R[0],t[0]),h2=Math.min(R[3],t[3])-Math.max(R[1],t[1]);if(w2>0&&h2>0) hit+=w2*h2});
+        if(!best||hit<best.hit) best={k:k,cx:cx,cy:cy,R:R,hit:hit};
+      });
+      o.li.setAttribute('data-side',best.k);o.cap.style.left=best.cx+'px';o.cap.style.top=best.cy+'px';
+      taken.push([best.R[0]-4,best.R[1]-4,best.R[2]+4,best.R[3]+4]);
     });
     if(animate&&!REDUCED){box.classList.remove('go');void box.offsetWidth;box.classList.add('go')}else box.classList.remove('go');   /* a restyle or a resize shows at once, only the first draw animates */
   }
