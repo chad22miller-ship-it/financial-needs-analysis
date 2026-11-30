@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>FI Number Calculator: Pick a Version</title>
-<meta name="description" content="Try four versions of the FI Number Calculator and vote for the one you would use.">
+<meta name="description" content="Try four versions of the FI Number Calculator, one after another, then vote for the one you would use.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Manrope:wght@500;600;700;800&display=swap">
 <style>
 :root{
   color-scheme:dark;
@@ -16,86 +16,81 @@
   --burgundy:#5B1427;--gold:#A8832E;--gold-hi:#E2BC55;--on-gold:#14100A;
   --metal:linear-gradient(115deg,#5A400E 0%,#9A7621 13%,#D6B052 27%,#FFF0B0 40%,#E3BF5E 50%,#A8832A 64%,#EBCB73 80%,#6A4C12 100%);
   --sans:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  --barH:60px;
+  --serif:'Playfair Display',Georgia,serif;
+  --barH:64px;
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:500 15px/1.4 var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
-.bar{position:fixed;inset:0 0 auto 0;height:calc(var(--barH) + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 12px 0;
-  display:flex;align-items:center;gap:12px;background:var(--panel);border-bottom:1px solid var(--line);z-index:10}
-.lbl{color:var(--ink-3);font-size:13px;font-weight:700;white-space:nowrap}
-.tabs{display:flex;gap:6px;flex:1;min-width:0}
-.tab{flex:0 1 auto;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:4px;background:var(--well);color:var(--ink-2);
-  font:700 14px/1 var(--sans);cursor:pointer;white-space:nowrap}
-.tab:hover{color:var(--ink);border-color:#3A3A3F}
-.tab[aria-selected="true"]{background:var(--metal);color:var(--on-gold);border-color:var(--gold)}
-.tab:focus-visible,.vote:focus-visible,.x:focus-visible,.go:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
-.tab .s{display:none}
-.vote{flex:0 0 auto;min-height:44px;padding:0 18px;border:1px solid var(--gold);border-radius:4px;background:var(--burgundy);color:#FFF0B0;
-  font:800 14px/1 var(--sans);cursor:pointer;white-space:nowrap}
-.vote:hover{background:#7A1F33}
-.frame{position:fixed;left:0;right:0;bottom:0;top:calc(var(--barH) + env(safe-area-inset-top,0px));background:var(--bg)}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:500 15px/1.45 var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
+/* the version, full screen, exactly as the real page */
+.frame{position:fixed;inset:0 0 auto 0;bottom:calc(var(--barH) + env(safe-area-inset-bottom,0px));background:var(--bg)}
 .frame iframe{display:block;width:100%;height:100%;border:0;background:var(--bg)}
-/* vote sheet */
-.scrim{position:fixed;inset:0;background:rgba(0,0,0,.66);z-index:20;display:flex;align-items:flex-start;justify-content:center;padding:calc(var(--barH) + 16px) 16px 16px;overflow:auto}
-.scrim[hidden]{display:none}
-.sheet{width:100%;max-width:520px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:6px;padding:22px 20px 20px}
-.sheet h2{margin:0 0 6px;font:800 22px/1.2 var(--sans)}
-.sheet p{margin:0 0 14px;color:var(--ink-2)}
-.picks{display:grid;gap:8px;margin:0 0 14px;padding:0;border:0}
+.frame[hidden]{display:none}
+/* the bottom bar: Back | Version 2 of 4 | Next */
+.bar{position:fixed;inset:auto 0 0 0;height:calc(var(--barH) + env(safe-area-inset-bottom,0px));padding:0 12px env(safe-area-inset-bottom,0px);
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;background:var(--panel);border-top:1px solid var(--line);z-index:10}
+.nav{min-height:46px;padding:0 18px;border-radius:4px;font:800 14.5px/1 var(--sans);cursor:pointer;white-space:nowrap}
+.back{justify-self:start;background:transparent;border:1px solid var(--line);color:var(--ink-2)}
+.back:hover{color:var(--ink);border-color:#3A3A3F}
+.back[disabled]{opacity:.35;cursor:default}
+.next{justify-self:end;background:var(--metal);border:1px solid var(--gold);color:var(--on-gold)}
+.next.vote{background:var(--burgundy);color:#FFF0B0}
+.nav:focus-visible,.go:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
+.mid{display:grid;justify-items:center;gap:6px;text-align:center}
+.mid b{font:800 14px/1 var(--sans);color:var(--ink)}
+.dots{display:flex;gap:6px}
+.dots i{width:8px;height:8px;border-radius:50%;background:#3A3A3F}
+.dots i.on{background:var(--gold-hi)}
+.dots i.done{background:var(--gold)}
+/* the vote screen, after Version 4 */
+.vote-page{position:fixed;inset:0 0 auto 0;bottom:calc(var(--barH) + env(safe-area-inset-bottom,0px));overflow:auto;background:var(--bg)}
+.vote-page[hidden]{display:none}
+.vwrap{max-width:560px;margin:0 auto;padding:40px 16px 32px}
+.eyebrow{margin:0 0 8px;font:800 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-hi)}
+.vwrap h1{margin:0 0 10px;font:700 clamp(28px,6vw,38px)/1.15 var(--serif)}
+.vwrap p{margin:0 0 18px;color:var(--ink-2)}
+.picks{display:grid;gap:8px;margin:0 0 16px;padding:0;border:0}
 .picks legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.pick{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:4px;background:var(--well);cursor:pointer}
-.pick input{accent-color:#D6B052;width:20px;height:20px;margin:0}
-.pick b{font-size:15px}.pick i{display:block;font-style:normal;color:var(--ink-3);font-size:13px}
+.pick{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 14px;border:1px solid var(--line);border-radius:4px;background:var(--well);cursor:pointer}
+.pick input{accent-color:#D6B052;width:20px;height:20px;margin:0;flex:0 0 auto}
+.pick b{font-size:15.5px}.pick i{display:block;font-style:normal;color:var(--ink-3);font-size:13px}
+.pick .see{margin-left:auto;white-space:nowrap;flex:0 0 auto;color:var(--gold-hi);font:700 13px/1 var(--sans);text-decoration:underline;background:none;border:0;cursor:pointer;padding:12px 0 12px 8px}
 .pick:has(input:checked){border-color:var(--gold);background:#1F1A10}
 label.f{display:block;font-size:13px;font-weight:700;color:var(--ink-2);margin:0 0 6px}
-.inp{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:var(--well);color:var(--ink);font:500 15px/1.4 var(--sans);margin:0 0 12px}
-textarea.inp{min-height:72px;resize:vertical}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
-.go{flex:1 1 180px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:0 16px;border-radius:4px;border:1px solid var(--gold);
+.inp{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:var(--well);color:var(--ink);font:500 15px/1.4 var(--sans);margin:0 0 14px}
+textarea.inp{min-height:80px;resize:vertical}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.go{flex:1 1 200px;min-height:50px;display:inline-flex;align-items:center;justify-content:center;padding:0 16px;border-radius:4px;border:1px solid var(--gold);
   background:var(--metal);color:var(--on-gold);font:800 15px/1 var(--sans);text-decoration:none;cursor:pointer}
 .go.line{background:transparent;color:#FFF0B0}
 .go[aria-disabled="true"]{opacity:.45;pointer-events:none}
-.err{color:#F08A9B;font-size:13.5px;min-height:1.2em;margin:4px 0 0}
-.x{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:transparent;color:var(--ink-2);font-size:24px;cursor:pointer}
-.head{position:relative;padding-right:40px}
-.fine{font-size:12.5px;color:var(--ink-3);margin:12px 0 0}
-@media (max-width:760px){
-  :root{--barH:112px}
-  .bar{flex-wrap:wrap;align-content:center;gap:8px 8px;padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:8px}
-  .lbl{order:1;flex:1}
-  .vote{order:2;min-height:40px;padding:0 14px}
-  .tabs{order:3;flex:1 0 100%}
-  .tab{flex:1 1 0;padding:0 4px;font-size:14px}
-  .tab .l{display:none}.tab .s{display:inline}
+.err{color:#F08A9B;font-size:13.5px;min-height:1.2em;margin:8px 0 0}
+.fine{font-size:12.5px;color:var(--ink-3);margin:16px 0 0}
+@media (max-width:520px){
+  :root{--barH:72px}
+  .bar{gap:6px;padding-left:8px;padding-right:8px}
+  .nav{padding:0 12px;font-size:13.5px}
+  .mid b{font-size:12.5px}
 }
+@media (max-width:359px){.nav .w{display:none}}
 </style>
 </head>
 <body>
-<header class="bar">
-  <span class="lbl">Pick a version:</span>
-  <div class="tabs" role="tablist" aria-label="Pick a version to look at">
-    <button class="tab" role="tab" type="button" data-v="1" aria-selected="true" aria-controls="framePanel"><span class="l">Version 1</span><span class="s">V1</span></button>
-    <button class="tab" role="tab" type="button" data-v="2" aria-selected="false" aria-controls="framePanel" tabindex="-1"><span class="l">Version 2</span><span class="s">V2</span></button>
-    <button class="tab" role="tab" type="button" data-v="3" aria-selected="false" aria-controls="framePanel" tabindex="-1"><span class="l">Version 3</span><span class="s">V3</span></button>
-    <button class="tab" role="tab" type="button" data-v="4" aria-selected="false" aria-controls="framePanel" tabindex="-1"><span class="l">Version 4</span><span class="s">V4</span></button>
-  </div>
-  <button class="vote" type="button" id="voteOpen">Vote for this one</button>
-</header>
 
-<div class="frame" id="framePanel" role="tabpanel" aria-label="Version 1 of the calculator">
+<main class="frame" id="framePanel" aria-label="Version 1 of the calculator">
   <iframe id="frame" src="v1.html#embed" title="Version 1 of the calculator"></iframe>
-</div>
+</main>
 
-<div class="scrim" id="scrim" hidden>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="vH">
-    <div class="head"><h2 id="vH">Which one would you use?</h2><button class="x" type="button" id="voteClose" aria-label="Close">&times;</button></div>
+<main class="vote-page" id="votePage" hidden aria-labelledby="vH">
+  <div class="vwrap">
+    <p class="eyebrow">You've seen all four</p>
+    <h1 id="vH">Which one would you actually use?</h1>
     <p>Pick one, then send it to Chad with one tap. A reason helps a lot.</p>
     <fieldset class="picks">
       <legend>Vote for a version</legend>
-      <label class="pick"><input type="radio" name="pick" value="1"><span><b>Version 1</b><i>Sign in first, then the calculator</i></span></label>
-      <label class="pick"><input type="radio" name="pick" value="2"><span><b>Version 2</b><i>Four quick taps, then your number</i></span></label>
-      <label class="pick"><input type="radio" name="pick" value="3"><span><b>Version 3</b><i>One page, top to bottom</i></span></label>
-      <label class="pick"><input type="radio" name="pick" value="4"><span><b>Version 4</b><i>Scroll story, one idea per screen</i></span></label>
+      <label class="pick"><input type="radio" name="pick" value="1"><span><b>Version 1</b><i>Sign in first, then the calculator</i></span><button class="see" type="button" data-see="1">See it again</button></label>
+      <label class="pick"><input type="radio" name="pick" value="2"><span><b>Version 2</b><i>Four quick taps, then your number</i></span><button class="see" type="button" data-see="2">See it again</button></label>
+      <label class="pick"><input type="radio" name="pick" value="3"><span><b>Version 3</b><i>One page, top to bottom</i></span><button class="see" type="button" data-see="3">See it again</button></label>
+      <label class="pick"><input type="radio" name="pick" value="4"><span><b>Version 4</b><i>Scroll story, one idea per screen</i></span><button class="see" type="button" data-see="4">See it again</button></label>
     </fieldset>
     <label class="f" for="vName">Your first name</label>
     <input class="inp" id="vName" type="text" maxlength="40" autocomplete="given-name">
@@ -106,61 +101,61 @@ textarea.inp{min-height:72px;resize:vertical}
       <a class="go line" id="sendMail" href="#" aria-disabled="true">Email it instead</a>
     </div>
     <p class="err" id="vErr" role="status" aria-live="polite">Pick a version first.</p>
-    <p class="fine">This is a preview. Sign-ups inside these versions are not saved, so use any name and email to get past a sign-in. Your vote goes only to Chad, from your own phone or email.</p>
+    <p class="fine">This is a preview. Sign-ups inside these versions are not saved, so any name and email gets you past a sign-in. Your vote goes only to Chad, from your own phone or email.</p>
   </div>
-</div>
+</main>
+
+<nav class="bar" aria-label="Move between the versions">
+  <button class="nav back" type="button" id="back">&larr; Back</button>
+  <div class="mid"><b id="where" aria-live="polite">Version 1 of 4</b><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+  <button class="nav next" type="button" id="next">Next <span class="w">version</span> &rarr;</button>
+</nav>
 
 <script>
 (function(){
   var PHONE='3855203988',EMAIL='the1moneymanager@gmail.com';
   var NAMES={1:'Version 1',2:'Version 2',3:'Version 3',4:'Version 4'};
-  var tabs=[].slice.call(document.querySelectorAll('.tab')),frame=document.getElementById('frame'),panel=document.getElementById('framePanel');
-  var cur='1';
-  function show(v,focus){
-    cur=v;
-    tabs.forEach(function(t){var on=t.dataset.v===v;t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;if(on&&focus) t.focus()});
-    frame.src='v'+v+'.html#embed';frame.title=NAMES[v]+' of the calculator';panel.setAttribute('aria-label',NAMES[v]+' of the calculator');
-    try{history.replaceState(null,'','?v='+v)}catch(e){}
+  var frame=document.getElementById('frame'),panel=document.getElementById('framePanel'),vp=document.getElementById('votePage');
+  var back=document.getElementById('back'),next=document.getElementById('next'),where=document.getElementById('where');
+  var dots=[].slice.call(document.querySelectorAll('.dots i'));
+  var step=1;   /* 1 to 4 = the versions, 5 = the vote */
+  function go(n,push){
+    step=n;
+    var vote=n===5;
+    panel.hidden=vote;vp.hidden=!vote;
+    if(!vote){frame.src='v'+n+'.html#embed';frame.title=NAMES[n]+' of the calculator';panel.setAttribute('aria-label',NAMES[n]+' of the calculator')}
+    else{vp.scrollTop=0;refresh();setTimeout(function(){document.getElementById('vH').focus&&document.getElementById('vH').setAttribute('tabindex','-1');document.getElementById('vH').focus()},0)}
+    where.textContent=vote?'Your vote':'Version '+n+' of 4';
+    back.disabled=n===1;
+    next.hidden=vote;
+    next.classList.toggle('vote',n===4);
+    next.innerHTML=n===4?'Vote now &rarr;':'Next <span class="w">version</span> &rarr;';
+    dots.forEach(function(d,i){d.className=i+1===n?'on':(i+1<n?'done':'')});
+    try{history[push?'pushState':'replaceState']({s:n},'','?v='+(vote?'vote':n))}catch(e){}
   }
-  tabs.forEach(function(t,i){
-    t.addEventListener('click',function(){if(t.dataset.v!==cur) show(t.dataset.v)});
-    t.addEventListener('keydown',function(e){
-      if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft') return;
-      e.preventDefault();var n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];show(n.dataset.v,true);
-    });
-  });
-  var q=/[?&]v=([1-4])/.exec(location.search);if(q) show(q[1]);
+  back.addEventListener('click',function(){if(step>1) go(step-1,true)});
+  next.addEventListener('click',function(){if(step<5) go(step+1,true)});
+  window.addEventListener('popstate',function(e){var s=e.state&&e.state.s;if(s) go(s,false)});
 
   /* the vote: no server here, so it goes to Chad as a text or an email the voter sends from their own phone */
-  var scrim=document.getElementById('scrim'),opener=document.getElementById('voteOpen'),err=document.getElementById('vErr');
-  var st=document.getElementById('sendText'),sm=document.getElementById('sendMail');
+  var err=document.getElementById('vErr'),st=document.getElementById('sendText'),sm=document.getElementById('sendMail');
   function picked(){var r=document.querySelector('input[name=pick]:checked');return r?r.value:''}
-  function msg(){
-    var v=picked(),n=document.getElementById('vName').value.trim(),w=document.getElementById('vWhy').value.trim();
-    return 'My vote for the FI Number Calculator: '+NAMES[v]+'.'+(w?' Why: '+w:'')+(n?' ('+n+')':'');
-  }
   function refresh(){
     var v=picked();
     [st,sm].forEach(function(a){a.setAttribute('aria-disabled',v?'false':'true')});
     err.textContent=v?'':'Pick a version first.';
     if(!v) return;
-    var body=encodeURIComponent(msg());
+    var n=document.getElementById('vName').value.trim(),w=document.getElementById('vWhy').value.trim();
+    var body=encodeURIComponent('My vote for the FI Number Calculator: '+NAMES[v]+'.'+(w?' Why: '+w:'')+(n?' ('+n+')':''));
     var ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
     st.href='sms:+1'+PHONE+(ios?'&':'?')+'body='+body;
     sm.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('My vote: '+NAMES[v])+'&body='+body;
   }
   document.querySelectorAll('input[name=pick]').forEach(function(r){r.addEventListener('change',refresh)});
   ['vName','vWhy'].forEach(function(id){document.getElementById(id).addEventListener('input',refresh)});
-  function open(){
-    scrim.hidden=false;
-    var r=document.querySelector('input[name=pick][value="'+cur+'"]');if(r&&!picked()) r.checked=true;
-    refresh();(document.querySelector('input[name=pick]:checked')||document.querySelector('input[name=pick]')).focus();
-  }
-  function close(){scrim.hidden=true;opener.focus()}
-  opener.addEventListener('click',open);
-  document.getElementById('voteClose').addEventListener('click',close);
-  scrim.addEventListener('click',function(e){if(e.target===scrim) close()});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!scrim.hidden) close()});
+  document.querySelectorAll('.see').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();go(+b.dataset.see,true)})});
+  /* start where the link says (?v=1 to ?v=4, or ?v=vote), once everything above is wired */
+  var q=/[?&]v=([1-4]|vote)/.exec(location.search);go(q?(q[1]==='vote'?5:+q[1]):1,false);
 })();
 </script>
 </body>
